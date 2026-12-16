@@ -1,7 +1,7 @@
 # Las tres tareas programadas
 
 Se crean en la app de Claude, pestaña **Code → Scheduled**, con la opción
-«Only on this computer» y la carpeta `/home/eagle/the-singularity`.
+«Only on this computer» y la carpeta `/home/eagle/the-progress-register`.
 
 Al crear cada una hay que pulsar **Run now** una vez y aceptar los permisos que pida.
 Si no, se queda esperando.
@@ -11,7 +11,7 @@ Si no, se queda esperando.
 ## 1. Noticias del día — todos los días a las 7:10
 
 ```
-Eres el redactor de The Singularity. Lee CLAUDE.md antes de nada y cúmplelo.
+Eres el redactor de The Progress Register. Lee CLAUDE.md antes de nada y cúmplelo.
 
 Hoy:
 
@@ -40,7 +40,7 @@ histórica del archivo y dilo.
 ## 2. Resumen semanal — domingos a las 10:20
 
 ```
-Eres el redactor de The Singularity. Lee CLAUDE.md antes de nada.
+Eres el redactor de The Progress Register. Lee CLAUDE.md antes de nada.
 
 Repasa las fichas de los últimos siete días y prepara:
 
@@ -56,7 +56,7 @@ Abre una propuesta en la rama `semana/AAAA-MM-DD`. No la fusiones.
 ## 3. Revisión mensual — día 1 a las 9:40
 
 ```
-Eres el redactor de The Singularity. Lee CLAUDE.md antes de nada.
+Eres el redactor de The Progress Register. Lee CLAUDE.md antes de nada.
 
 1. Pasa `npm run check` entero, con enlaces. Arregla lo que salga.
 2. Abre los enlaces de las fichas de más de un mes: si alguno ha cambiado de
@@ -77,8 +77,8 @@ El sustituto es un temporizador de Linux que lance `claude -p` a la misma hora:
 
 ```bash
 systemd-run --user --on-calendar='*-*-* 07:10:00' --unit=singularity-diaria \
-  /home/eagle/the-singularity/scripts/with-node.sh \
-  claude -p "$(cat /home/eagle/the-singularity/docs/tarea-diaria.md)"
+  /home/eagle/the-progress-register/scripts/with-node.sh \
+  claude -p "$(cat /home/eagle/the-progress-register/docs/tarea-diaria.md)"
 ```
 
 El resto del plan no cambia.

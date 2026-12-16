@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://the-singularity.pages.dev/sitemap-index.xml

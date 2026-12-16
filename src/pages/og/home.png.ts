@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
   const events = loadEvents();
   const since = daysSinceLastLeap(events);
   const png = await renderCard({
-    kicker: 'The Singularity',
+    kicker: 'The Progress Register',
     title: `${since} days since the last confirmed milestone`,
     date: 'The living record of human progress',
     status: 'A daily record of AI, science and technology',

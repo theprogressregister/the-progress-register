@@ -1,4 +1,4 @@
-# The Singularity
+# The Progress Register
 
 Registro diario de avances en IA, ciencia y tecnología, en inglés y español.
 Web estática (Astro), sin servidor ni base de datos. Las reglas editoriales están en [CLAUDE.md](CLAUDE.md).
