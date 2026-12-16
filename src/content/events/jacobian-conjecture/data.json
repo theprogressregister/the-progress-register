@@ -1,0 +1,23 @@
+{
+  "id": "jacobian-conjecture",
+  "date": "2026-07-19",
+  "area": "math",
+  "status": "ok",
+  "kind": "leap",
+  "short": "Jacobian",
+  "figure": {
+    "en": "87",
+    "es": "87"
+  },
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jacobian_conjecture"
+    },
+    {
+      "name": "Archive of Formal Proofs",
+      "url": "https://isa-afp.org/entries/Jacobian_Counterexample.html"
+    }
+  ],
+  "corrections": []
+}

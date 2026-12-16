@@ -1,0 +1,19 @@
+{
+  "id": "gpt-3",
+  "date": "2020-05-28",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "GPT-3",
+  "figure": {
+    "en": "175 B",
+    "es": "175.000 M"
+  },
+  "sources": [
+    {
+      "name": "arXiv",
+      "url": "https://arxiv.org/abs/2005.14165"
+    }
+  ],
+  "corrections": []
+}

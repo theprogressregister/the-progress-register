@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Hero from './Hero.astro';
+import Latest from './Latest.astro';
+import Record from './Record.astro';
+import Timeline from './Timeline.astro';
+import Measures from './Measures.astro';
+import Method from './Method.astro';
+import { t, base } from '../i18n/ui.mjs';
+import { loadEvents } from '../lib/content.mjs';
+import { daysSinceLastLeap } from '../lib/clock.mjs';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+const events = loadEvents();
+const since = daysSinceLastLeap(events);
+
+const title = `${SITE_NAME} — ${ui.tagline}`;
+const description =
+  lang === 'es'
+    ? `${since} días desde el último gran salto confirmado. ${ui.description}`
+    : `${since} days since the last confirmed milestone. ${ui.description}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: `${SITE_URL}${base(lang)}/`,
+  description,
+  inLanguage: ui.locale,
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+};
+---
+
+<Base lang={lang} title={title} description={description} path="/" jsonLd={jsonLd}>
+  <a class="skip" href="#latest">{ui.nav.latest}</a>
+  <Header lang={lang} path="/" />
+  <main id="home">
+    <Hero lang={lang} events={events} />
+    <Latest lang={lang} events={events} />
+    <Record lang={lang} events={events} />
+    <Timeline lang={lang} events={events} />
+    <Measures lang={lang} />
+    <Method lang={lang} events={events} />
+  </main>
+  <Footer lang={lang} />
+</Base>

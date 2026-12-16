@@ -1,0 +1,19 @@
+{
+  "id": "anthropic-delay",
+  "date": "2026-12-10",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "14 days",
+    "es": "14 días"
+  },
+  "sources": [
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    }
+  ],
+  "corrections": []
+}

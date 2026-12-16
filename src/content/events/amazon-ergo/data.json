@@ -1,0 +1,19 @@
+{
+  "id": "amazon-ergo",
+  "date": "2026-12-01",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "$1",
+    "es": "1 $"
+  },
+  "sources": [
+    {
+      "name": "AWS",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+    }
+  ],
+  "corrections": []
+}

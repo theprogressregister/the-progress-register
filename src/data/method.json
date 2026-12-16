@@ -1,0 +1,65 @@
+{
+  "statuses": [
+    {
+      "key": "ok",
+      "en": { "title": "Confirmed", "text": "It can be used or consulted, or third parties have checked it." },
+      "es": { "title": "Confirmado", "text": "Se puede usar o consultar, o lo han comprobado terceros." }
+    },
+    {
+      "key": "by",
+      "en": { "title": "Per its authors", "text": "Only those who did it say so. It may be true, but nobody outside has checked." },
+      "es": { "title": "Según sus autores", "text": "Solo lo afirma quien lo hizo. Puede ser cierto, pero nadie de fuera lo ha comprobado." }
+    },
+    {
+      "key": "rev",
+      "en": { "title": "Under review", "text": "Experts are examining it, or the accounts do not match." },
+      "es": { "title": "En revisión", "text": "Hay expertos examinándolo, o las versiones no coinciden." }
+    }
+  ],
+  "rules": [
+    {
+      "key": "leap",
+      "en": {
+        "title": "The milestone",
+        "text": "It changes what a machine can do or what we know, and someone outside has checked it. Headlines or a company’s name are not enough. Only then does the clock go back to zero."
+      },
+      "es": {
+        "title": "El gran salto",
+        "text": "Cambia lo que una máquina puede hacer o lo que sabemos, y alguien de fuera lo ha comprobado. Ni los titulares ni el nombre de la empresa bastan. Solo entonces el reloj vuelve a cero."
+      }
+    },
+    {
+      "key": "candidate",
+      "en": {
+        "title": "The candidate",
+        "text": "It would be a milestone, but the check is missing. Candidates are listed in the record with their own label, and the [Navier–Stokes proof with an external force](https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little), from 8 September, is still waiting."
+      },
+      "es": {
+        "title": "El candidato",
+        "text": "Sería un salto, pero falta la comprobación. Los candidatos aparecen en el diario con su propia etiqueta, y la [prueba de Navier-Stokes con fuerza externa](https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little), del 8 de septiembre, sigue pendiente."
+      }
+    },
+    {
+      "key": "limit",
+      "en": {
+        "title": "The clock’s limit",
+        "text": "The list of milestones is a choice, and recent things always seem more important. That is why it is public and gets revised."
+      },
+      "es": {
+        "title": "El límite del reloj",
+        "text": "La lista de saltos es una elección, y lo reciente siempre parece más importante. Por eso es pública y se revisa."
+      }
+    },
+    {
+      "key": "who",
+      "en": {
+        "title": "Who writes it",
+        "text": "The texts are drafted by Claude, a model made by Anthropic, and checked before publishing. Anthropic appears in several entries: those need a source outside the company to be listed as Confirmed."
+      },
+      "es": {
+        "title": "Quién lo escribe",
+        "text": "Los textos los redacta Claude, un modelo de Anthropic, y se comprueban antes de publicarlos. Anthropic aparece en varias entradas: esas necesitan una fuente ajena a la empresa para figurar como Confirmado."
+      }
+    }
+  ]
+}

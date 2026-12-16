@@ -1,0 +1,128 @@
+[
+  {
+    "id": "arc-agi-3",
+    "unit": "%",
+    "max": 100,
+    "bars": [
+      { "label": { "en": "Claude Opus 4.6", "es": "Claude Opus 4.6" }, "value": 0.51 },
+      { "label": { "en": "GPT-5.6 Sol", "es": "GPT-5.6 Sol" }, "value": 7.78 },
+      { "label": { "en": "Claude Opus 5", "es": "Claude Opus 5" }, "value": 30.16 },
+      { "label": { "en": "GPT-6 Astra", "es": "GPT-6 Astra" }, "value": 62.7 },
+      { "label": { "en": "Claude Fable 5.2", "es": "Claude Fable 5.2" }, "value": 81.2 }
+    ],
+    "en": {
+      "front": "Artificial intelligence",
+      "figure": "81.2%",
+      "headline": "Best ARC-AGI-3 score with the standard setup",
+      "note": "Games the AI has never seen, whose rules it has to work out alone. With a provider’s adapter, which keeps its reasoning between moves, GPT-6.2 Astra reached 100% on 17 November. Evaluator: ARC Prize. Sources: [ARC Prize](https://arcprize.org/results) and [arXiv](https://arxiv.org/pdf/2607.28287)."
+    },
+    "es": {
+      "front": "Inteligencia artificial",
+      "figure": "81,2 %",
+      "headline": "Mejor nota en ARC-AGI-3 con la configuración estándar",
+      "note": "Juegos que la IA no ha visto y cuyas reglas debe descubrir sola. Con un adaptador del fabricante, que conserva el razonamiento entre jugadas, GPT-6.2 Astra llegó al 100 % el 17 de noviembre. Evaluador: ARC Prize. Fuentes: [ARC Prize](https://arcprize.org/results) y [arXiv](https://arxiv.org/pdf/2607.28287)."
+    }
+  },
+  {
+    "id": "metr-task-length",
+    "unit": " h",
+    "max": 27,
+    "bars": [
+      { "label": { "en": "March 2025", "es": "Marzo de 2025" }, "value": 1 },
+      { "label": { "en": "November 2026, at most", "es": "Noviembre de 2026, como máximo" }, "value": 27 }
+    ],
+    "en": {
+      "front": "Artificial intelligence",
+      "figure": "27 h",
+      "headline": "Longest task an AI completes half the time",
+      "note": "Hours of human work, on the checkable tasks of METR’s second test suite. The 2025 figure comes from the first suite, so the comparison is only a guide. Across both, the figure doubles every 110 days. Evaluator: METR, 20 November. Source: [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)."
+    },
+    "es": {
+      "front": "Inteligencia artificial",
+      "figure": "27 h",
+      "headline": "Tarea más larga que una IA resuelve la mitad de las veces",
+      "note": "Horas de trabajo humano, en las tareas comprobables de la segunda batería de METR. El dato de 2025 sale de la primera batería, así que la comparación es orientativa. Juntando ambas, la cifra se duplica cada 110 días. Evaluador: METR, 20 de noviembre. Fuente: [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)."
+    }
+  },
+  {
+    "id": "prime-gap",
+    "unit": "",
+    "max": 246,
+    "bars": [
+      { "label": { "en": "2014 to August 2026", "es": "De 2014 a agosto de 2026" }, "value": 246 },
+      { "label": { "en": "Stadlmann", "es": "Stadlmann" }, "value": 240 },
+      { "label": { "en": "Axiom Math", "es": "Axiom Math" }, "value": 212 },
+      { "label": { "en": "OpenAI", "es": "OpenAI" }, "value": 186 },
+      { "label": { "en": "Song, Yue", "es": "Song, Yue" }, "value": 168 }
+    ],
+    "en": {
+      "front": "Scientific discovery",
+      "figure": "168",
+      "headline": "Largest gap between infinitely many prime pairs",
+      "note": "Lower is better: the goal is 2. The 212, 186 and 182 records are listed as reported, not proved. The 168 one is awaiting review. Source: [IACR](https://iacr.org/news/item/31028)."
+    },
+    "es": {
+      "front": "Descubrimiento científico",
+      "figure": "168",
+      "headline": "Distancia máxima entre infinitas parejas de primos",
+      "note": "Cuanto menor, mejor: la meta es 2. Las marcas de 212, 186 y 182 figuran como comunicadas, no como demostradas. La de 168 está pendiente de revisión. Fuente: [IACR](https://iacr.org/news/item/31028)."
+    }
+  },
+  {
+    "id": "compute-campus",
+    "unit": " GW",
+    "max": 6,
+    "bars": [
+      { "label": { "en": "Colossus 3, planned", "es": "Colossus 3, en proyecto" }, "value": 6 },
+      { "label": { "en": "Largest today, approximate", "es": "El mayor hoy, aproximado" }, "value": 1 }
+    ],
+    "en": {
+      "front": "Computing",
+      "figure": "1 GW",
+      "headline": "Power of the largest AI campus running today",
+      "note": "SpaceX plans a 6-gigawatt one in Arizona, which has cleared only the first step. Figure reviewed on 7 November. Sources: [Singularity Tracker](https://singularitytracker.ai/) and [our record](/events/colossus-3)."
+    },
+    "es": {
+      "front": "Computación",
+      "figure": "1 GW",
+      "headline": "Potencia del mayor campus de IA en funcionamiento",
+      "note": "SpaceX planea uno de 6 gigavatios en Arizona, que solo ha superado el primer trámite. Dato revisado el 7 de noviembre. Fuentes: [Singularity Tracker](https://singularitytracker.ai/) y [nuestra ficha](/es/events/colossus-3)."
+    }
+  },
+  {
+    "id": "humanoid-homes",
+    "unit": "",
+    "max": null,
+    "bars": [],
+    "en": {
+      "front": "Robotics",
+      "figure": "30",
+      "headline": "Unfamiliar homes where a humanoid robot worked",
+      "note": "Figure says its Helix 2.5 system worked in them with no prior training in each one. The company says so, with no outside evaluator. September 2026. Source: [Figure](https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization)."
+    },
+    "es": {
+      "front": "Robótica",
+      "figure": "30",
+      "headline": "Casas desconocidas en las que funcionó un robot humanoide",
+      "note": "Figure dice que su sistema Helix 2.5 trabajó en ellas sin entrenamiento previo en cada una. Lo afirma la empresa, sin evaluador externo. Septiembre de 2026. Fuente: [Figure](https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization)."
+    }
+  },
+  {
+    "id": "ai-drugs",
+    "unit": "",
+    "max": null,
+    "bars": [],
+    "en": {
+      "front": "Human progress",
+      "figure": "0",
+      "headline": "AI-discovered drugs approved in the United States",
+      "note": "The most advanced, rentosertib, entered the final phase of trials in September. Figure from October 2026. Source: [Singularity Tracker](https://singularitytracker.ai/)."
+    },
+    "es": {
+      "front": "Progreso humano",
+      "figure": "0",
+      "headline": "Fármacos descubiertos por IA y aprobados en Estados Unidos",
+      "note": "El más avanzado, rentosertib, empezó la última fase de ensayos en septiembre. Dato de octubre de 2026. Fuente: [Singularity Tracker](https://singularitytracker.ai/)."
+    }
+  }
+]

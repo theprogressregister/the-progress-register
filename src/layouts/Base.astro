@@ -1,0 +1,85 @@
+---
+import '../styles/site.css';
+import { t, base } from '../i18n/ui.mjs';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+
+interface Props {
+  lang: 'en' | 'es';
+  title: string;
+  description: string;
+  /** Ruta sin prefijo de idioma, empezando por '/': '/', '/events/alexnet' */
+  path: string;
+  image?: string;
+  type?: 'website' | 'article';
+  variant?: 'leap' | 'cand' | 'plain' | null;
+  jsonLd?: unknown;
+  embed?: boolean;
+  noIndex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  path,
+  image = '/og/home.png',
+  type = 'website',
+  variant = null,
+  jsonLd,
+  embed = false,
+  noIndex = false,
+} = Astro.props;
+
+const ui = t(lang);
+const canonical = `${SITE_URL}${base(lang)}${path === '/' ? '/' : path}`;
+const alternates = (['en', 'es'] as const).map((code) => ({
+  code,
+  hreflang: code === 'en' ? 'en' : 'es',
+  href: `${SITE_URL}${base(code)}${path === '/' ? '/' : path}`,
+}));
+const ogImage = image.startsWith('http') ? image : `${SITE_URL}${image}`;
+---
+
+<!doctype html>
+<html lang={ui.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex,follow" />}
+    {
+      !embed &&
+        alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)
+    }
+    {!embed && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ui.locale.replace('-', '_')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={ui.rssTitle}
+      href={`${base(lang)}/rss.xml`}
+    />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={embed ? 'embed' : undefined} data-v={variant ?? undefined}>
+    <slot />
+  </body>
+</html>

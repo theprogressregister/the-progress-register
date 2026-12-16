@@ -1,0 +1,21 @@
+---
+import { t, base } from '../i18n/ui.mjs';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+const b = base(lang);
+---
+
+<footer class="band">
+  <div class="in">
+    <b>The Singularity</b>
+    <p>{ui.tagline}. {ui.description}</p>
+    <div class="feeds">
+      <span>{ui.feeds}:</span>
+      <a href={`${b}/rss.xml`}>RSS</a>
+      <a href="/events.json">JSON</a>
+      <a href={`${b}/embed/clock`}>{ui.clockEmbedTitle}</a>
+    </div>
+  </div>
+</footer>

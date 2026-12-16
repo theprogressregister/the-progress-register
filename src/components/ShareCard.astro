@@ -1,0 +1,11 @@
+---
+interface Props { title: string; date: string; status: string; candidate?: boolean }
+const { title, date, status, candidate = false } = Astro.props;
+---
+<div class={`card${candidate ? ' cand' : ''}`}>
+  <div>
+    <span>The Singularity</span>
+    <strong>{title}</strong>
+    <em>{date}<br />{status}</em>
+  </div>
+</div>

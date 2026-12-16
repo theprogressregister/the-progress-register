@@ -1,0 +1,19 @@
+{
+  "id": "cryptography-flaws",
+  "date": "2026-12-05",
+  "area": "sec",
+  "status": "by",
+  "kind": "candidate",
+  "short": null,
+  "figure": {
+    "en": "2",
+    "es": "2"
+  },
+  "sources": [
+    {
+      "name": "Anthropic + OpenAI",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    }
+  ],
+  "corrections": []
+}

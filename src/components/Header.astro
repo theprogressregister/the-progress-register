@@ -1,0 +1,24 @@
+---
+import { t, base, homePath } from '../i18n/ui.mjs';
+
+interface Props {
+  lang: 'en' | 'es';
+  /** Ruta equivalente en el otro idioma, sin prefijo: '/', '/events/alexnet' */
+  path: string;
+}
+const { lang, path } = Astro.props;
+const ui = t(lang);
+const b = base(lang);
+const otherHref = `${base(ui.other.code)}${path === '/' ? '/' : path}`;
+const sections = ['latest', 'record', 'timeline', 'measures', 'method'] as const;
+---
+
+<header class="top">
+  <div class="in">
+    <b><a href={homePath(lang)}>The Singularity</a></b>
+    <nav aria-label={ui.nav.record}>
+      {sections.map((s) => <a href={`${b}/#${s}`}>{ui.nav[s]}</a>)}
+    </nav>
+    <a class="lang" href={otherHref} hreflang={ui.other.code} lang={ui.other.code}>{ui.other.name}</a>
+  </div>
+</header>

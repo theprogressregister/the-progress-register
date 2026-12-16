@@ -1,0 +1,19 @@
+{
+  "id": "alphafold-2",
+  "date": "2020-11-30",
+  "area": "bio",
+  "status": "ok",
+  "kind": "leap",
+  "short": "AlphaFold 2",
+  "figure": {
+    "en": "50",
+    "es": "50"
+  },
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AlphaFold"
+    }
+  ],
+  "corrections": []
+}

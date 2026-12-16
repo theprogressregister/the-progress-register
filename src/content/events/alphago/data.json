@@ -1,0 +1,19 @@
+{
+  "id": "alphago",
+  "date": "2016-03-15",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "AlphaGo",
+  "figure": {
+    "en": "4–1",
+    "es": "4–1"
+  },
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+    }
+  ],
+  "corrections": []
+}

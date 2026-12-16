@@ -1,0 +1,41 @@
+---
+import { t, eventPath } from '../i18n/ui.mjs';
+import { featured, secondary } from '../lib/home.mjs';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+const lead = featured(events);
+const few = secondary(events, lead);
+---
+
+<section class="band" id="latest">
+  <div class="in">
+    <h2>{ui.latestTitle}</h2>
+    <div class="lead">
+      <div class="one">
+        {
+          lead && (
+            <a href={eventPath(lang, lead.id)}>
+              {lead.figure && <b>{lead.figure[lang]}</b>}
+              {lead.text[lang].figureCaption && <small>{lead.text[lang].figureCaption}</small>}
+              <h3>{lead.text[lang].title}</h3>
+              <p>{lead.text[lang].deck}</p>
+            </a>
+          )
+        }
+      </div>
+      <div class="few">
+        {
+          few.map((e) => (
+            <a href={eventPath(lang, e.id)}>
+              <span class="tag">{ui.area[e.area]}</span>
+              <h3>{e.text[lang].title}</h3>
+              <p>{e.text[lang].deck}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

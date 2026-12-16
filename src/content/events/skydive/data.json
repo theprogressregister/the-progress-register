@@ -1,0 +1,23 @@
+{
+  "id": "skydive",
+  "date": "2026-12-14",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "17×",
+    "es": "17×"
+  },
+  "sources": [
+    {
+      "name": "Analytics India Magazine",
+      "url": "https://analyticsindiamag.com/ai-news/openai-unveils-skydive-to-control-computers-through-voice-in-real-time"
+    },
+    {
+      "name": "ChatGPT release notes",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    }
+  ],
+  "corrections": []
+}

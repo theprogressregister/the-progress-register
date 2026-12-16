@@ -1,0 +1,19 @@
+{
+  "id": "imo-gold",
+  "date": "2025-07-21",
+  "area": "math",
+  "status": "ok",
+  "kind": "leap",
+  "short": "IMO",
+  "figure": {
+    "en": "35/42",
+    "es": "35/42"
+  },
+  "sources": [
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+    }
+  ],
+  "corrections": []
+}

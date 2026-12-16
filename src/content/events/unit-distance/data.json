@@ -1,0 +1,23 @@
+{
+  "id": "unit-distance",
+  "date": "2026-05-20",
+  "area": "math",
+  "status": "ok",
+  "kind": "leap",
+  "short": "Erdős",
+  "figure": {
+    "en": "80",
+    "es": "80"
+  },
+  "sources": [
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+    },
+    {
+      "name": "Effortless Math",
+      "url": "https://www.effortlessmath.com/blog/ai-math-breakthroughs-2026/"
+    }
+  ],
+  "corrections": []
+}

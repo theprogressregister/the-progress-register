@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-16",
+    "en": "ARC-AGI-3: we said the best score was 62.7%. That was GPT-6 Astra’s in September. It is now 81.2% with the standard setup and 100% with an adapter.",
+    "es": "ARC-AGI-3: decíamos que la mejor nota era 62,7 %. Era la de GPT-6 Astra en septiembre. Ahora es 81,2 % con la configuración estándar y 100 % con adaptador."
+  },
+  {
+    "date": "2026-12-16",
+    "en": "We removed “about 30 major maths problems solved”: the count mixed checked results with pending ones.",
+    "es": "Retiramos «unos 30 grandes problemas matemáticos resueltos»: el recuento mezclaba resultados comprobados con otros pendientes."
+  },
+  {
+    "date": "2026-12-16",
+    "en": "[Crashtral](/events/crashtral) moves from “Confirmed” to “Per its authors”: the model cannot be downloaded yet.",
+    "es": "[Crashtral](/es/events/crashtral) pasa de «Confirmado» a «Según sus autores»: el modelo todavía no se puede descargar."
+  },
+  {
+    "date": "2026-12-16",
+    "en": "[CellGemma](/events/cellgemma) was published on 1 December, not on the 6th.",
+    "es": "[CellGemma](/es/events/cellgemma) se publicó el 1 de diciembre, no el 6."
+  }
+]

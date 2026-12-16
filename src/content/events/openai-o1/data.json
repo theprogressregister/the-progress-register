@@ -1,0 +1,19 @@
+{
+  "id": "openai-o1",
+  "date": "2024-09-12",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "o1",
+  "figure": {
+    "en": "83%",
+    "es": "83 %"
+  },
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/OpenAI_o1"
+    }
+  ],
+  "corrections": []
+}

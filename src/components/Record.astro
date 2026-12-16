@@ -1,0 +1,163 @@
+---
+import { t, eventPath } from '../i18n/ui.mjs';
+import { recordFrom } from '../lib/home.mjs';
+import { monthYear, capitalise } from '../lib/format.mjs';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+const from = recordFrom(events);
+const currentMonth = events[0]?.date.slice(0, 7) ?? '';
+
+const rows = events.map((e) => ({
+  id: e.id,
+  date: e.date,
+  day: Number(e.date.slice(8)),
+  month: e.date.slice(0, 7),
+  monthLabel: capitalise(monthYear(e.date, lang)),
+  area: e.area,
+  areaLabel: ui.area[e.area],
+  kind: e.kind,
+  tag: e.kind ? ui.kind[e.kind] : ui.status[e.status],
+  title: e.text[lang].title,
+  deck: e.text[lang].deck,
+  href: eventPath(lang, e.id),
+  recent: e.date >= from,
+}));
+
+const chips = [
+  { key: 'all', label: ui.all },
+  { key: 'big', label: ui.big },
+  ...Object.entries(ui.area).map(([key, label]) => ({ key, label })),
+];
+
+/** Vista por defecto: el tramo reciente, agrupado por mes. */
+const visible = rows.filter((r) => r.recent);
+const groups: { month: string; label: string; note: boolean; rows: typeof visible }[] = [];
+for (const row of visible) {
+  let group = groups.at(-1);
+  if (!group || group.month !== row.month) {
+    group = { month: row.month, label: row.monthLabel, note: false, rows: [] };
+    groups.push(group);
+  }
+  group.rows.push(row);
+}
+for (const group of groups) {
+  group.note = group.month !== currentMonth && group.rows.every((r) => r.kind);
+}
+
+let lastDay = -1;
+---
+
+<section class="band" id="record">
+  <div class="in">
+    <h2>{ui.recordTitle}</h2>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label={ui.recordTitle}>
+        {
+          chips.map((c) => (
+            <button type="button" id={`c-${c.key}`} data-f={c.key} aria-pressed={c.key === 'all'}>
+              {c.label}
+            </button>
+          ))
+        }
+      </div>
+      <input type="search" id="q" placeholder={ui.search} aria-label={ui.search} />
+    </div>
+    <div id="feed">
+      {
+        groups.map((group) => (
+          <>
+            <p class="mon">{group.label}{group.note ? ui.onlyMilestone : ''}</p>
+            {group.rows.map((r) => {
+              const repeated = r.day === lastDay;
+              lastDay = r.day;
+              return (
+                <a class={`row ${r.kind === 'leap' ? 'leap' : r.kind === 'candidate' ? 'cand' : ''}`} href={r.href}>
+                  <time class="n" datetime={r.date}>{repeated ? '' : r.day}</time>
+                  <div>
+                    <h3>{r.title}</h3>
+                    <p>{r.deck}</p>
+                  </div>
+                  <div class="tag"><span>{r.areaLabel}</span><span>{r.tag}</span></div>
+                </a>
+              );
+            })}
+          </>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script
+  type="application/json"
+  id="record-data"
+  set:html={JSON.stringify({ rows, from, currentMonth, none: ui.none, only: ui.onlyMilestone })}
+/>
+
+<script>
+  const node = document.getElementById('record-data');
+  if (node) {
+    const data = JSON.parse(node.textContent || '{}');
+    const feed = document.getElementById('feed');
+    const chips = document.getElementById('chips');
+    const search = document.getElementById('q');
+    let filter = 'all';
+    let word = '';
+
+    const escapeHtml = (s) =>
+      s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+    const matches = (r) =>
+      !word || `${r.title} ${r.deck} ${r.areaLabel}`.toLowerCase().includes(word);
+
+    const render = () => {
+      const near = data.rows.filter(
+        (r) => r.recent && (filter === 'all' || (filter === 'big' ? r.kind : r.area === filter)) && matches(r),
+      );
+      const far =
+        word || filter === 'big'
+          ? data.rows.filter(
+              (r) => !r.recent && (filter === 'all' || (filter === 'big' ? r.kind : r.area === filter)) && matches(r),
+            )
+          : [];
+
+      let html = '';
+      let month = '';
+      let day = -1;
+      const list = [...near, ...far];
+      for (const r of list) {
+        if (r.month !== month) {
+          const note =
+            filter === 'all' && !word && r.month !== data.currentMonth && r.recent ? data.only : '';
+          html += `<p class="mon">${escapeHtml(r.monthLabel)}${note}</p>`;
+          month = r.month;
+          day = -1;
+        }
+        const cls = r.kind === 'leap' ? 'leap' : r.kind === 'candidate' ? 'cand' : '';
+        html += `<a class="row ${cls}" href="${r.href}"><time class="n" datetime="${r.date}">${
+          r.day === day ? '' : r.day
+        }</time><div><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.deck)}</p></div>
+        <div class="tag"><span>${escapeHtml(r.areaLabel)}</span><span>${escapeHtml(r.tag)}</span></div></a>`;
+        day = r.day;
+      }
+      feed.innerHTML = html || `<p class="none">${escapeHtml(data.none)}</p>`;
+    };
+
+    chips.addEventListener('click', (ev) => {
+      const button = ev.target instanceof Element ? ev.target.closest('button') : null;
+      if (!button) return;
+      filter = button.dataset.f;
+      for (const b of chips.querySelectorAll('button')) {
+        b.setAttribute('aria-pressed', String(b === button));
+      }
+      render();
+    });
+
+    search.addEventListener('input', (ev) => {
+      word = ev.target.value.trim().toLowerCase();
+      render();
+    });
+  }
+</script>

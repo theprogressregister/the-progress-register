@@ -1,0 +1,23 @@
+{
+  "name": "the-singularity",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs",
+    "check:build": "npm run build && npm run check",
+    "new": "node scripts/new-event.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/sitemap": "^3.6.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^5.18.2",
+    "satori": "^0.18.3",
+    "zod": "^3.25.76"
+  }
+}

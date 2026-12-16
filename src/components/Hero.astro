@@ -1,0 +1,137 @@
+---
+import { t, eventPath } from '../i18n/ui.mjs';
+import { leaps as leapsOf, gapsBetween, daysSinceLastLeap, mean } from '../lib/clock.mjs';
+import { ringsMarkup, DEFAULT_WIDTH } from '../lib/rings.mjs';
+import { fullDate } from '../lib/format.mjs';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+
+const leaps = leapsOf(events);
+const gaps = gapsBetween(leaps);
+const since = daysSinceLastLeap(events);
+const selected = leaps.length - 1;
+
+const recent = Math.min(4, gaps.length);
+const recentAvg = mean(gaps.slice(-recent));
+const oldAvg = mean(gaps.slice(0, recent));
+
+const svgInner = ringsMarkup(leaps, {
+  width: DEFAULT_WIDTH,
+  selected,
+  nowLabel: ui.now,
+});
+
+// Datos mínimos para que el navegador pueda redibujar y navegar entre saltos.
+const clockData = {
+  now: ui.now,
+  after: leaps.map((_, i) => (i ? ui.after(gaps[i - 1]) : ui.first)),
+  leaps: leaps.map((e, i) => ({
+    id: e.id,
+    date: e.date,
+    short: e.short,
+    title: e.text[lang].title,
+    deck: e.text[lang].deck,
+    full: fullDate(e.date, lang),
+    href: eventPath(lang, e.id),
+  })),
+  read: ui.read,
+  prev: ui.prev,
+  next: ui.next,
+  lastLeapDate: leaps.at(-1)?.date ?? null,
+};
+const last = clockData.leaps[selected];
+---
+
+<section class="hero">
+  <div class="in stage">
+    <div class="say">
+      <span class="count" id="since" data-last-leap={clockData.lastLeapDate}>{since}</span>
+      <h1>{ui.sinceHeadline}</h1>
+      <p>{ui.sinceLead(recent, recentAvg, oldAvg)}</p>
+      <p>{ui.homeLead}</p>
+    </div>
+    <div class="ring">
+      <svg
+        id="rings"
+        role="img"
+        aria-label={ui.ringsLabel(leaps.length)}
+        viewBox={`0 0 ${DEFAULT_WIDTH} ${DEFAULT_WIDTH}`}
+        set:html={svgInner}
+      />
+    </div>
+    <div class="pick" id="pick" aria-live="polite">
+      <time datetime={last.date}>{last.full}</time>
+      <h2>{last.title}</h2>
+      <p>{clockData.after[selected]}. {last.deck}</p>
+      <div>
+        <button type="button" id="pv" aria-label={ui.prev} disabled={selected === 0}>←</button>
+        <button type="button" id="nx" aria-label={ui.next} disabled={true}>→</button>
+        <a href={last.href}>{ui.read}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="clock-data" set:html={JSON.stringify(clockData)} />
+
+<script>
+  import { ringsMarkup } from '../lib/rings.mjs';
+  import { utc, todayUTC, DAY } from '../lib/clock.mjs';
+
+  const node = document.getElementById('clock-data');
+  if (node) {
+    const data = JSON.parse(node.textContent || '{}');
+    const svg = document.getElementById('rings');
+    const pick = document.getElementById('pick');
+    let selected = data.leaps.length - 1;
+
+    // El contador se recalcula en el navegador: siempre dice la verdad,
+    // aunque la página se construyera hace días.
+    const since = document.getElementById('since');
+    if (since && data.lastLeapDate) {
+      since.textContent = String(
+        Math.max(0, Math.round((todayUTC() - utc(data.lastLeapDate)) / DAY)),
+      );
+    }
+
+    const draw = () => {
+      const w = svg.clientWidth;
+      if (!w) return;
+      svg.setAttribute('viewBox', `0 0 ${w} ${w}`);
+      svg.innerHTML = ringsMarkup(data.leaps, { width: w, selected, nowLabel: data.now });
+    };
+
+    const render = () => {
+      const e = data.leaps[selected];
+      pick.innerHTML = `<time datetime="${e.date}">${e.full}</time><h2>${e.title}</h2>
+        <p>${data.after[selected]}. ${e.deck}</p>
+        <div><button type="button" id="pv" aria-label="${data.prev}" ${selected ? '' : 'disabled'}>←</button>
+        <button type="button" id="nx" aria-label="${data.next}" ${selected < data.leaps.length - 1 ? '' : 'disabled'}>→</button>
+        <a href="${e.href}">${data.read}</a></div>`;
+      draw();
+    };
+
+    svg.addEventListener('click', (ev) => {
+      const i = ev.target instanceof Element ? ev.target.getAttribute('data-i') : null;
+      if (i != null) {
+        selected = Number(i);
+        render();
+      }
+    });
+
+    pick.addEventListener('click', (ev) => {
+      const button = ev.target instanceof Element ? ev.target.closest('button') : null;
+      if (!button) return;
+      const id = button.id;
+      selected += id === 'pv' ? -1 : 1;
+      render();
+      const target = document.getElementById(id);
+      (target && !target.disabled ? target : pick.querySelector('button:not([disabled])'))?.focus();
+    });
+
+    new ResizeObserver(draw).observe(svg);
+    draw();
+  }
+</script>

@@ -1,0 +1,23 @@
+{
+  "id": "alphafold-kinome",
+  "date": "2026-12-10",
+  "area": "bio",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "150 M",
+    "es": "150 M"
+  },
+  "sources": [
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+      "name": "CampusX",
+      "url": "https://campusxblogs.substack.com/p/top-ai-news-of-the-week-41-december"
+    }
+  ],
+  "corrections": []
+}

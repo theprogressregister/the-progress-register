@@ -1,0 +1,19 @@
+{
+  "id": "crashtral",
+  "date": "2026-12-04",
+  "area": "tech",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "55,049",
+    "es": "55.049"
+  },
+  "sources": [
+    {
+      "name": "MarkTechPost",
+      "url": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/"
+    }
+  ],
+  "corrections": []
+}

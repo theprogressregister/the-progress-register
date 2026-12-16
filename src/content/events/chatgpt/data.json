@@ -1,0 +1,19 @@
+{
+  "id": "chatgpt",
+  "date": "2022-11-30",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "ChatGPT",
+  "figure": {
+    "en": "5 days",
+    "es": "5 días"
+  },
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ChatGPT"
+    }
+  ],
+  "corrections": []
+}

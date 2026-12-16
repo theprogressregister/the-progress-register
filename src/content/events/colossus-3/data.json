@@ -1,0 +1,23 @@
+{
+  "id": "colossus-3",
+  "date": "2026-12-09",
+  "area": "tech",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "6 GW",
+    "es": "6 GW"
+  },
+  "sources": [
+    {
+      "name": "AZ Family",
+      "url": "https://www.azfamily.com/2026/12/10/cochise-county-commission-votes-7-2-advance-50b-spacex-data-center-project/"
+    },
+    {
+      "name": "Singularity Tracker",
+      "url": "https://singularitytracker.ai/"
+    }
+  ],
+  "corrections": []
+}

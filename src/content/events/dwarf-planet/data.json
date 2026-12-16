@@ -1,0 +1,19 @@
+{
+  "id": "dwarf-planet",
+  "date": "2026-12-08",
+  "area": "space",
+  "status": "rev",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "700–900 km",
+    "es": "700–900 km"
+  },
+  "sources": [
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+    }
+  ],
+  "corrections": []
+}

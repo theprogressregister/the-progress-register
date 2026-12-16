@@ -1,0 +1,57 @@
+---
+import { t } from '../i18n/ui.mjs';
+import { inlineToHtml } from '../lib/inline.mjs';
+import { shortDate } from '../lib/format.mjs';
+import method from '../data/method.json';
+import siteCorrections from '../data/corrections.json';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+
+// Las correcciones generales y las de cada ficha, juntas y por fecha.
+const fromEvents = events.flatMap((e: any) =>
+  (e.corrections ?? []).map((c: any) => ({ date: c.date, en: c.en, es: c.es })),
+);
+const corrections = [...siteCorrections, ...fromEvents].sort((a, b) => (a.date < b.date ? 1 : -1));
+---
+
+<section class="band" id="method">
+  <div class="in">
+    <h2>{ui.methodTitle}</h2>
+    <div class="st">
+      {
+        method.statuses.map((s: any) => (
+          <div>
+            <h3>{s[lang].title}</h3>
+            <p>{s[lang].text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="rules">
+      {
+        method.rules.map((r: any) => (
+          <div>
+            <h3>{r[lang].title}</h3>
+            <p set:html={inlineToHtml(r[lang].text)} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="fix">
+      <h3>{ui.correctionsTitle}</h3>
+      {corrections.length === 0 && <p>{ui.noCorrections}</p>}
+      <ul id="fix">
+        {
+          corrections.map((c: any) => (
+            <li>
+              <time datetime={c.date}>{shortDate(c.date, lang)}</time>
+              <span set:html={inlineToHtml(c[lang])} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

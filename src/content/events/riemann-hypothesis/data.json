@@ -1,0 +1,31 @@
+{
+  "id": "riemann-hypothesis",
+  "date": "2026-11-20",
+  "area": "math",
+  "status": "ok",
+  "kind": "leap",
+  "short": "Riemann",
+  "figure": {
+    "en": "1859",
+    "es": "1859"
+  },
+  "sources": [
+    {
+      "name": "Lean community",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    },
+    {
+      "name": "Andrew Sutherland, MIT",
+      "url": "https://math.mit.edu/~drew/grh/"
+    },
+    {
+      "name": "arXiv: proof audit",
+      "url": "https://arxiv.org/pdf/2612.08225"
+    },
+    {
+      "name": "Wikipedia: Millennium problems",
+      "url": "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"
+    }
+  ],
+  "corrections": []
+}

@@ -1,0 +1,44 @@
+---
+import { t } from '../i18n/ui.mjs';
+import { inlineToHtml } from '../lib/inline.mjs';
+import { formatNumber } from '../lib/format.mjs';
+import measures from '../data/measures.json';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+---
+
+<section class="band" id="measures">
+  <div class="in">
+    <h2>{ui.measuresTitle}</h2>
+    <div class="ms">
+      {
+        measures.map((m: any) => (
+          <div class="m">
+            <span>{m[lang].front}</span>
+            <b>{m[lang].figure}</b>
+            <h3>{m[lang].headline}</h3>
+            {m.bars?.length > 0 && (
+              <dl>
+                {m.bars.map((bar: any) => (
+                  <div>
+                    <dt>
+                      <span>{bar.label[lang]}</span>
+                      <span>
+                        {formatNumber(bar.value, lang)}
+                        {m.unit === '%' && lang === 'es' ? ' %' : m.unit}
+                      </span>
+                    </dt>
+                    <dd style={`--w:${((bar.value / m.max) * 100).toFixed(1)}%`} />
+                  </div>
+                ))}
+              </dl>
+            )}
+            <p set:html={inlineToHtml(m[lang].note)} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

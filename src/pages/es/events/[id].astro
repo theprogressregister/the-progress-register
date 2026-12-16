@@ -1,0 +1,15 @@
+---
+import EventPage from '../../../components/EventPage.astro';
+import { loadEvents } from '../../../lib/content.mjs';
+
+export async function getStaticPaths() {
+  const events = loadEvents();
+  return events.map((event, i) => ({
+    params: { id: event.id },
+    props: { event, newer: events[i - 1] ?? null, older: events[i + 1] ?? null },
+  }));
+}
+
+const { event, newer, older } = Astro.props;
+---
+<EventPage lang="es" event={event} newer={newer} older={older} />

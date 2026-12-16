@@ -1,0 +1,58 @@
+---
+import { t, eventPath } from '../i18n/ui.mjs';
+import { gapGroups, leaps as leapsOf, gapsBetween } from '../lib/clock.mjs';
+import { formatDate, monthYear } from '../lib/format.mjs';
+import { inlineToHtml } from '../lib/inline.mjs';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+
+const leaps = leapsOf(events);
+const first = leaps[0];
+const groups = gapGroups(events);
+const max = Math.max(...gapsBetween(leaps), 1);
+
+const intro = first
+  ? inlineToHtml(
+      ui.timelineIntro(first.id, first.text[lang].title, monthYear(first.date, lang)),
+    )
+  : '';
+const year = (iso: string) => iso.slice(0, 4);
+---
+
+<section class="band" id="timeline">
+  <div class="in">
+    <h2>{ui.timelineTitle}</h2>
+    <p class="intro" set:html={intro} />
+    <div id="leaps">
+      {
+        groups.map((group) => (
+          <div class="grp">
+            <div class="avg">
+              <b>{group.mean}</b>
+              <span>
+                {group.last
+                  ? ui.avgSince(year(group.from))
+                  : ui.avgBetween(year(group.from), year(group.to))}
+              </span>
+            </div>
+            <div>
+              {group.events.map((e, i) => (
+                <a class="g" href={eventPath(lang, e.id)}>
+                  <div>
+                    <strong>{e.text[lang].title}</strong>
+                    <time datetime={e.date}>
+                      {formatDate(e.date, lang, { month: 'short', year: 'numeric' })}
+                    </time>
+                  </div>
+                  <i style={`--w:${((group.gaps[i] / max) * 100).toFixed(1)}%`}>{group.gaps[i]}</i>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

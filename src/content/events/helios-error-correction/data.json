@@ -1,0 +1,19 @@
+{
+  "id": "helios-error-correction",
+  "date": "2026-12-02",
+  "area": "tech",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "30 → 8",
+    "es": "30 → 8"
+  },
+  "sources": [
+    {
+      "name": "Interesting Engineering",
+      "url": "https://interestingengineering.com/ai-robotics/7-quantum-computing-breakthroughs-that-made-headlines-in-2026"
+    }
+  ],
+  "corrections": []
+}

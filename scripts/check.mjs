@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+// Comprobación de calidad. Falla si algo no cumple las reglas del proyecto.
+//
+//   node scripts/check.mjs              todo, enlaces incluidos
+//   node scripts/check.mjs --no-links   sin tocar la red
+//   node scripts/check.mjs --only <id>  una sola noticia
+//
+// Lo que se comprueba:
+//   · el esquema de data.json y los dos idiomas de cada noticia
+//   · que las cifras coincidan entre inglés y español
+//   · que los enlaces respondan
+//   · que no haya noticias repetidas
+//   · las reglas editoriales que se pueden medir
+
+import { loadEvents, LANGS } from '../src/lib/content.mjs';
+import { numbersIn, missing } from '../src/lib/numbers.mjs';
+import { isoToday, utc } from '../src/lib/clock.mjs';
+
+const args = process.argv.slice(2);
+const checkLinks = !args.includes('--no-links');
+const onlyIndex = args.indexOf('--only');
+const only = onlyIndex >= 0 ? args[onlyIndex + 1] : null;
+
+/** @type {{level:'error'|'warn', where:string, message:string}[]} */
+const found = [];
+const error = (where, message) => found.push({ level: 'error', where, message });
+const warn = (where, message) => found.push({ level: 'warn', where, message });
+
+let events;
+try {
+  events = loadEvents();
+} catch (err) {
+  console.error(`✗ ${err.message}`);
+  process.exit(1);
+}
+if (only) events = events.filter((e) => e.id === only);
+if (!events.length) {
+  console.error(only ? `✗ No existe la noticia "${only}"` : '✗ No hay noticias');
+  process.exit(1);
+}
+
+const today = isoToday();
+const allText = (e, lang) => {
+  const t = e.text[lang];
+  return [t.title, t.deck, ...t.what, ...t.why, ...t.unknown, t.figureCaption ?? ''].join(' ');
+};
+
+// ── 1. Cifras: las mismas en los dos idiomas ────────────────────────────────
+for (const e of events) {
+  const en = numbersIn(allText(e, 'en'), 'en');
+  const es = numbersIn(allText(e, 'es'), 'es');
+  const onlyEn = missing(en, es, 'up');
+  const onlyEs = missing(es, en, 'down');
+  if (onlyEn.length) error(e.id, `cifras solo en inglés: ${onlyEn.join(', ')}`);
+  if (onlyEs.length) error(e.id, `cifras solo en español: ${onlyEs.join(', ')}`);
+
+  if (e.figure) {
+    const fEn = numbersIn(e.figure.en, 'en');
+    const fEs = numbersIn(e.figure.es, 'es');
+    if (missing(fEn, fEs, 'up').length || missing(fEs, fEn, 'down').length) {
+      error(e.id, `la cifra clave no coincide: "${e.figure.en}" / "${e.figure.es}"`);
+    }
+  }
+}
+
+// ── 2. Noticias repetidas ───────────────────────────────────────────────────
+const key = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort()
+    .join(' ');
+
+const seenTitle = new Map();
+const seenSource = new Map();
+for (const e of events) {
+  for (const lang of LANGS) {
+    const k = `${lang}:${key(e.text[lang].title)}`;
+    if (seenTitle.has(k)) error(e.id, `mismo titular que "${seenTitle.get(k)}" (${lang})`);
+    else seenTitle.set(k, e.id);
+  }
+  for (const s of e.sources) {
+    const url = s.url.replace(/[#?].*$/, '').replace(/\/$/, '');
+    if (seenSource.has(url)) warn(e.id, `comparte fuente con "${seenSource.get(url)}": ${url}`);
+    else seenSource.set(url, e.id);
+  }
+}
+
+// ── 3. Reglas editoriales que se pueden medir ───────────────────────────────
+const perDay = new Map();
+for (const e of events) {
+  perDay.set(e.date, (perDay.get(e.date) ?? 0) + 1);
+
+  if (e.date > today) error(e.id, `la fecha ${e.date} está en el futuro`);
+
+  if (e.kind === 'leap') {
+    if (e.status !== 'ok') error(e.id, 'un gran salto solo puede estar en estado "ok" (Confirmado)');
+    if (!e.short) error(e.id, 'un gran salto necesita el campo "short" para el reloj');
+  }
+  if (e.kind === 'candidate' && e.status === 'ok') {
+    warn(e.id, 'un candidato confirmado debería pasar a gran salto o dejar de ser candidato');
+  }
+
+  // Las noticias nuevas siempre dicen qué no se sabe.
+  const isNew = e.date >= '2026-12-17';
+  if (isNew && e.text.en.unknown.length === 0) error(e.id, 'falta la sección "## unknown"');
+  if (isNew && e.text.es.unknown.length === 0) error(e.id, 'falta la sección "## unknown" en español');
+
+  // Si la noticia es de Anthropic, "Confirmado" exige una fuente ajena.
+  const mentionsAnthropic = /anthropic|claude/i.test(allText(e, 'en'));
+  if (mentionsAnthropic && e.status === 'ok') {
+    const outside = e.sources.some((s) => !/anthropic\.com/i.test(s.url));
+    if (!outside) {
+      error(e.id, 'noticia sobre Anthropic en estado "Confirmado" sin ninguna fuente ajena a Anthropic');
+    }
+  }
+
+  // Solo avisa de los saltos recientes: los históricos ya están asentados.
+  const ageDays = (utc(today) - utc(e.date)) / 86400000;
+  if (e.sources.length < 2 && e.status === 'ok' && e.kind === 'leap' && ageDays < 365) {
+    warn(e.id, 'un gran salto confirmado con una sola fuente');
+  }
+}
+for (const [date, n] of perDay) {
+  if (n > 3) error(date, `${n} noticias ese día; el máximo son 3`);
+}
+
+// ── 4. Enlaces ──────────────────────────────────────────────────────────────
+const UA = 'the-singularity-linkcheck/1.0 (+https://github.com/)';
+
+async function head(url) {
+  for (const method of ['HEAD', 'GET']) {
+    try {
+      const response = await fetch(url, {
+        method,
+        redirect: 'follow',
+        headers: { 'user-agent': UA, accept: '*/*' },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (response.status === 405 && method === 'HEAD') continue;
+      return { status: response.status };
+    } catch (err) {
+      if (method === 'GET') return { status: 0, reason: err.name === 'TimeoutError' ? 'sin respuesta' : err.message };
+    }
+  }
+  return { status: 0, reason: 'sin respuesta' };
+}
+
+async function pool(items, worker, size = 6) {
+  const queue = [...items];
+  const runners = Array.from({ length: Math.min(size, queue.length) }, async () => {
+    while (queue.length) await worker(queue.shift());
+  });
+  await Promise.all(runners);
+}
+
+if (checkLinks) {
+  const urls = [...new Set(events.flatMap((e) => e.sources.map((s) => `${e.id}\u0000${s.url}`)))];
+  process.stderr.write(`Comprobando ${urls.length} enlaces…\n`);
+  await pool(urls, async (item) => {
+    const [id, url] = item.split('\u0000');
+    const { status, reason } = await head(url);
+    // 403, 429 y 451: el sitio bloquea a los robots, no es que el enlace esté roto.
+    if (status === 404 || status === 410) error(id, `enlace roto (${status}): ${url}`);
+    else if (status === 0) error(id, `el enlace no responde (${reason}): ${url}`);
+    else if (status >= 400) warn(id, `el enlace responde ${status} a un robot: ${url}`);
+  });
+}
+
+// ── Resultado ───────────────────────────────────────────────────────────────
+const errors = found.filter((f) => f.level === 'error');
+const warnings = found.filter((f) => f.level === 'warn');
+
+for (const f of warnings) console.log(`⚠ ${f.where}: ${f.message}`);
+for (const f of errors) console.log(`✗ ${f.where}: ${f.message}`);
+
+const n = events.length;
+if (errors.length) {
+  console.log(`\n${errors.length} problema(s) en ${n} noticia(s). No se publica.`);
+  process.exit(1);
+}
+console.log(`\n✓ ${n} noticia(s) correctas${warnings.length ? `, ${warnings.length} aviso(s)` : ''}.`);

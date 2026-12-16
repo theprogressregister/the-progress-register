@@ -1,0 +1,19 @@
+{
+  "id": "transformer",
+  "date": "2017-06-12",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "Transformer",
+  "figure": {
+    "en": "8",
+    "es": "8"
+  },
+  "sources": [
+    {
+      "name": "arXiv",
+      "url": "https://arxiv.org/abs/1706.03762"
+    }
+  ],
+  "corrections": []
+}

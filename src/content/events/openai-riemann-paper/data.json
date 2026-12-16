@@ -1,0 +1,27 @@
+{
+  "id": "openai-riemann-paper",
+  "date": "2026-12-12",
+  "area": "math",
+  "status": "rev",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "145",
+    "es": "145"
+  },
+  "sources": [
+    {
+      "name": "AGI Hunt: paper",
+      "url": "https://agihunt.info/en/p/1a274748b20fff2302528980c67"
+    },
+    {
+      "name": "AGI Hunt: code",
+      "url": "https://agihunt.info/en/p/1a272e03cd6ea6ac55202422043"
+    },
+    {
+      "name": "AGI Hunt: checks",
+      "url": "https://agihunt.info/en/p/1a27215cef40819d9bf0b738d31"
+    }
+  ],
+  "corrections": []
+}

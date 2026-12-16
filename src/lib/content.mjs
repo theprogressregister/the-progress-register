@@ -1,0 +1,173 @@
+// Carga y valida las noticias de src/content/events.
+// Lo usan tanto la web (en construcción) como scripts/check.mjs.
+
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
+
+export const LANGS = /** @type {const} */ (['en', 'es']);
+export const AREAS = /** @type {const} */ (['ai', 'math', 'bio', 'tech', 'space', 'sec']);
+export const STATUSES = /** @type {const} */ (['ok', 'by', 'rev']);
+export const KINDS = /** @type {const} */ (['leap', 'candidate']);
+export const SECTIONS = /** @type {const} */ (['what', 'why', 'unknown']);
+
+// La raíz del proyecto: tanto `astro build` como `node scripts/check.mjs`
+// se ejecutan desde ahí.
+export const ROOT = process.env.PROJECT_ROOT || process.cwd();
+export const EVENTS_DIR = join(ROOT, 'src', 'content', 'events');
+
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const dataSchema = z.object({
+  id: z.string().regex(slug, 'el id debe ser minúsculas y guiones'),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'la fecha debe ser AAAA-MM-DD'),
+  area: z.enum(AREAS),
+  status: z.enum(STATUSES),
+  kind: z.enum(KINDS).nullable().default(null),
+  short: z.string().min(1).nullable().default(null),
+  figure: z
+    .object({ en: z.string().min(1), es: z.string().min(1) })
+    .nullable()
+    .default(null),
+  sources: z
+    .array(z.object({ name: z.string().min(1), url: z.string().url() }))
+    .min(1, 'cada noticia necesita al menos una fuente'),
+  corrections: z
+    .array(
+      z.object({
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        en: z.string().min(1),
+        es: z.string().min(1),
+      }),
+    )
+    .default([]),
+});
+
+export const textSchema = z.object({
+  title: z.string().min(1).max(120),
+  deck: z.string().min(1).max(300),
+  figureCaption: z.string().min(1).optional(),
+  what: z.array(z.string().min(1)).min(1, 'falta la sección "what"'),
+  why: z.array(z.string().min(1)).min(1, 'falta la sección "why"'),
+  unknown: z.array(z.string().min(1)).default([]),
+});
+
+/**
+ * Separa el frontmatter YAML sencillo (clave: "valor JSON") del cuerpo.
+ * @param {string} raw
+ */
+function splitFrontmatter(raw) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) throw new Error('falta el frontmatter entre --- y ---');
+  /** @type {Record<string,string>} */
+  const meta = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const kv = line.match(/^([A-Za-z][\w]*):\s*(.*)$/);
+    if (!kv) throw new Error(`línea de frontmatter no válida: ${line}`);
+    const value = kv[2].trim();
+    meta[kv[1]] =
+      value.startsWith('"') || value.startsWith('[') || value.startsWith('{')
+        ? JSON.parse(value)
+        : value;
+  }
+  return { meta, body: match[2] };
+}
+
+/**
+ * Divide el cuerpo en secciones `## what`, `## why`, `## unknown`.
+ * @param {string} body
+ */
+function splitSections(body) {
+  /** @type {Record<string,string[]>} */
+  const out = { what: [], why: [], unknown: [] };
+  let current = null;
+  for (const block of body.split(/\r?\n\s*\r?\n/)) {
+    const text = block.trim();
+    if (!text) continue;
+    const heading = text.match(/^##\s+(\w+)\s*$/);
+    if (heading) {
+      const key = heading[1].toLowerCase();
+      if (!SECTIONS.includes(/** @type {any} */ (key))) {
+        throw new Error(`sección desconocida "## ${heading[1]}"`);
+      }
+      current = key;
+      continue;
+    }
+    if (!current) throw new Error('hay texto antes de la primera sección "## what"');
+    out[current].push(text.replace(/\s*\r?\n\s*/g, ' '));
+  }
+  return out;
+}
+
+/**
+ * @param {string} id
+ * @param {'en'|'es'} lang
+ */
+export function loadText(id, lang) {
+  const file = join(EVENTS_DIR, id, `${lang}.md`);
+  if (!existsSync(file)) throw new Error(`falta ${lang}.md`);
+  const { meta, body } = splitFrontmatter(readFileSync(file, 'utf8'));
+  const parsed = textSchema.safeParse({ ...meta, ...splitSections(body) });
+  if (!parsed.success) {
+    throw new Error(parsed.error.issues.map((i) => `${i.path.join('.') || lang}: ${i.message}`).join('; '));
+  }
+  return parsed.data;
+}
+
+/** Lista de ids presentes en disco. */
+export function eventIds() {
+  return readdirSync(EVENTS_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+}
+
+/**
+ * Carga todas las noticias, de la más nueva a la más antigua.
+ * Lanza un error con todos los problemas juntos si algo no valida.
+ */
+export function loadEvents() {
+  /** @type {string[]} */
+  const problems = [];
+  /** @type {any[]} */
+  const events = [];
+
+  for (const id of eventIds()) {
+    const dataFile = join(EVENTS_DIR, id, 'data.json');
+    if (!existsSync(dataFile)) {
+      problems.push(`${id}: falta data.json`);
+      continue;
+    }
+    let data;
+    try {
+      data = dataSchema.parse(JSON.parse(readFileSync(dataFile, 'utf8')));
+    } catch (err) {
+      const issues = err?.issues
+        ? err.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')
+        : err.message;
+      problems.push(`${id}/data.json: ${issues}`);
+      continue;
+    }
+    if (data.id !== id) problems.push(`${id}: el campo id dice "${data.id}"`);
+
+    /** @type {Record<string, any>} */
+    const text = {};
+    for (const lang of LANGS) {
+      try {
+        text[lang] = loadText(id, lang);
+      } catch (err) {
+        problems.push(`${id}/${lang}.md: ${err.message}`);
+      }
+    }
+    if (text.en && text.es) events.push({ ...data, text });
+  }
+
+  if (problems.length) {
+    const error = new Error(`Contenido no válido:\n  - ${problems.join('\n  - ')}`);
+    error.problems = problems;
+    throw error;
+  }
+
+  return events.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? -1 : 1));
+}

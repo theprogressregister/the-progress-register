@@ -1,0 +1,19 @@
+{
+  "id": "cohere-transcribe-2",
+  "date": "2026-12-07",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "4.39%",
+    "es": "4,39 %"
+  },
+  "sources": [
+    {
+      "name": "Cohere",
+      "url": "https://cohere.com/blog/transcribe-2"
+    }
+  ],
+  "corrections": []
+}

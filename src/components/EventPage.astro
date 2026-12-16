@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ShareCard from './ShareCard.astro';
+import { t, eventPath } from '../i18n/ui.mjs';
+import { paragraphsToHtml } from '../lib/inline.mjs';
+import { fullDate, shortDate } from '../lib/format.mjs';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+
+interface Props { lang: 'en' | 'es'; event: any; newer: any | null; older: any | null }
+const { lang, event, newer, older } = Astro.props;
+const ui = t(lang);
+const text = event.text[lang];
+const path = `/events/${event.id}`;
+const figure = event.figure?.[lang] ?? null;
+const variant = event.kind === 'leap' ? 'leap' : event.kind === 'candidate' ? 'cand' : 'plain';
+const image = `/og/${lang}/${event.id}.png`;
+
+const corrections = (event.corrections ?? []).slice().sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: text.title,
+  description: text.deck,
+  datePublished: event.date,
+  dateModified: corrections[0]?.date ?? event.date,
+  inLanguage: ui.locale,
+  url: `${SITE_URL}${eventPath(lang, event.id)}`,
+  mainEntityOfPage: `${SITE_URL}${eventPath(lang, event.id)}`,
+  image: [`${SITE_URL}${image}`],
+  articleSection: ui.area[event.area],
+  creditText: ui.status[event.status],
+  isAccessibleForFree: true,
+  author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  citation: event.sources.map((s: any) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
+};
+---
+
+<Base
+  lang={lang}
+  title={`${text.title} — ${SITE_NAME}`}
+  description={text.deck}
+  path={path}
+  image={image}
+  type="article"
+  variant={variant}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} path={path} />
+  <article>
+    <header class="sh">
+      <div class="in">
+        <div class="meta">
+          <strong>{ui.status[event.status]}</strong>
+          {event.kind && <span>{ui.kind[event.kind]}</span>}
+          <span>{ui.area[event.area]}</span>
+          <time datetime={event.date}>{fullDate(event.date, lang)}</time>
+        </div>
+        <h1 tabindex="-1">{text.title}</h1>
+        <p class="deck">{text.deck}</p>
+      </div>
+    </header>
+
+    <div class="band" style="padding-top:0">
+      <div class="in sb">
+        <div class="txt">
+          <h2>{ui.what}</h2>
+          <Fragment set:html={paragraphsToHtml(text.what)} />
+          <h2>{ui.why}</h2>
+          <Fragment set:html={paragraphsToHtml(text.why)} />
+          {
+            text.unknown.length > 0 && (
+              <>
+                <h2>{ui.unknown}</h2>
+                <Fragment set:html={paragraphsToHtml(text.unknown)} />
+              </>
+            )
+          }
+          {
+            corrections.length > 0 && (
+              <>
+                <h2>{ui.correctionsTitle}</h2>
+                <ul class="fixlist">
+                  {corrections.map((c: any) => (
+                    <li>
+                      <time datetime={c.date}>{shortDate(c.date, lang)}</time> — {c[lang]}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </div>
+
+        <div class="side">
+          {
+            figure && (
+              <div class="key">
+                <b class={figure.length > 6 ? 'long' : undefined}>{figure}</b>
+                {text.figureCaption && <span>{text.figureCaption}</span>}
+              </div>
+            )
+          }
+          <h2>{ui.sources}</h2>
+          <ul>
+            {event.sources.map((s: any) => (
+              <li><a href={s.url} rel="noopener">{s.name}</a></li>
+            ))}
+          </ul>
+          <h2>{ui.share}</h2>
+          <ShareCard
+            title={text.title}
+            date={shortDate(event.date, lang)}
+            status={ui.status[event.status]}
+            candidate={event.kind === 'candidate'}
+          />
+          <button
+            type="button"
+            id="copy"
+            data-text={`${text.title}\n\n${text.deck}\n\n${event.sources[0].url}`}
+            data-copy={ui.copy}
+            data-ok={ui.copied}
+            data-ko={ui.copyFailed}>{ui.copy}</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="band pn" aria-label={ui.nav.record}>
+      <div class="in" style="display:contents">
+        {
+          older && (
+            <a href={eventPath(lang, older.id)}>
+              <span class="tag">{ui.older}</span>
+              <strong>{older.text[lang].title}</strong>
+            </a>
+          )
+        }
+        {
+          newer && (
+            <a href={eventPath(lang, newer.id)}>
+              <span class="tag">{ui.newer}</span>
+              <strong>{newer.text[lang].title}</strong>
+            </a>
+          )
+        }
+      </div>
+    </nav>
+  </article>
+  <Footer lang={lang} />
+</Base>
+
+<style is:global>
+  .fixlist li { border-top: 1px solid var(--line); padding-block: 12px; font-size: 17px }
+  .fixlist time { color: var(--soft) }
+</style>
+
+<script>
+  const button = document.getElementById('copy');
+  button?.addEventListener('click', async () => {
+    const { text = '', copy = '', ok = '', ko = '' } = button.dataset;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = ok;
+    } catch {
+      button.textContent = ko;
+    }
+    setTimeout(() => { button.textContent = copy; }, 1800);
+  });
+</script>

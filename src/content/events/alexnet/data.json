@@ -1,0 +1,19 @@
+{
+  "id": "alexnet",
+  "date": "2012-09-30",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "AlexNet",
+  "figure": {
+    "en": "15.3%",
+    "es": "15,3 %"
+  },
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AlexNet"
+    }
+  ],
+  "corrections": []
+}

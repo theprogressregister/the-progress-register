@@ -1,0 +1,16 @@
+{
+  "id": "gpt-4",
+  "date": "2023-03-14",
+  "area": "ai",
+  "status": "ok",
+  "kind": "leap",
+  "short": "GPT-4",
+  "figure": null,
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/GPT-4"
+    }
+  ],
+  "corrections": []
+}

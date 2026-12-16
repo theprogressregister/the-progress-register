@@ -1,0 +1,19 @@
+{
+  "id": "cellgemma",
+  "date": "2026-12-01",
+  "area": "bio",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "1 M",
+    "es": "1 M"
+  },
+  "sources": [
+    {
+      "name": "Google DeepMind",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+    }
+  ],
+  "corrections": []
+}

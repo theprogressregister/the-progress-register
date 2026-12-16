@@ -1,0 +1,19 @@
+{
+  "id": "gpt-6-3-astra",
+  "date": "2026-12-11",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "24 h",
+    "es": "24 h"
+  },
+  "sources": [
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    }
+  ],
+  "corrections": []
+}

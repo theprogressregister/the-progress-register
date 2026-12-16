@@ -1,0 +1,16 @@
+{
+  "id": "medgemma-2",
+  "date": "2026-12-03",
+  "area": "bio",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": null,
+  "sources": [
+    {
+      "name": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+    }
+  ],
+  "corrections": []
+}

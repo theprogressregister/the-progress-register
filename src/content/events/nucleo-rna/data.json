@@ -1,0 +1,23 @@
+{
+  "id": "nucleo-rna",
+  "date": "2026-12-15",
+  "area": "bio",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "1st",
+    "es": "1.º"
+  },
+  "sources": [
+    {
+      "name": "AGI Hunt",
+      "url": "https://agihunt.info/en/p/1a275f34ab26c47c3c94e8ca099"
+    },
+    {
+      "name": "X: @chaitjo",
+      "url": "https://x.com/chaitjo/status/2132550696247705749"
+    }
+  ],
+  "corrections": []
+}
