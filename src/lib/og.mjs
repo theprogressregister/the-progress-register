@@ -65,7 +65,7 @@ const circle = (radius, color) => ({
 /**
  * @param {{title:string, date:string, status:string, candidate?:boolean, kicker?:string}} card
  */
-function tree({ title, date, status, candidate = false, kicker = 'The Singularity' }) {
+function tree({ title, date, status, candidate = false, kicker = 'The Progress Register' }) {
   const palette = candidate ? PALETTE.candidate : PALETTE.normal;
   const pad = 60;
   const inner = WIDTH - pad * 2;

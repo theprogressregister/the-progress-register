@@ -1,4 +1,4 @@
-# The Singularity
+# The Progress Register
 
 Registro diario de avances en IA, ciencia y tecnología, en inglés y español.
 La confianza es el producto: es mejor no publicar que publicar algo que no se sostiene.

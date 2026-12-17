@@ -130,7 +130,7 @@ for (const [date, n] of perDay) {
 }
 
 // ── 4. Enlaces ──────────────────────────────────────────────────────────────
-const UA = 'the-singularity-linkcheck/1.0 (+https://github.com/)';
+const UA = 'the-progress-register-linkcheck/1.0 (+https://github.com/)';
 
 async function head(url) {
   for (const method of ['HEAD', 'GET']) {
