@@ -16,13 +16,22 @@ mañana, un apodo de X no.
 - Descripción: `The living record of human progress`
 - Si está, coger también `@ProgressRegistr` como defensa.
 
-### 2. GitHub
+### 2. GitHub — usuario `theprogressregister` ✔
 
-- Repositorio **público**, llamado `the-progress-register`.
+Cuenta creada. Falta el repositorio:
+
+- **Público**, llamado `the-progress-register`.
 - **Vacío**: sin README, sin `.gitignore` y sin licencia, o el primer envío chocará.
+- Rama por defecto `main`, la que GitHub propone. El workflow publica desde ahí y
+  la rama local ya se llama igual.
 - Público porque el plan gratuito solo permite exigir aprobaciones en repositorios públicos.
 
-Hace falta pasarle a Claude el nombre de usuario para que suba el trabajo.
+**Para que Claude pueda subir el trabajo** hace falta una llave SSH. Claude genera el par
+en `~/.ssh` y Alfonso pega la mitad pública en *Settings → SSH and GPG keys → New SSH key*.
+La mitad privada no sale del PC, no aparece en el chat y no entra en el repositorio.
+
+**Y después, proteger `main`** en *Settings → Branches*: exigir una propuesta antes de
+fusionar. Así ni Claude puede escribir en `main` aunque quiera, que es lo que pide la regla.
 
 ### 3. Cloudflare
 
