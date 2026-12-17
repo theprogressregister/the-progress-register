@@ -16,4 +16,4 @@ Much of what a cell does depends on the shape of its RNA, which is harder to pre
 
 ## unknown
 
-The work is a preprint and has not been peer reviewed. The summary that spread it says it beats AlphaFold 3, but gives no figures for the comparison and does not say whether the model can be downloaded.
+The work is a preprint and has not been peer reviewed. The code is public under an open licence, but the comparison with AlphaFold 3 rests on figures the authors measured themselves, and CASP17 has not published its own assessment of the entries.

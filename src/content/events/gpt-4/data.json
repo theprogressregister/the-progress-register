@@ -8,8 +8,12 @@
   "figure": null,
   "sources": [
     {
-      "name": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/GPT-4"
+      "name": "OpenAI",
+      "url": "https://openai.com/index/gpt-4-research/"
+    },
+    {
+      "name": "arXiv: technical report",
+      "url": "https://arxiv.org/abs/2303.08774"
     }
   ],
   "corrections": []

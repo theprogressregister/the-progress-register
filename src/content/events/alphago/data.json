@@ -11,8 +11,12 @@
   },
   "sources": [
     {
-      "name": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+      "name": "Nature: the paper",
+      "url": "https://www.nature.com/articles/nature16961"
+    },
+    {
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/research/alphago/"
     }
   ],
   "corrections": []

@@ -11,8 +11,8 @@
   },
   "sources": [
     {
-      "name": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/ChatGPT"
+      "name": "OpenAI",
+      "url": "https://openai.com/index/chatgpt/"
     }
   ],
   "corrections": []

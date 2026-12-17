@@ -11,8 +11,12 @@
   },
   "sources": [
     {
-      "name": "AGI Hunt",
-      "url": "https://agihunt.info/en/p/1a275f34ab26c47c3c94e8ca099"
+      "name": "Nucleo: the code",
+      "url": "https://github.com/RNA-Structure-AI-HHMI/nucleo"
+    },
+    {
+      "name": "CASP17",
+      "url": "https://predictioncenter.org/casp17/"
     },
     {
       "name": "X: @chaitjo",
