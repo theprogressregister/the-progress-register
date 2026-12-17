@@ -1,19 +1,19 @@
 ---
 title: "Mistral presents an AI that simulates crashes"
-deck: "Crashtral works out in minutes how a whole car deforms in a frontal impact."
-figureCaption: "simulated crashes used to train it"
+deck: "Crashtral works out in seconds how a whole car deforms in a frontal impact."
+figureCaption: "simulated crashes used to pre-train it"
 ---
 
 ## what
 
-Mistral trained Crashtral on 55,049 simulations of ten vehicles. The model predicts how each part of the car moves and bends.
+Mistral built a set of 55,000 crash simulations across eight vehicle designs and pre-trained Crashtral on 40,000 of them. The model predicts how each part of the car moves and bends.
 
-A full crash takes about six minutes to compute, where a conventional program can need up to a day. Stellantis and TCS are evaluating it on their own data.
+It answers in seconds, where a conventional run takes hours or days on hundreds or thousands of processor cores. The largest of its three sizes has 1.5 billion parameters. Stellantis is evaluating it against its own crash data, and the engineering firm TCS is exploring a collaboration.
 
 ## why
 
-Carmakers run many simulations before they build a prototype. If each one drops from hours to minutes, they can try more designs.
+Carmakers run tens of thousands of simulations before building a prototype, and each one costs hours on a computing cluster. A model that answers in seconds changes how many designs they can afford to try.
 
 ## unknown
 
-It only covers frontal crashes into a wall at 56 km/h. On a pickup it had not seen, it was off by 106 millimetres, which fell to 17 after training on 100 examples. The weights are promised for January: today there is only a demo.
+It only covers frontal impacts; side and rear are promised later. Every figure comes from Mistral and is measured against its own simulations, not against physical crash tests. The weights are due on Hugging Face in January 2027, so until then nobody outside the company can check it.
