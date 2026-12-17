@@ -76,7 +76,11 @@ Para empezar una ficha: `npm run new -- <id>`.
 
 Los dos idiomas · el esquema de `data.json` · que las cifras coincidan entre idiomas ·
 que los enlaces respondan · titulares repetidos · fechas futuras · más de tres noticias en un día ·
-las reglas de gran salto y de Anthropic.
+las reglas de gran salto y de Anthropic · que alguna fuente sea original.
+
+De los enlaces: un 404 y un dominio que no resuelve son errores. Un servidor que responde
+403 a los robots o que no coge el teléfono es solo un aviso —la página se lee bien desde un
+navegador— y no impide publicar.
 
 Avisos (`⚠`) no bloquean; errores (`✗`) sí.
 

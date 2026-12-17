@@ -161,6 +161,12 @@ for (const [date, n] of perDay) {
 // ── 4. Enlaces ──────────────────────────────────────────────────────────────
 const UA = 'the-progress-register-linkcheck/1.0 (+https://github.com/)';
 
+// Un dominio que no resuelve está muerto de verdad, y eso es un error. Que un
+// servidor no coja el teléfono es cosa suya: math.mit.edu rechaza las conexiones
+// de los centros de datos donde corre GitHub, y la página se lee perfectamente
+// desde un navegador. Eso es un aviso, no un motivo para no publicar.
+const SIN_DOMINIO = new Set(['ENOTFOUND', 'EAI_AGAIN']);
+
 async function pedir(url) {
   for (const method of ['HEAD', 'GET']) {
     try {
@@ -173,7 +179,13 @@ async function pedir(url) {
       if (response.status === 405 && method === 'HEAD') continue;
       return { status: response.status };
     } catch (err) {
-      if (method === 'GET') return { status: 0, reason: err.name === 'TimeoutError' ? 'sin respuesta' : err.message };
+      if (method === 'GET') {
+        return {
+          status: 0,
+          code: err.cause?.code ?? err.name,
+          reason: err.name === 'TimeoutError' ? 'sin respuesta' : err.message,
+        };
+      }
     }
   }
   return { status: 0, reason: 'sin respuesta' };
@@ -206,10 +218,11 @@ if (checkLinks) {
   process.stderr.write(`Comprobando ${urls.length} enlaces…\n`);
   await pool(urls, async (item) => {
     const [id, url] = item.split('\u0000');
-    const { status, reason } = await head(url);
+    const { status, reason, code } = await head(url);
     // 403, 429 y 451: el sitio bloquea a los robots, no es que el enlace esté roto.
     if (status === 404 || status === 410) error(id, `enlace roto (${status}): ${url}`);
-    else if (status === 0) error(id, `el enlace no responde (${reason}): ${url}`);
+    else if (status === 0 && SIN_DOMINIO.has(code)) error(id, `el dominio no existe (${code}): ${url}`);
+    else if (status === 0) warn(id, `no se pudo conectar (${code}): ${url}`);
     else if (status >= 400) warn(id, `el enlace responde ${status} a un robot: ${url}`);
   });
 }
