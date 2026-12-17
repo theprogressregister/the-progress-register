@@ -37,4 +37,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Crea el proyecto si no existe. Si ya existe, el comando falla y da igual:
+          # asi no hay que crearlo a mano en el panel, que desde el movil es incomodo.
+          preCommands: wrangler pages project create the-progress-register --production-branch=main || true
           command: pages deploy dist --project-name=the-progress-register

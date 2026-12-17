@@ -37,10 +37,11 @@ fusionar. Así ni Claude puede escribir en `main` aunque quiera, que es lo que p
 
 Cuenta gratuita en `dash.cloudflare.com/sign-up`, y dentro tres cosas.
 
-**El proyecto.** *Workers & Pages* → *Create* → pestaña **Pages** → **Upload assets**,
-llamado `the-progress-register`. Tiene que ser de subida directa, **no** conectado a
-GitHub: si se conecta, Cloudflare intenta construir el sitio por su cuenta y choca con
-el workflow, que ya lo construye y lo sube con Wrangler. Se puede crear vacío.
+**El proyecto.** No hace falta crearlo a mano: el workflow lo crea en el primer
+despliegue si no existe. Si se crea a mano, es *Workers & Pages* → *Create application* →
+**Upload your static files**, llamado `the-progress-register`. Lo que **nunca** se usa es
+*From Git repository*: conectado, Cloudflare construye el sitio por su cuenta y choca con
+el workflow, que ya lo construye y lo sube con Wrangler.
 
 **El `Account ID`.** Está en la dirección del panel: `dash.cloudflare.com/<account-id>`.
 También aparece en la barra lateral de *Workers & Pages*.
