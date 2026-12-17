@@ -6,13 +6,17 @@
   "kind": null,
   "short": null,
   "figure": {
-    "en": "55,049",
-    "es": "55.049"
+    "en": "40,000",
+    "es": "40.000"
   },
   "sources": [
     {
-      "name": "MarkTechPost",
-      "url": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/"
+      "name": "Mistral",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics"
+    },
+    {
+      "name": "arXiv",
+      "url": "https://arxiv.org/abs/2612.04257"
     }
   ],
   "corrections": []

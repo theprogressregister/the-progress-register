@@ -10,7 +10,7 @@
 //   · que las cifras coincidan entre inglés y español
 //   · que los enlaces respondan
 //   · que no haya noticias repetidas
-//   · las reglas editoriales que se pueden medir
+//   · las reglas editoriales que se pueden medir, incluida la fuente original
 
 import { loadEvents, LANGS } from '../src/lib/content.mjs';
 import { numbersIn, missing } from '../src/lib/numbers.mjs';
@@ -22,6 +22,28 @@ const onlyIndex = args.indexOf('--only');
 const only = onlyIndex >= 0 ? args[onlyIndex + 1] : null;
 
 /** @type {{level:'error'|'warn', where:string, message:string}[]} */
+// Dominios que nunca cuentan como fuente original (regla 1). Agregadores,
+// enciclopedias y redes sociales: sirven para encontrar la noticia, no para
+// sostenerla. La lista se amplía según aparezcan.
+const NEVER_ORIGINAL = new RegExp(
+  [
+    'wikipedia\\.org',
+    'agihunt\\.info',
+    'singularitytracker\\.ai',
+    'marktechpost\\.com',
+    'analyticsindiamag\\.com',
+    'interestingengineering\\.com',
+    'letsdatascience\\.com',
+    'effortlessmath\\.com',
+    'substack\\.com',
+    'medium\\.com',
+    '(^|//)(x|twitter)\\.com',
+    'reddit\\.com',
+    'news\\.ycombinator\\.com',
+  ].join('|'),
+  'i',
+);
+
 const found = [];
 const error = (where, message) => found.push({ level: 'error', where, message });
 const warn = (where, message) => found.push({ level: 'warn', where, message });
@@ -124,6 +146,13 @@ for (const e of events) {
   if (e.sources.length < 2 && e.status === 'ok' && e.kind === 'leap' && ageDays < 365) {
     warn(e.id, 'un gran salto confirmado con una sola fuente');
   }
+
+  // Regla 1: hace falta una fuente original. Estos dominios nunca lo son —
+  // resumen, enciclopedian o reenvían el trabajo de otro. Si una noticia se
+  // apoya solo en ellos, la cifra que lleva no la ha contrastado nadie.
+  if (e.sources.length && e.sources.every((s) => NEVER_ORIGINAL.test(s.url))) {
+    warn(e.id, 'ninguna fuente es original: hay que ir al artículo, el repositorio o el anuncio');
+  }
 }
 for (const [date, n] of perDay) {
   if (n > 3) error(date, `${n} noticias ese día; el máximo son 3`);
@@ -132,7 +161,13 @@ for (const [date, n] of perDay) {
 // ── 4. Enlaces ──────────────────────────────────────────────────────────────
 const UA = 'the-progress-register-linkcheck/1.0 (+https://github.com/)';
 
-async function head(url) {
+// Un dominio que no resuelve está muerto de verdad, y eso es un error. Que un
+// servidor no coja el teléfono es cosa suya: math.mit.edu rechaza las conexiones
+// de los centros de datos donde corre GitHub, y la página se lee perfectamente
+// desde un navegador. Eso es un aviso, no un motivo para no publicar.
+const SIN_DOMINIO = new Set(['ENOTFOUND', 'EAI_AGAIN']);
+
+async function pedir(url) {
   for (const method of ['HEAD', 'GET']) {
     try {
       const response = await fetch(url, {
@@ -144,10 +179,30 @@ async function head(url) {
       if (response.status === 405 && method === 'HEAD') continue;
       return { status: response.status };
     } catch (err) {
-      if (method === 'GET') return { status: 0, reason: err.name === 'TimeoutError' ? 'sin respuesta' : err.message };
+      if (method === 'GET') {
+        return {
+          status: 0,
+          code: err.cause?.code ?? err.name,
+          reason: err.name === 'TimeoutError' ? 'sin respuesta' : err.message,
+        };
+      }
     }
   }
   return { status: 0, reason: 'sin respuesta' };
+}
+
+// Un fallo de red no es un enlace roto. El servidor de GitHub falla de vez en
+// cuando, y sin reintento un parpadeo de medio segundo bloquea la publicación
+// del día por un enlace que está perfectamente vivo. Solo se reintenta cuando
+// no hubo respuesta: un 404 es un 404 a la primera.
+async function head(url) {
+  let ultimo = { status: 0, reason: 'sin respuesta' };
+  for (let intento = 1; intento <= 3; intento++) {
+    ultimo = await pedir(url);
+    if (ultimo.status !== 0) return ultimo;
+    if (intento < 3) await new Promise((listo) => setTimeout(listo, intento * 2000));
+  }
+  return ultimo;
 }
 
 async function pool(items, worker, size = 6) {
@@ -163,10 +218,11 @@ if (checkLinks) {
   process.stderr.write(`Comprobando ${urls.length} enlaces…\n`);
   await pool(urls, async (item) => {
     const [id, url] = item.split('\u0000');
-    const { status, reason } = await head(url);
+    const { status, reason, code } = await head(url);
     // 403, 429 y 451: el sitio bloquea a los robots, no es que el enlace esté roto.
     if (status === 404 || status === 410) error(id, `enlace roto (${status}): ${url}`);
-    else if (status === 0) error(id, `el enlace no responde (${reason}): ${url}`);
+    else if (status === 0 && SIN_DOMINIO.has(code)) error(id, `el dominio no existe (${code}): ${url}`);
+    else if (status === 0) warn(id, `no se pudo conectar (${code}): ${url}`);
     else if (status >= 400) warn(id, `el enlace responde ${status} a un robot: ${url}`);
   });
 }

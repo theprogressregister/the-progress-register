@@ -11,12 +11,12 @@
   },
   "sources": [
     {
-      "name": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Jacobian_conjecture"
-    },
-    {
       "name": "Archive of Formal Proofs",
       "url": "https://isa-afp.org/entries/Jacobian_Counterexample.html"
+    },
+    {
+      "name": "arXiv: Gao, an independent account",
+      "url": "https://arxiv.org/abs/2608.00222"
     }
   ],
   "corrections": []

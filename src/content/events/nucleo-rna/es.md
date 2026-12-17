@@ -16,4 +16,4 @@ Muchos procesos de la célula dependen de la forma del ARN, que es más difícil
 
 ## unknown
 
-El trabajo es un borrador sin revisión por pares. El resumen que lo difundió dice que supera a AlphaFold 3, pero no da la comparación en cifras ni aclara si el modelo se puede descargar.
+El trabajo es un borrador sin revisión por pares. El código está publicado con licencia libre, pero la comparación con AlphaFold 3 se apoya en cifras medidas por los propios autores, y CASP17 no ha publicado todavía su valoración de las participaciones.

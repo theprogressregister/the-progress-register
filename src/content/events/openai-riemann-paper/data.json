@@ -11,16 +11,16 @@
   },
   "sources": [
     {
-      "name": "AGI Hunt: paper",
-      "url": "https://agihunt.info/en/p/1a274748b20fff2302528980c67"
+      "name": "OpenAI: the paper",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf"
     },
     {
-      "name": "AGI Hunt: code",
-      "url": "https://agihunt.info/en/p/1a272e03cd6ea6ac55202422043"
+      "name": "OpenAI: the Lean code",
+      "url": "https://github.com/openai/math"
     },
     {
-      "name": "AGI Hunt: checks",
-      "url": "https://agihunt.info/en/p/1a27215cef40819d9bf0b738d31"
+      "name": "Andrew Sutherland, MIT: the checks",
+      "url": "https://math.mit.edu/~drew/erh/"
     }
   ],
   "corrections": []

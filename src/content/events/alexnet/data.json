@@ -11,8 +11,12 @@
   },
   "sources": [
     {
-      "name": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/AlexNet"
+      "name": "NeurIPS: the paper",
+      "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html"
+    },
+    {
+      "name": "arXiv: the ImageNet challenge",
+      "url": "https://arxiv.org/abs/1409.0575"
     }
   ],
   "corrections": []
