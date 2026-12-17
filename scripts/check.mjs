@@ -161,7 +161,7 @@ for (const [date, n] of perDay) {
 // ── 4. Enlaces ──────────────────────────────────────────────────────────────
 const UA = 'the-progress-register-linkcheck/1.0 (+https://github.com/)';
 
-async function head(url) {
+async function pedir(url) {
   for (const method of ['HEAD', 'GET']) {
     try {
       const response = await fetch(url, {
@@ -177,6 +177,20 @@ async function head(url) {
     }
   }
   return { status: 0, reason: 'sin respuesta' };
+}
+
+// Un fallo de red no es un enlace roto. El servidor de GitHub falla de vez en
+// cuando, y sin reintento un parpadeo de medio segundo bloquea la publicación
+// del día por un enlace que está perfectamente vivo. Solo se reintenta cuando
+// no hubo respuesta: un 404 es un 404 a la primera.
+async function head(url) {
+  let ultimo = { status: 0, reason: 'sin respuesta' };
+  for (let intento = 1; intento <= 3; intento++) {
+    ultimo = await pedir(url);
+    if (ultimo.status !== 0) return ultimo;
+    if (intento < 3) await new Promise((listo) => setTimeout(listo, intento * 2000));
+  }
+  return ultimo;
 }
 
 async function pool(items, worker, size = 6) {
