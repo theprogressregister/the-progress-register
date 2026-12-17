@@ -10,7 +10,7 @@
 //   · que las cifras coincidan entre inglés y español
 //   · que los enlaces respondan
 //   · que no haya noticias repetidas
-//   · las reglas editoriales que se pueden medir
+//   · las reglas editoriales que se pueden medir, incluida la fuente original
 
 import { loadEvents, LANGS } from '../src/lib/content.mjs';
 import { numbersIn, missing } from '../src/lib/numbers.mjs';
@@ -22,6 +22,28 @@ const onlyIndex = args.indexOf('--only');
 const only = onlyIndex >= 0 ? args[onlyIndex + 1] : null;
 
 /** @type {{level:'error'|'warn', where:string, message:string}[]} */
+// Dominios que nunca cuentan como fuente original (regla 1). Agregadores,
+// enciclopedias y redes sociales: sirven para encontrar la noticia, no para
+// sostenerla. La lista se amplía según aparezcan.
+const NEVER_ORIGINAL = new RegExp(
+  [
+    'wikipedia\\.org',
+    'agihunt\\.info',
+    'singularitytracker\\.ai',
+    'marktechpost\\.com',
+    'analyticsindiamag\\.com',
+    'interestingengineering\\.com',
+    'letsdatascience\\.com',
+    'effortlessmath\\.com',
+    'substack\\.com',
+    'medium\\.com',
+    '(^|//)(x|twitter)\\.com',
+    'reddit\\.com',
+    'news\\.ycombinator\\.com',
+  ].join('|'),
+  'i',
+);
+
 const found = [];
 const error = (where, message) => found.push({ level: 'error', where, message });
 const warn = (where, message) => found.push({ level: 'warn', where, message });
@@ -123,6 +145,13 @@ for (const e of events) {
   const ageDays = (utc(today) - utc(e.date)) / 86400000;
   if (e.sources.length < 2 && e.status === 'ok' && e.kind === 'leap' && ageDays < 365) {
     warn(e.id, 'un gran salto confirmado con una sola fuente');
+  }
+
+  // Regla 1: hace falta una fuente original. Estos dominios nunca lo son —
+  // resumen, enciclopedian o reenvían el trabajo de otro. Si una noticia se
+  // apoya solo en ellos, la cifra que lleva no la ha contrastado nadie.
+  if (e.sources.length && e.sources.every((s) => NEVER_ORIGINAL.test(s.url))) {
+    warn(e.id, 'ninguna fuente es original: hay que ir al artículo, el repositorio o el anuncio');
   }
 }
 for (const [date, n] of perDay) {

@@ -44,8 +44,11 @@ Un resumen de prensa que repite la nota de la empresa **no** convierte `by` en `
    sin adjetivos de propaganda («revolucionario», «histórico») y sin signos de admiración.
 4. **Qué no se sabe.** Toda ficha nueva lleva la sección `## unknown`. Si no hay nada que no se
    sepa, es que no se ha mirado lo suficiente.
-5. **Cifras.** Cada cifra sale de su fuente y aparece igual en los dos idiomas. La única diferencia
-   admitida es la escala: *billion* en inglés es *mil millones* en español.
+5. **Cifras.** Cada cifra se lee en la fuente **original** —el artículo, el repositorio, el
+   anuncio—, nunca en un resumen de prensa que la repita: un agregador copia mal y nadie lo
+   revisa. Si la única cifra disponible viene de segunda mano, no se publica. Aparece igual en
+   los dos idiomas, y la única diferencia admitida es la escala: *billion* en inglés es
+   *mil millones* en español.
 6. **Entre una y tres noticias al día**, la más importante primero. Las menores que sobren esperan
    al día siguiente, con su fecha real. Si un día no hay nada que cumpla, se publica una ficha
    histórica del archivo en vez de inflar una noticia floja.

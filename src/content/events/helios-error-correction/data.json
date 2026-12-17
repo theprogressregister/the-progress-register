@@ -11,8 +11,12 @@
   },
   "sources": [
     {
-      "name": "Interesting Engineering",
-      "url": "https://interestingengineering.com/ai-robotics/7-quantum-computing-breakthroughs-that-made-headlines-in-2026"
+      "name": "Quantinuum",
+      "url": "https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding"
+    },
+    {
+      "name": "arXiv: the paper",
+      "url": "https://arxiv.org/abs/2612.02257"
     }
   ],
   "corrections": []

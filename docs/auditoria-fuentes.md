@@ -21,13 +21,13 @@ qué se ha arreglado y qué sigue flojo.
 | `prime-gap-168` | Agregador sobrando | IACR + Universidad de Illinois |
 | `nsa-warning` | Citaba a Axios sin enlazarlo | Axios + Scripps News |
 | `alphafold-kinome` | Agregador sobrando | Google DeepMind |
+| `helios-error-correction` | Única fuente un repaso anual de *Interesting Engineering* | Nota de prensa de Quantinuum + arXiv 2612.02257 |
 
 Seis de esos diez primeros son **grandes saltos**: son los que mueven el reloj,
 así que eran justo los que peor sostenidos estaban.
 
 ## Sigue flojo, pendiente de decidir
 
-- `helios-error-correction` — única fuente *Interesting Engineering*, que no es original.
 - `dwarf-planet` — única fuente Anthropic. Está en `rev`, así que no infringe la regla 2,
   pero un hallazgo astronómico debería poder citar al observatorio o al artículo.
 - `colossus-3` — *AZ Family* (televisión local, sí es original) y *Singularity Tracker*,
@@ -41,6 +41,16 @@ así que eran justo los que peor sostenidos estaban.
 El contraejemplo de la conjetura de Jacobi: Gao lo fecha el **19 de julio de 2026** y
 el Archive of Formal Proofs el **20**. La ficha usa el 19. Las dos fuentes son buenas;
 hace falta el anuncio original de Alpöge para zanjarlo.
+
+## La regla que faltaba
+
+El comprobador tiene ahora una lista de dominios que **nunca** son fuente original
+(Wikipedia, agregadores, Substack, Medium, X, Reddit, Hacker News). Si una ficha se
+apoya solo en ellos, avisa. Habría cazado las once de arriba.
+
+La regla 5 de `CLAUDE.md` ya no dice solo que las cifras coincidan entre idiomas:
+dice que cada cifra se lee en la fuente original y que, si solo existe de segunda
+mano, no se publica.
 
 ## Lo que esto enseña
 
