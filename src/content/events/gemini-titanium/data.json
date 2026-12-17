@@ -1,0 +1,23 @@
+{
+  "id": "gemini-titanium",
+  "date": "2026-12-16",
+  "area": "sec",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "140",
+    "es": "140"
+  },
+  "sources": [
+    {
+      "name": "Google: the announcement",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    },
+    {
+      "name": "Google DeepMind: the Fairwind Program",
+      "url": "https://deepmind.google/fairwind-program/"
+    }
+  ],
+  "corrections": []
+}

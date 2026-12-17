@@ -1,0 +1,27 @@
+{
+  "id": "superconductor-270k",
+  "date": "2026-12-16",
+  "area": "tech",
+  "status": "rev",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "270 K",
+    "es": "270 K"
+  },
+  "sources": [
+    {
+      "name": "Nature: Song et al.",
+      "url": "https://www.nature.com/articles/s41586-026-11438-y"
+    },
+    {
+      "name": "Nature: Wu et al.",
+      "url": "https://www.nature.com/articles/s41586-026-11437-z"
+    },
+    {
+      "name": "Nature: Du et al.",
+      "url": "https://www.nature.com/articles/s41586-026-11367-w"
+    }
+  ],
+  "corrections": []
+}
