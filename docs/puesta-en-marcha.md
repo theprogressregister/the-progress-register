@@ -35,10 +35,20 @@ fusionar. Así ni Claude puede escribir en `main` aunque quiera, que es lo que p
 
 ### 3. Cloudflare
 
-- Cuenta gratuita → *Workers & Pages* → proyecto llamado `the-progress-register`.
-- El `Account ID` está en la barra lateral del panel.
-- El token se crea en *My Profile → API Tokens*, plantilla **Edit Cloudflare Workers**
-  (o uno a medida con permiso *Cloudflare Pages: Edit*).
+Cuenta gratuita en `dash.cloudflare.com/sign-up`, y dentro tres cosas.
+
+**El proyecto.** *Workers & Pages* → *Create* → pestaña **Pages** → **Upload assets**,
+llamado `the-progress-register`. Tiene que ser de subida directa, **no** conectado a
+GitHub: si se conecta, Cloudflare intenta construir el sitio por su cuenta y choca con
+el workflow, que ya lo construye y lo sube con Wrangler. Se puede crear vacío.
+
+**El `Account ID`.** Está en la dirección del panel: `dash.cloudflare.com/<account-id>`.
+También aparece en la barra lateral de *Workers & Pages*.
+
+**El token.** *My Profile → API Tokens* → *Create Token* → **Create Custom Token**, con
+un solo permiso: *Account* → **Cloudflare Pages** → **Edit**. La plantilla «Edit Cloudflare
+Workers» también suele valer, pero concede de más; el permiso de Pages es el mínimo que
+hace falta. El token se enseña una sola vez.
 
 ### 4. Dominio
 
