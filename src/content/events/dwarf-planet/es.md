@@ -16,4 +16,4 @@ Los datos llevaban años publicados. El hallazgo sugiere que en los archivos ast
 
 ## unknown
 
-Sigue siendo un candidato: las medidas están enviadas al Centro de Planetas Menores. El tamaño depende de cuánta luz refleje su superficie. No es el hipotético Planeta Nueve.
+Sigue siendo un candidato. El Centro de Planetas Menores ya lo tiene catalogado como 2010 WD81, con una órbita calculada y la primera observación de TESS fechada el 3 de diciembre de 2019; eso confirma que el objeto existe y por dónde va, no lo grande que es. El diámetro depende de cuánta luz refleje su superficie, y esa estimación sigue siendo solo de Anthropic. No es el hipotético Planeta Nueve.

@@ -16,4 +16,4 @@ The data had been public for years. The find suggests that astronomical archives
 
 ## unknown
 
-It is still a candidate: the measurements have been sent to the Minor Planet Center. Its size depends on how much light its surface reflects. It is not the hypothetical Planet Nine.
+It is still a candidate. The Minor Planet Center now lists it as 2010 WD81, with a computed orbit and a first TESS observation dated 3 December 2019; that confirms the object exists and where it goes, not how big it is. The diameter depends on how much light its surface reflects, and that estimate is still Anthropic's alone. It is not the hypothetical Planet Nine.

@@ -22,25 +22,46 @@ qué se ha arreglado y qué sigue flojo.
 | `nsa-warning` | Citaba a Axios sin enlazarlo | Axios + Scripps News |
 | `alphafold-kinome` | Agregador sobrando | Google DeepMind |
 | `helios-error-correction` | Única fuente un repaso anual de *Interesting Engineering* | Nota de prensa de Quantinuum + arXiv 2612.02257 |
+| `dwarf-planet` | Única fuente Anthropic | Anthropic + la ficha del objeto en el Minor Planet Center |
+| `colossus-3` | *Singularity Tracker*, que es un agregador | AZ Family + ABC15, dos televisiones locales con reportería propia |
+| `unit-distance` | *Effortless Math*, que no es una fuente seria | OpenAI + el artículo de los nueve matemáticos que rehicieron la construcción |
+| `cryptography-flaws` | Única fuente el comunicado conjunto | El comunicado + CyberScoop |
 
 Seis de esos diez primeros son **grandes saltos**: son los que mueven el reloj,
 así que eran justo los que peor sostenidos estaban.
 
-## Sigue flojo, pendiente de decidir
+Las cuatro que quedaban flojas se arreglaron el 18 de diciembre de 2026. Lo que se
+aprendió buscándolas:
 
-- `dwarf-planet` — única fuente Anthropic. Está en `rev`, así que no infringe la regla 2,
-  pero un hallazgo astronómico debería poder citar al observatorio o al artículo.
-- `colossus-3` — *AZ Family* (televisión local, sí es original) y *Singularity Tracker*,
-  que es un agregador. Falta el trámite de la comisión de Arizona como fuente.
-- `unit-distance` — OpenAI más *Effortless Math*, que no parece una fuente seria.
-- `cryptography-flaws` — única fuente el comunicado conjunto de Anthropic y OpenAI.
-  Está en `by`, así que cumple, pero es un `candidate`: convendría una voz externa.
+- **`dwarf-planet`.** El objeto está catalogado por la Unión Astronómica Internacional
+  como `2010 WD81`, con órbita calculada y la primera observación de TESS fechada el 3 de
+  diciembre de 2019. Eso es externo y es firme, pero solo confirma que el objeto existe y
+  por dónde va. El diámetro de 700-900 km sigue siendo estimación de Anthropic y nada más,
+  y la ficha ahora lo dice. Se queda en `rev`, que es lo correcto.
+- **`unit-distance`.** La fuente que faltaba era la mejor posible: nueve matemáticos
+  —Alon, Bloom, Gowers, Litt, Sawin, Shankar, Tsimerman, Wang y Wood— publicaron en
+  `arXiv:2605.20695` una versión condensada y rehecha a mano de la construcción de la
+  máquina. Eso es exactamente la comprobación externa que exige el `ok` y el gran salto,
+  y hasta hoy la ficha no la citaba.
+- **`colossus-3`.** Fuera el agregador, dentro una segunda televisión local con
+  reportería propia. Sigue faltando el expediente de la comisión del condado de Cochise
+  como fuente documental; la prensa local coincide en el 7-2 y en los 6 GW.
+- **`cryptography-flaws`.** Añadido CyberScoop. Sigue en `by` y sigue siendo `candidate`,
+  y así debe quedarse: las empresas no publican el método, así que nadie de fuera puede
+  comprobar el hallazgo, solo recoger que lo afirman.
 
-## Una discrepancia de fecha sin resolver
+## La discrepancia de fecha, resuelta
 
-El contraejemplo de la conjetura de Jacobi: Gao lo fecha el **19 de julio de 2026** y
-el Archive of Formal Proofs el **20**. La ficha usa el 19. Las dos fuentes son buenas;
-hace falta el anuncio original de Alpöge para zanjarlo.
+No había tal discrepancia: eran dos hechos distintos.
+
+- El **19 de julio de 2026** es la fecha del anuncio de Alpöge. Lo cita así la lista de
+  referencias de `arXiv:2607.22198`: «L. Alpöge, An explicit counterexample to the Jacobian
+  conjecture, announcement, July 19, 2026».
+- El **20 de julio** es la fecha de *envío* de la formalización al Archive of Formal Proofs,
+  que su propia ficha etiqueta como «Submission». Es la fecha de la demostración
+  formalizada, no la del hallazgo.
+
+La ficha usa el 19, que es el día del anuncio, y está bien.
 
 ## La regla que faltaba
 
