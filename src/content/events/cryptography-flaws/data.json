@@ -13,6 +13,10 @@
     {
       "name": "Anthropic + OpenAI",
       "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "name": "CyberScoop",
+      "url": "https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/"
     }
   ],
   "corrections": []
