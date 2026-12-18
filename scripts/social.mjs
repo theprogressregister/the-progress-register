@@ -8,16 +8,24 @@
 //   node scripts/social.mjs --ids a,b            esas fichas, en seco
 //   node scripts/social.mjs --date 2026-12-17    las de ese día, en seco
 //   node scripts/social.mjs --ids a --post       publica de verdad
+//   node scripts/social.mjs --copiar             los textos pelados, para pegar a mano
 //
 // Cada ficha son dos mensajes: el inglés, y el español colgando de él como
 // respuesta. Así quien siga la cuenta ve un hilo y no dos mensajes sueltos.
+//
+// En X se publica a mano. Su API dejó de ser gratis y cobra 0,20 $ por cada
+// mensaje con enlace, que son todos los nuestros; con la cuenta recién abierta
+// no sale a cuenta. --copiar escupe los textos sin adornos para pegarlos.
+// Si algún día se pagan las claves de X, el automático ya está escrito.
 
 import { createHmac, randomBytes } from 'node:crypto';
 import { loadEvents } from '../src/lib/content.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
-const PUBLICAR = args.includes('--post');
+const COPIAR = args.includes('--copiar');
+// --copiar nunca publica, aunque venga --post detrás.
+const PUBLICAR = args.includes('--post') && !COPIAR;
 const BASE = (process.env.SITE_URL || 'https://theprogressregister.com').replace(/\/$/, '');
 
 const LIMITE = { x: 280, bluesky: 300 };
@@ -185,6 +193,18 @@ for (const e of elegidas) {
     })
     .filter(Boolean);
 
+  if (COPIAR) {
+    // Nada de etiquetas pegadas al texto: lo que va debajo de cada rótulo se
+    // selecciona entero y se pega en X tal cual.
+    console.log(`\n===== ${e.id} · ${e.date} =====`);
+    const rotulo = { en: 'INGLÉS — mensaje principal', es: 'ESPAÑOL — va como respuesta al de arriba' };
+    for (const m of mensajes) {
+      console.log(`\n--- ${rotulo[m.lang]} (${[...m.texto].length}/${LIMITE.x}) ---\n`);
+      console.log(m.texto);
+    }
+    continue;
+  }
+
   console.log(`\n── ${e.id} (${e.date}) ─────────────────────────────`);
   for (const m of mensajes) {
     console.log(`\n[${m.lang}] ${[...m.texto].length} caracteres`);
@@ -205,4 +225,5 @@ for (const e of elegidas) {
   }
 }
 
-if (!PUBLICAR) console.log('\n(en seco: no se ha publicado nada; hace falta --post)');
+if (COPIAR) console.log('\n(solo texto: aquí no se publica nada)');
+else if (!PUBLICAR) console.log('\n(en seco: no se ha publicado nada; hace falta --post)');

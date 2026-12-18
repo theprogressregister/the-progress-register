@@ -6,6 +6,11 @@ Se crean en la app de Claude, pestaña **Code → Scheduled**, con la opción
 Al crear cada una hay que pulsar **Run now** una vez y aceptar los permisos que pida.
 Si no, se queda esperando.
 
+**Las redes van por caminos distintos.** Bluesky se publica solo al fusionar una
+propuesta, con `scripts/social.mjs`. X se publica a mano: su API dejó de ser gratis
+y cobra 0,20 $ por cada mensaje que lleve un enlace, que son todos los nuestros.
+Por eso la tarea diaria termina dando los textos de X preparados para copiar.
+
 ---
 
 ## 1. Noticias del día — todos los días a las 7:10
@@ -31,6 +36,10 @@ Hoy:
 6. Abre la propuesta: rama `noticias/AAAA-MM-DD`, y en el texto del pull request
    pon, por cada ficha, el titular, el estado, la cifra clave y las fuentes, más
    lo que el segundo agente haya objetado.
+7. Deja los mensajes de X listos para pegar:
+   `npm run social -- --copiar --ids <las fichas de hoy>`. Copia la salida tal
+   cual al final de tu mensaje, dentro de un bloque de código, sin reescribirla.
+   X se publica a mano; Bluesky sale solo al fusionar.
 
 No fusiones nunca la propuesta. La aprueba Alfonso desde el móvil.
 Si no hay ningún avance que cumpla las reglas, no inventes: propón una ficha
