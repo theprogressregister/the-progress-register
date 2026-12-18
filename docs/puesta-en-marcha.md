@@ -7,16 +7,14 @@ Verificación en dos pasos con app (no SMS) en las cuatro.
 
 ## Orden
 
-### 1. X — `@ProgressRegistr` ✔
+### 1. X — `@TheProgressReg` ✔
 
 Cuenta creada el 18 de diciembre de 2026, con el nombre `The Progress Register`.
-
-Se cogió el apodo de reserva. El primero del plan, **`@TheProgressReg`, seguía libre** ese
-mismo día. X deja cambiar el apodo en *Settings → Your account → Account information →
-Username* sin perder nada, y con la cuenta recién hecha no hay nada que perder. Decisión
-pendiente de Alfonso: cambiarlo, o quedarse con el que hay.
+Nació como `@ProgressRegistr` y se renombró el mismo día, con la cuenta aún a cero.
 
 - Descripción: `The living record of human progress`
+- `@ProgressRegistr` quedó libre al soltarlo. Cogerlo con una segunda cuenta es defensa
+  barata contra alguien que quiera confundir, pero no corre prisa y no hace falta para nada.
 
 **Para que la web pueda anunciarse sola** hacen falta cuatro claves de la API de X. Se sacan
 en `developer.x.com`, con la cuenta del proyecto ya creada y la sesión iniciada:
