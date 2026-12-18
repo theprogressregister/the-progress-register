@@ -20,6 +20,9 @@ jobs:
       url: ${{ steps.pages.outputs.deployment-url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Hace falta el historial para saber que fichas trae esta fusion.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -41,3 +44,32 @@ jobs:
           # asi no hay que crearlo a mano en el panel, que desde el movil es incomodo.
           preCommands: wrangler pages project create the-progress-register --production-branch=main || true
           command: pages deploy dist --project-name=the-progress-register
+      - name: Anunciar en redes
+        # Va despues del despliegue, para que la pagina exista cuando se enlace.
+        # Solo anuncia las fichas que anade esta fusion, nunca el archivo entero.
+        # Si falta una clave, el script lo dice y se va sin publicar. Si una red
+        # falla, el despliegue ya esta hecho y no se toca: por eso no bloquea.
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          ANTERIOR: ${{ github.event.before }}
+        run: |
+          if [ -z "$ANTERIOR" ] || [ "$ANTERIOR" = "0000000000000000000000000000000000000000" ]; then
+            echo "Sin punto de comparacion; no se anuncia nada."
+            exit 0
+          fi
+          IDS=$(git diff --name-only --diff-filter=A "$ANTERIOR" "$GITHUB_SHA" \
+                | sed -n 's#^src/content/events/\([^/]*\)/.*#\1#p' | sort -u | paste -sd,)
+          if [ -z "$IDS" ]; then
+            echo "Ninguna ficha nueva en esta fusion."
+            exit 0
+          fi
+          echo "Fichas nuevas: $IDS"
+          node scripts/social.mjs --ids "$IDS" --post
