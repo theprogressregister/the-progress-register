@@ -16,18 +16,39 @@ Nació como `@ProgressRegistr` y se renombró el mismo día, con la cuenta aún 
 - `@ProgressRegistr` quedó libre al soltarlo. Cogerlo con una segunda cuenta es defensa
   barata contra alguien que quiera confundir, pero no corre prisa y no hace falta para nada.
 
-**Para que la web pueda anunciarse sola** hacen falta cuatro claves de la API de X. Se sacan
-en `developer.x.com`, con la cuenta del proyecto ya creada y la sesión iniciada:
+**La API de X ya no es gratis.** No hay plan gratuito ni suscripción: se compran créditos
+por adelantado con una tarjeta y cada llamada los va descontando. Precios leídos en la
+tabla de X el 18 de diciembre de 2026:
 
-1. Crear un proyecto y dentro una app. El plan gratuito llega de sobra: permite 500 mensajes
-   al mes y aquí salen tres al día como mucho.
-2. En *User authentication settings*, poner los permisos en **Read and write**. Si se dejan
-   en solo lectura, la publicación falla y hay que regenerar las claves.
+| Acción | Coste |
+| --- | --- |
+| Publicar un mensaje | 0,015 $ |
+| Publicar un mensaje **con un enlace** | 0,200 $ |
+
+El enlace cuesta trece veces más que el mensaje entero, y aquí todos lo llevan: el enlace
+es el objeto del asunto. Con dos fichas al día y los dos idiomas salen cuatro mensajes,
+0,80 $ al día, unos 24 $ al mes. X regala 20 $ al guardar la primera tarjeta y comprar los
+primeros créditos, e iguala la primera recarga automática hasta 50 $.
+
+Si eso se hace caro, la salida no es dejar de publicar: es **un mensaje al día por idioma**
+en vez de uno por ficha, que son 0,40 $ al día. Es un cambio en `scripts/social.mjs`, no en
+la cuenta.
+
+**Las claves**, cuando se decida pagar, se sacan en `console.x.com` con la sesión del
+proyecto iniciada:
+
+1. Crear un proyecto y dentro una app.
+2. En *User authentication settings*, poner los permisos en **Read and write** **antes** de
+   generar nada. Generadas en solo lectura, publicar falla y hay que rehacerlas.
 3. En *Keys and tokens*, generar las dos parejas: *API Key and Secret* y *Access Token and
    Secret*. Las cuatro se enseñan una sola vez.
 
-Van a los secretos de GitHub, en la tabla de abajo. No se pegan en el chat ni se guardan en
-ningún archivo del repositorio.
+La tarjeta y los créditos los pone Alfonso: Claude no mete datos de pago en ningún sitio.
+Las cuatro claves van a los secretos de GitHub, en la tabla de abajo. No se pegan en el chat
+ni se guardan en ningún archivo del repositorio.
+
+**Bluesky es gratis y publica lo mismo**, así que conviene encenderlo primero y decidir lo
+de X sin prisa. El paso de anuncio se salta solo la red cuyas claves falten.
 
 ### 2. GitHub — usuario `theprogressregister` ✔
 
@@ -79,8 +100,13 @@ El cambio se hace en *Settings → Account → Handle → I have my own domain*,
 poner un registro `TXT` en el DNS de Cloudflare para comprobar que el dominio es tuyo.
 
 **Para publicar sola** hace falta una *app password*, que no es la contraseña de la cuenta:
-*Settings → Privacy and security → App passwords → Add App Password*. Se puede revocar sola
-sin tocar la cuenta, y es lo único que se guarda en GitHub.
+*Settings → Privacy and security → App passwords → Add App Password*, o directamente
+`bsky.app/settings/app-passwords`. Se puede revocar sola sin tocar la cuenta, y es lo único
+que se guarda en GitHub.
+
+La API de Bluesky no cuesta dinero: ni créditos, ni tarjeta, ni plan. Es
+`com.atproto.server.createSession` para entrar con la *app password* y
+`com.atproto.repo.createRecord` para publicar, que es justo lo que hace `scripts/social.mjs`.
 
 ## Qué se configura en GitHub
 
@@ -101,7 +127,7 @@ En *Settings → Secrets and variables → Actions*:
 Las redes son opcionales y van por separado: si faltan las claves de X, se publica solo en
 Bluesky, y al revés. Sin ninguna de las dos, la web se publica igual y el paso se salta.
 
-Los dos secretos los pega Alfonso. Claude no los pide por el chat, no los guarda en
+Todos los secretos los pega Alfonso. Claude no los pide por el chat, no los guarda en
 ningún archivo y no puede leerlos: por eso no puede publicar en redes por error.
 
 Mientras `SITE_URL` no exista, la web se construye contra `the-progress-register.pages.dev`.
