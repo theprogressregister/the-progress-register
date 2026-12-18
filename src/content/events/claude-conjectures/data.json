@@ -1,0 +1,23 @@
+{
+  "id": "claude-conjectures",
+  "date": "2026-12-17",
+  "area": "bio",
+  "status": "rev",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "4",
+    "es": "4"
+  },
+  "sources": [
+    {
+      "name": "Anthropic: the announcement",
+      "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+      "name": "The catalogue",
+      "url": "https://conjectures.claude.com/"
+    }
+  ],
+  "corrections": []
+}

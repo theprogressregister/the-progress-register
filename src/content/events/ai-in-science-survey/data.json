@@ -1,0 +1,23 @@
+{
+  "id": "ai-in-science-survey",
+  "date": "2026-12-15",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "94%",
+    "es": "94%"
+  },
+  "sources": [
+    {
+      "name": "The paper (PDF)",
+      "url": "https://ai.google/static/documents/AIinScience2.0.pdf"
+    },
+    {
+      "name": "Google: the announcement",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+    }
+  ],
+  "corrections": []
+}
