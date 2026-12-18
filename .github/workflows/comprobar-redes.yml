@@ -1,0 +1,27 @@
+# Un botón para preguntarle a Bluesky si la clave sigue valiendo.
+# No publica nada: entra y sale.
+#
+# Se lanza a mano desde la pestaña Actions -> Comprobar redes -> Run workflow.
+name: Comprobar redes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  redes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Entrar en Bluesky sin publicar
+        env:
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: node scripts/social.mjs --comprobar
