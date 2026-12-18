@@ -108,6 +108,11 @@ La API de Bluesky no cuesta dinero: ni créditos, ni tarjeta, ni plan. Es
 `com.atproto.server.createSession` para entrar con la *app password* y
 `com.atproto.repo.createRecord` para publicar, que es justo lo que hace `scripts/social.mjs`.
 
+**Para saber si la clave sigue valiendo** sin esperar a la próxima ficha: pestaña *Actions*
+del repositorio → *Comprobar redes* → *Run workflow*. Entra en Bluesky y sale sin publicar
+nada. Verde, funciona; rojo, el motivo está en el registro. Conviene pasarlo cada vez que se
+cambie la contraseña o el identificador.
+
 ## Qué se configura en GitHub
 
 En *Settings → Secrets and variables → Actions*:
