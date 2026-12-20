@@ -9,6 +9,7 @@
 //   node scripts/social.mjs --date 2026-12-17    las de ese día, en seco
 //   node scripts/social.mjs --ids a --post       publica de verdad
 //   node scripts/social.mjs --copiar             los textos pelados, para pegar a mano
+//   node scripts/social.mjs --comprobar          ¿sigue valiendo la clave de Bluesky?
 //
 // Cada ficha son dos mensajes: el inglés, y el español colgando de él como
 // respuesta. Así quien siga la cuenta ve un hilo y no dos mensajes sueltos.
@@ -34,6 +35,37 @@ const ESTADO = {
   by: { en: 'per its authors', es: 'según sus autores' },
   rev: { en: 'under review', es: 'en revisión' },
 };
+
+// ── Comprobar la conexión ───────────────────────────────────────────────────
+
+// Entra en Bluesky y sale, sin publicar. Las app passwords se revocan y se
+// escriben mal, y es mejor enterarse pulsando un botón que la mañana en que
+// había algo que anunciar. Lo lanza el workflow "Comprobar redes" a mano.
+if (args.includes('--comprobar')) {
+  const handle = process.env.BLUESKY_HANDLE;
+  const clave = process.env.BLUESKY_APP_PASSWORD;
+  if (!handle || !clave) {
+    console.error('✗ Bluesky: faltan BLUESKY_HANDLE o BLUESKY_APP_PASSWORD.');
+    process.exit(1);
+  }
+  const r = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ identifier: handle, password: clave }),
+  }).then((x) => x.json()).catch((e) => ({ error: 'SinRed', message: e.message }));
+
+  if (r.accessJwt) {
+    console.log(`✓ Bluesky: la clave vale. Entra como ${r.handle}`);
+    process.exit(0);
+  }
+  // Lo que devuelve Bluesky es el motivo, nunca la clave.
+  const motivo = [r.error, r.message].filter(Boolean).join(': ') || 'sin explicación';
+  console.error(`✗ Bluesky no deja entrar como "${handle}" — ${motivo}`);
+  if (r.error === 'AuthenticationRequired') {
+    console.error('  Suele ser la contraseña mal copiada, o una app password revocada.');
+  }
+  process.exit(1);
+}
 
 // ── El texto ────────────────────────────────────────────────────────────────
 
