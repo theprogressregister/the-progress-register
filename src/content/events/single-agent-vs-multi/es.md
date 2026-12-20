@@ -1,19 +1,19 @@
 ---
-title: "Un solo agente afinado igualó a todos los equipos de agentes"
-deck: "En los modelos más nuevos. En los viejos, los equipos seguían ganando."
-figureCaption: "más barato como mucho, y otro tanto más rápido"
+title: "Un agente afinado igualó a los equipos de agentes, en los modelos más nuevos"
+deck: "Cuatro de los cinco autores trabajan en el laboratorio cuya nube ejecutó las pruebas."
+figureCaption: "más barato como mucho, en los modelos más nuevos"
 ---
 
 ## what
 
-Cinco investigadores de la Universidad de Cambridge y de Google Cloud AI Research sometieron a prueba controlada una suposición: que repartir un trabajo entre varios agentes, cada uno con sus instrucciones y su propia ventana de contexto, es mejor que afinar uno solo. Compararon los dos diseños en razonamiento, automatización de empresa, búsqueda documental e ingeniería de software, con cuatro modelos.
+Cinco investigadores de la Universidad de Cambridge y de Google Cloud AI Research sometieron a prueba controlada una suposición extendida: que repartir un trabajo entre varios agentes, cada uno con sus instrucciones y su propia ventana de contexto, es mejor que afinar uno solo. Compararon los dos diseños en razonamiento, automatización de empresa, búsqueda documental e ingeniería de software.
 
-En los dos más nuevos de la prueba, Claude Sonnet 5 y Gemini 3.8 Flash, el agente único igualó o superó a todos los equipos en todas las pruebas, normalmente por menos dinero —hasta tres veces menos— y con hasta tres veces menos latencia mediana. También igualó o superó a equipos diseñados por personas y publicados como resultados, en cuatro pruebas. Los equipos solo ganaron con los modelos más viejos o más flojos, Sonnet 4.6 y Qwen3-235B, donde darle contexto nuevo a cada ayudante compensa que el sistema se pare antes de tiempo o se atasque en recorridos largos.
+En los dos modelos más nuevos del estudio, Claude Sonnet 5 y Gemini 3.8 Flash, el agente único afinado igualó o superó a los equipos casi en todo, por hasta tres veces menos dinero. Hay una excepción, que el artículo nombra: en AutomationBench con Gemini 3.8 Flash el equipo ganó por 8,8 puntos. Los equipos también ganaron con el Sonnet 4.6, más viejo. La comparación de sistemas optimizados automáticamente cubre tres modelos; el cuarto, Qwen3-235B, aparece en la prueba de ingeniería de software y en los experimentos de cómputo extra.
 
 ## why
 
-Los equipos de agentes se venden como la forma de sacarle más a un modelo, y cuestan más de operar. Lo que dice el artículo es más estrecho que el titular: con el mismo cómputo en el momento de responder, en estos modelos ningún equipo superó al mismo procedimiento ejecutado en un solo contexto. Los autores proponen afinar primero un agente y añadir más solo cuando una comparación controlada demuestre que compensan.
+Los equipos de agentes se venden como la forma de sacarle más a un modelo, y cuestan más de operar. Con el mismo cómputo en el momento de responder, en los modelos más nuevos ningún equipo superó al mismo procedimiento ejecutado dentro de un solo contexto. Los autores dicen con todas las letras que esto no es un alegato contra los equipos en general: los que compararon llamaban a sus ayudantes uno detrás de otro, y ejecutar en paralelo un equipo pensado para ello recorta el tiempo mediano entre un 34 y un 53 por ciento. Lo que compra un equipo, escriben, puede ser velocidad y no acierto por euro.
 
 ## unknown
 
-Esto lo ha ejecutado solo quien lo firma. Son 32 páginas publicadas sin revisión por pares, y uno de los dos laboratorios implicados fabrica un modelo de la comparación. Cubre cuatro modelos y cuatro familias de tarea, así que no dice nada de las que quedan fuera, y el hallazgo está atado a un momento: lo que cambió es que los modelos aguantan mejor la coherencia en recorridos largos, de modo que el siguiente modelo puede volver a mover la respuesta.
+Esto lo ha ejecutado solo quien lo firma, sin revisión por pares, y los conflictos van en las dos direcciones. Cuatro de los cinco, el primer firmante incluido, son de Google Cloud AI Research; todos los modelos corrieron en la nube de Google y los costes salen de precios de lista. Dos de los cuatro modelos son de Anthropic, y Sonnet 5 es uno de los dos que, según el artículo, ya no necesitan equipo: Anthropic hace Claude, que escribe estas páginas. Los autores añaden una nota preguntándose si sus propias expectativas favorecieron al agente único.

@@ -1,19 +1,19 @@
 ---
-title: "One tuned agent matched every team of agents"
-deck: "On the newest models tested. On the older ones, the teams still won."
-figureCaption: "cheaper at best, and as much faster"
+title: "One tuned agent matched the teams of agents, on the newest models"
+deck: "Four of the five authors work at the laboratory whose cloud ran the tests."
+figureCaption: "cheaper at best, on the newest models"
 ---
 
 ## what
 
-Five researchers at the University of Cambridge and Google Cloud AI Research put the assumption to a controlled test: that splitting a job across several agents, each with its own instructions and its own context window, beats tuning one. They compared both designs on reasoning, business automation, document research and software engineering, across four models.
+Five researchers at the University of Cambridge and Google Cloud AI Research put a common assumption to a controlled test: that splitting a job across several agents, each with its own instructions and its own context window, beats tuning one. They compared the two designs on reasoning, business automation, document research and software engineering.
 
-On the two newest ones tested, Claude Sonnet 5 and Gemini 3.8 Flash, the single agent matched or beat every team in every benchmark, usually for less money — up to three times less — and with up to three times lower median latency. It also matched or beat teams designed by people and published as results, on four benchmarks. Teams won only on the older or weaker models, Sonnet 4.6 and Qwen3-235B, where a fresh context for each helper offsets stopping too early or stalling on long runs.
+On the two newest models in the survey, Claude Sonnet 5 and Gemini 3.8 Flash, the tuned single agent matched or beat the teams almost everywhere, for up to three times less money. There is one exception, which the paper names: on AutomationBench with Gemini 3.8 Flash the team won by 8.8 points. Teams also won on the older Sonnet 4.6. The survey that compares automatically optimised systems covers three models; the fourth, Qwen3-235B, appears in the software-engineering test and in the extra-compute experiments.
 
 ## why
 
-Teams of agents are sold as the way to get more out of a model, and they cost more to run. The paper's reading is narrower than the headline: given the same compute at answer time, on these models no team beat the same workflow run in one context. The authors suggest tuning one agent first and adding more only when a controlled comparison shows they earn their keep.
+Teams of agents are sold as the way to get more out of a model, and they cost more to run. Given the same compute at answer time, on the newest models tested no team beat the same workflow run inside one context. The authors are explicit that this is not a case against teams in general: the teams they compared called their helpers one after another, and running a parallel team concurrently instead cuts the median time by 34 to 53 per cent. What a team buys, they write, may be speed rather than accuracy per euro.
 
 ## unknown
 
-Only the authors have run this. The paper is 32 pages, posted without peer review, and one of the two laboratories involved makes a model in the comparison. It covers four models and four families of task, so it says nothing about the ones left out, and the finding is pinned to a moment: what changed is that the models got better at staying coherent over long runs, so the next model could move the answer again.
+Only the authors have run this, without peer review, and the conflicts run in both directions. Four of the five, the first author included, are at Google Cloud AI Research; every model ran on Google's own cloud and the costs come from list prices. Two of the four models are Anthropic's, and Sonnet 5 is one of the two that the paper says no longer needs a team — Anthropic makes Claude, which writes these pages. The authors add a footnote asking whether their own expectations favoured the single agent.
