@@ -1,7 +1,7 @@
 ---
 title: "La afirmación de un modelo sobre Birch y Swinnerton-Dyer, aprobada en cuarenta y cinco segundos"
 deck: "OpenAI llama a estos manuscritos datos en bruto, no artículos acabados."
-figureCaption: "líneas añadidas, y aprobadas en cuarenta y cinco segundos"
+figureCaption: "de líneas añadidas, y aprobadas en cuarenta y cinco segundos"
 ---
 
 ## what
