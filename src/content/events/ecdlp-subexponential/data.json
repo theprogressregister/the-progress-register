@@ -1,0 +1,23 @@
+{
+  "id": "ecdlp-subexponential",
+  "date": "2026-12-16",
+  "area": "sec",
+  "status": "by",
+  "kind": "candidate",
+  "short": null,
+  "figure": {
+    "en": "√12 → 2",
+    "es": "√12 → 2"
+  },
+  "sources": [
+    {
+      "name": "Kiltz, preprint",
+      "url": "https://hexagonmath.org/2612.03048v1"
+    },
+    {
+      "name": "Cryptology ePrint Archive 2026/3187",
+      "url": "https://eprint.iacr.org/2026/3187"
+    }
+  ],
+  "corrections": []
+}
