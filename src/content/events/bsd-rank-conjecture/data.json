@@ -1,0 +1,27 @@
+{
+  "id": "bsd-rank-conjecture",
+  "date": "2026-12-19",
+  "area": "math",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "3.8 million",
+    "es": "3,8 millones"
+  },
+  "sources": [
+    {
+      "name": "openai/math, request 10",
+      "url": "https://github.com/openai/math/pull/10"
+    },
+    {
+      "name": "openai/math, history",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+      "name": "openai/math, readme",
+      "url": "https://github.com/openai/math/blob/main/README.md"
+    }
+  ],
+  "corrections": []
+}
