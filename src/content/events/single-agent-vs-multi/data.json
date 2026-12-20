@@ -1,0 +1,19 @@
+{
+  "id": "single-agent-vs-multi",
+  "date": "2026-12-17",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "3×",
+    "es": "3×"
+  },
+  "sources": [
+    {
+      "name": "arXiv: the paper",
+      "url": "https://arxiv.org/abs/2612.28759"
+    }
+  ],
+  "corrections": []
+}
