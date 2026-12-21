@@ -1,0 +1,27 @@
+{
+  "id": "anthropic-research-blocks",
+  "date": "2026-12-18",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "5",
+    "es": "5"
+  },
+  "sources": [
+    {
+      "name": "Anthropic: the announcement",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "name": "The essay the two figures come from",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+      "name": "Decrypt, 30 November: they were already being reported",
+      "url": "https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai"
+    }
+  ],
+  "corrections": []
+}

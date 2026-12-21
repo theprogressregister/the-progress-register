@@ -1,0 +1,23 @@
+{
+  "id": "cogentic-proofs",
+  "date": "2026-12-18",
+  "area": "math",
+  "status": "rev",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "L_N[1/2] → L_N[1/3]",
+    "es": "L_N[1/2] → L_N[1/3]"
+  },
+  "sources": [
+    {
+      "name": "Google Research: the post",
+      "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+    },
+    {
+      "name": "The earlier paper that introduced the system",
+      "url": "https://arxiv.org/abs/2609.40324"
+    }
+  ],
+  "corrections": []
+}
