@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ShareCard from './ShareCard.astro';
 import { t, eventPath } from '../i18n/ui.mjs';
+import { esArchivo } from '../lib/content.mjs';
 import { paragraphsToHtml } from '../lib/inline.mjs';
 import { fullDate, shortDate } from '../lib/format.mjs';
 import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
@@ -56,6 +57,7 @@ const jsonLd = {
         <div class="meta">
           <strong>{ui.status[event.status]}</strong>
           {event.kind && <span>{ui.kind[event.kind]}</span>}
+          {esArchivo(event) && <span>{ui.archive}</span>}
           <span>{ui.area[event.area]}</span>
           <time datetime={event.date}>{fullDate(event.date, lang)}</time>
         </div>
