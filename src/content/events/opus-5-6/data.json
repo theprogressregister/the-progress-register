@@ -1,0 +1,23 @@
+{
+  "id": "opus-5-6",
+  "date": "2026-12-21",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "57.6 %",
+    "es": "57,6 %"
+  },
+  "sources": [
+    {
+      "name": "Anthropic: the announcement",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "name": "Anthropic: the new version of the constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    }
+  ],
+  "corrections": []
+}
