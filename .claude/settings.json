@@ -1,5 +1,5 @@
 {
-  "$comment": "Permisos de la tarea diaria. Sin esto, la tarea arranca a las 7:15, pide autorizacion para su primera orden, no hay nadie para darla y se muere. Paso el 19 y el 20 de diciembre de 2026. La lista es corta a proposito: solo lo que el encargo de docs/tarea-diaria.md necesita.",
+  "$comment": "Permisos de la tarea diaria. Sin esto, la tarea arranca a las 7:15, pide autorizacion para su primera orden, no hay nadie para darla y se muere. Paso el 19, el 20 y el 21 de diciembre de 2026. La lista es corta a proposito: solo lo que el encargo de docs/tarea-diaria.md necesita. `gh pr merge` sigue denegado aunque ahora la propuesta se fusione sola: la fusion pasa por scripts/fusionar.mjs, que comprueba las puertas antes, y dejar suelto el `merge` seria dejar abierta la puerta de al lado.",
   "permissions": {
     "allow": [
       "Read",

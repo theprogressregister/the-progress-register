@@ -67,6 +67,15 @@ La mitad privada no sale del PC, no aparece en el chat y no entra en el reposito
 **Y después, proteger `main`** en *Settings → Branches*: exigir una propuesta antes de
 fusionar. Así ni Claude puede escribir en `main` aunque quiera, que es lo que pide la regla.
 
+**Dos interruptores más**, en *Settings → General*, para que la propuesta del día pueda
+entrar sola: **Allow auto-merge** y **Automatically delete head branches**. El primero
+permite decirle a GitHub «fusiona esto en cuanto `check` pase»; el segundo borra la rama al
+fusionar y evita el choque de nombres del 21 de diciembre de 2026, cuando ya existía una
+rama `noticias/2026-12-21` y la del día tuvo que llamarse `-2`.
+
+Ninguno de los dos afloja la protección: `main` sigue exigiendo propuesta y sigue exigiendo
+`check` en verde. Qué se fusiona solo y qué no lo decide `scripts/fusionar.mjs`.
+
 ### 3. Cloudflare
 
 Cuenta gratuita en `dash.cloudflare.com/sign-up`, y dentro tres cosas.
