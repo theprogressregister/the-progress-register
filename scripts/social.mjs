@@ -117,21 +117,49 @@ function facetas(texto, url) {
   }];
 }
 
-async function bluesky(mensajes) {
+// Bluesky se cae a ratos. El 21 de diciembre de 2026 devolvió UpstreamFailure
+// justo en el segundo mensaje de una ficha: el inglés salió y el español no, y
+// la ficha quedó coja. Un tropiezo de un segundo no debería costar un anuncio.
+//
+// Solo se reintenta lo que suena a pasajero. Un rechazo de verdad —la clave no
+// vale, el texto es muy largo— falla a la primera, porque repetirlo no lo va a
+// arreglar y solo retrasa el aviso.
+const PASAJEROS = /UpstreamFailure|RateLimit|InternalServerError|Timeout|ECONNRESET|ETIMEDOUT|fetch failed|502|503|504/i;
+
+async function conReintentos(que, fn, intentos = 4) {
+  for (let i = 1; ; i += 1) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (i >= intentos || !PASAJEROS.test(err.message)) throw err;
+      const espera = 2 ** i * 500;
+      console.error(`  ${que}: ${err.message}`);
+      console.error(`  reintento ${i} de ${intentos - 1} dentro de ${espera / 1000} s`);
+      await new Promise((r) => setTimeout(r, espera));
+    }
+  }
+}
+
+// `ancla` es el mensaje del que colgar el primero. Lo usa el rescate cuando el
+// inglés ya está publicado y solo falta colgarle el español debajo.
+async function bluesky(mensajes, ancla = null) {
   const handle = process.env.BLUESKY_HANDLE;
   const clave = process.env.BLUESKY_APP_PASSWORD;
   if (!handle || !clave) return { saltado: 'faltan BLUESKY_HANDLE o BLUESKY_APP_PASSWORD' };
 
   const pds = 'https://bsky.social/xrpc';
-  const sesion = await fetch(`${pds}/com.atproto.server.createSession`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ identifier: handle, password: clave }),
-  }).then((r) => r.json());
-  if (!sesion.accessJwt) throw new Error(`Bluesky no deja entrar: ${JSON.stringify(sesion)}`);
+  const sesion = await conReintentos('entrando en Bluesky', async () => {
+    const r = await fetch(`${pds}/com.atproto.server.createSession`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ identifier: handle, password: clave }),
+    }).then((x) => x.json());
+    if (!r.accessJwt) throw new Error(`Bluesky no deja entrar: ${JSON.stringify(r)}`);
+    return r;
+  });
 
   const cab = { 'content-type': 'application/json', authorization: `Bearer ${sesion.accessJwt}` };
-  let raiz = null, padre = null;
+  let raiz = ancla, padre = ancla;
   const salida = [];
   for (const m of mensajes) {
     const registro = {
@@ -142,11 +170,16 @@ async function bluesky(mensajes) {
       langs: [m.lang],
       ...(padre ? { reply: { root: raiz, parent: padre } } : {}),
     };
-    const r = await fetch(`${pds}/com.atproto.repo.createRecord`, {
-      method: 'POST', headers: cab,
-      body: JSON.stringify({ repo: sesion.did, collection: 'app.bsky.feed.post', record: registro }),
-    }).then((x) => x.json());
-    if (!r.uri) throw new Error(`Bluesky rechaza el mensaje: ${JSON.stringify(r)}`);
+    // Si un reintento llegara a duplicar un mensaje se vería en la cuenta y se
+    // borra a mano; perderlo, en cambio, no se ve, que es lo que pasó el 21.
+    const r = await conReintentos(`publicando el ${m.lang}`, async () => {
+      const x = await fetch(`${pds}/com.atproto.repo.createRecord`, {
+        method: 'POST', headers: cab,
+        body: JSON.stringify({ repo: sesion.did, collection: 'app.bsky.feed.post', record: registro }),
+      }).then((y) => y.json());
+      if (!x.uri) throw new Error(`Bluesky rechaza el mensaje: ${JSON.stringify(x)}`);
+      return x;
+    });
     const ref = { uri: r.uri, cid: r.cid };
     raiz ??= ref;
     padre = ref;
@@ -168,7 +201,11 @@ const TOPE = 6;          // si algo se tuerce, que no salga una ráfaga
 
 // El historial es público: esto no usa la contraseña, solo el identificador.
 async function yaAnunciadas(handle) {
-  const vistos = new Set();
+  // Por idioma, no por ficha. Contar por ficha fue el error del 21 de
+  // diciembre de 2026: con el inglés publicado y el español perdido, la ficha
+  // figuraba como dicha y el rescate no la veía. El enlace ya distingue los
+  // dos —`/events/x/` y `/es/events/x/`—, así que basta con mirarlo entero.
+  const vistos = new Map();
   let cursor = null;
   for (let pagina = 0; pagina < 4; pagina += 1) {
     const u = new URL('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed');
@@ -181,7 +218,12 @@ async function yaAnunciadas(handle) {
       // El id de la ficha va en el enlace, y el enlace está en el texto y en la
       // faceta; se miran los dos de una vez serializando el registro entero.
       const crudo = JSON.stringify(item.post?.record ?? {});
-      for (const m of crudo.matchAll(/\/events\/([a-z0-9-]+)\//g)) vistos.add(m[1]);
+      for (const m of crudo.matchAll(/(\/es)?\/events\/([a-z0-9-]+)\//g)) {
+        const clave = `${m[1] ? 'es' : 'en'}:${m[2]}`;
+        // Se guarda la referencia del mensaje, que es de lo que se cuelga el
+        // que falte para que el hilo quede como si no hubiera fallado nada.
+        if (!vistos.has(clave)) vistos.set(clave, { uri: item.post.uri, cid: item.post.cid });
+      }
     }
     cursor = r.cursor;
     if (!cursor || !(r.feed || []).length) break;
@@ -282,15 +324,24 @@ if (ids) {
   const [dichas, abierta] = await Promise.all([yaAnunciadas(handle), cuentaAbierta(handle)]);
   const ventana = new Date(Date.now() - VENTANA_DIAS * 864e5).toISOString();
   const corte = abierta > ventana ? abierta : ventana;
-  const faltan = eventos
-    .filter((e) => {
-      if (dichas.has(e.id)) return false;
-      const entro = entroEnElRepositorio(e.id);
-      return entro !== null && entro >= corte;
-    })
-    .sort((a, b) => a.date.localeCompare(b.date));
-  console.log(`${handle} ya ha anunciado ${dichas.size} fichas.`);
-  console.log(`Se mira lo escrito desde ${corte.slice(0, 10)}: faltan ${faltan.length}.`);
+  const faltan = [];
+  for (const e of eventos) {
+    const entro = entroEnElRepositorio(e.id);
+    if (entro === null || entro < corte) continue;
+    const idiomas = ['en', 'es'].filter((lang) => !dichas.has(`${lang}:${e.id}`));
+    if (!idiomas.length) continue;
+    // Si el inglés ya salió y solo falta el español, el español se cuelga de
+    // él en vez de salir suelto: el hilo queda igual que si no hubiera fallado.
+    const ancla = idiomas.includes('en') ? null : dichas.get(`en:${e.id}`) || null;
+    faltan.push({ ...e, _idiomas: idiomas, _ancla: ancla });
+  }
+  faltan.sort((a, b) => a.date.localeCompare(b.date));
+  const sueltos = faltan.reduce((n, e) => n + e._idiomas.length, 0);
+  console.log(`${handle} tiene ${dichas.size} mensaje(s) publicados.`);
+  console.log(`Se mira lo escrito desde ${corte.slice(0, 10)}: faltan ${sueltos} mensaje(s) en ${faltan.length} ficha(s).`);
+  for (const e of faltan) {
+    console.log(`  · ${e.id}: falta ${e._idiomas.join(' y ')}${e._ancla ? ' (se cuelga del inglés que ya está)' : ''}`);
+  }
   if (faltan.length > TOPE) console.log(`Salen las ${TOPE} primeras; el resto, en la siguiente pasada.`);
   elegidas = faltan.slice(0, TOPE);
 } else {
@@ -305,6 +356,7 @@ if (!elegidas.length) {
 
 for (const e of elegidas) {
   const mensajes = ['en', 'es']
+    .filter((lang) => !e._idiomas || e._idiomas.includes(lang))
     .map((lang) => {
       const limite = Math.min(LIMITE.x, LIMITE.bluesky);
       const m = componer(e, lang, limite);
@@ -357,7 +409,7 @@ for (const e of elegidas) {
   const redes = PENDIENTES ? [['Bluesky', bluesky]] : [['Bluesky', bluesky], ['X', equis]];
   for (const [nombre, fn] of redes) {
     try {
-      const r = await fn(mensajes);
+      const r = await fn(mensajes, e._ancla || null);
       console.log(r.saltado ? `\n${nombre}: saltado, ${r.saltado}` : `\n${nombre}: ${r.publicado.join(' ')}`);
     } catch (err) {
       // Que falle una red no puede tumbar el despliegue ni impedir la otra.
