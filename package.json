@@ -13,7 +13,8 @@
     "check": "node scripts/check.mjs",
     "check:build": "npm run build && npm run check",
     "new": "node scripts/new-event.mjs",
-    "social": "node scripts/social.mjs"
+    "social": "node scripts/social.mjs",
+    "fusionar": "node scripts/fusionar.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",

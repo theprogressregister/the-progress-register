@@ -11,6 +11,25 @@ propuesta, con `scripts/social.mjs`. X se publica a mano: su API dejó de ser gr
 y cobra 0,20 $ por cada mensaje que lleve un enlace, que son todos los nuestros.
 Por eso la tarea diaria termina dando los textos de X preparados para copiar.
 
+**La propuesta del día entra sola si no hay nada que decidir.** Lo decide
+`npm run fusionar`, y cierra en falso: con que una puerta se cierre, espera a
+Alfonso. Las puertas son cuatro.
+
+1. La rama es de una tarea (`noticias/`, `semana/` o `revision/`).
+2. El cambio toca solo `src/content/events/` o `src/data/`. Un cambio de código,
+   de workflow o de permisos no entra solo ni viniendo en la rama del día.
+3. Ninguna ficha es gran salto ni candidato.
+4. Ninguna ficha habla de Anthropic, ni en sus fuentes ni en su texto.
+
+Y además la tarea tiene que haber escrito `<!-- fusion: automatica -->` en el
+texto de la propuesta. Si la marca falta, no se fusiona: olvidarla no cuenta
+como permiso.
+
+La fusión se activa con `--auto`, así que GitHub espera a que `check` acabe en
+verde; si falla, la propuesta se queda abierta sola. Y la lanza la tarea con las
+credenciales de Alfonso, no las del robot: una fusión hecha por el robot de
+GitHub no dispararía el despliegue, y la web no se actualizaría.
+
 **En X el enlace va en una respuesta, no en el mensaje.** Un mensaje que saca al
 lector fuera de la red llega a menos gente, así que `--copiar` da el hilo ya
 partido: el titular en inglés suelto, el español colgando de él, y los dos
@@ -48,8 +67,14 @@ Hoy:
    `npm run social -- --copiar --ids <las fichas de hoy>`. Copia la salida tal
    cual al final de tu mensaje, dentro de un bloque de código, sin reescribirla.
    X se publica a mano; Bluesky sale solo al fusionar.
+8. Decide si la propuesta puede entrar sola. Si ninguna ficha es gran salto ni
+   candidato y ninguna habla de Anthropic, escribe en el texto de la propuesta
+   la marca `<!-- fusion: automatica -->`; si hay algo que Alfonso deba mirar,
+   escribe `<!-- fusion: a mano -->` y di qué es. Después lanza
+   `npm run fusionar`, que vuelve a comprobarlo por su cuenta y solo activa la
+   fusión si todas las puertas están abiertas.
 
-No fusiones nunca la propuesta. La aprueba Alfonso desde el móvil.
+No fusiones nunca la propuesta a mano, ni con `gh pr merge`: está denegado.
 Si no hay ningún avance que cumpla las reglas, no inventes: propón una ficha
 histórica del archivo y dilo.
 ```
