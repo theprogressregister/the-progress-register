@@ -113,6 +113,16 @@ del repositorio → *Comprobar redes* → *Run workflow*. Entra en Bluesky y sal
 nada. Verde, funciona; rojo, el motivo está en el registro. Conviene pasarlo cada vez que se
 cambie la contraseña o el identificador.
 
+**Si una ficha sale en la web pero no en Bluesky**, el botón de al lado la rescata:
+*Actions* → *Anunciar lo que falte* → *Run workflow*. Le pregunta a la propia cuenta qué
+enlaces ha dicho ya y publica los que falten de lo escrito en las últimas tres semanas. Si no
+falta nada, no hace nada. No puede repetirse: lo que ya está en la cuenta no vuelve a salir.
+
+El 20 de diciembre de 2026 hizo falta. Tres propuestas fusionadas seguidas, y cada fusión
+cancelaba el despliegue de la anterior: la web quedó bien —la última lo sube todo— pero el
+anuncio de las tres fichas se fue con la ejecución cancelada, porque cada una anuncia solo lo
+suyo. Desde entonces los despliegues hacen cola en vez de cancelarse, y existe este botón.
+
 ## Qué se configura en GitHub
 
 En *Settings → Secrets and variables → Actions*:

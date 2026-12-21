@@ -10,6 +10,7 @@
 //   node scripts/social.mjs --ids a --post       publica de verdad
 //   node scripts/social.mjs --copiar             los textos pelados, para pegar a mano
 //   node scripts/social.mjs --comprobar          ¿sigue valiendo la clave de Bluesky?
+//   node scripts/social.mjs --pendientes         lo que la cuenta de Bluesky aún no ha dicho
 //
 // Cada ficha son dos mensajes: el inglés, y el español colgando de él como
 // respuesta. Así quien siga la cuenta ve un hilo y no dos mensajes sueltos.
@@ -20,11 +21,13 @@
 // Si algún día se pagan las claves de X, el automático ya está escrito.
 
 import { createHmac, randomBytes } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { loadEvents } from '../src/lib/content.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const COPIAR = args.includes('--copiar');
+const PENDIENTES = args.includes('--pendientes');
 // --copiar nunca publica, aunque venga --post detrás.
 const PUBLICAR = args.includes('--post') && !COPIAR;
 const BASE = (process.env.SITE_URL || 'https://theprogressregister.com').replace(/\/$/, '');
@@ -145,6 +148,63 @@ async function bluesky(mensajes) {
   return { publicado: salida };
 }
 
+// ── Qué falta por anunciar ──────────────────────────────────────────────────
+
+// La cuenta de Bluesky se acuerda de lo publicado mejor que nosotros: cada
+// mensaje lleva dentro el enlace de su ficha. Así que en vez de llevar una
+// lista aparte —que habría que escribir en el repositorio, y en `main` no se
+// escribe— se le pregunta a la propia cuenta qué enlaces ya ha dicho, y sale
+// lo que falte. Sin esto, un anuncio perdido se pierde para siempre: el diff
+// de una fusión solo pasa por aquí una vez.
+const VENTANA_DIAS = 21; // si la cuenta lleva semanas muda, no se vacía el archivo encima
+const TOPE = 6;          // si algo se tuerce, que no salga una ráfaga
+
+// El historial es público: esto no usa la contraseña, solo el identificador.
+async function yaAnunciadas(handle) {
+  const vistos = new Set();
+  let cursor = null;
+  for (let pagina = 0; pagina < 4; pagina += 1) {
+    const u = new URL('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed');
+    u.searchParams.set('actor', handle);
+    u.searchParams.set('limit', '100');
+    if (cursor) u.searchParams.set('cursor', cursor);
+    const r = await fetch(u).then((x) => x.json());
+    if (r.error) throw new Error(`Bluesky no deja leer el historial de "${handle}": ${r.error}`);
+    for (const item of r.feed || []) {
+      // El id de la ficha va en el enlace, y el enlace está en el texto y en la
+      // faceta; se miran los dos de una vez serializando el registro entero.
+      const crudo = JSON.stringify(item.post?.record ?? {});
+      for (const m of crudo.matchAll(/\/events\/([a-z0-9-]+)\//g)) vistos.add(m[1]);
+    }
+    cursor = r.cursor;
+    if (!cursor || !(r.feed || []).length) break;
+  }
+  return vistos;
+}
+
+// Cuándo se abrió la cuenta. Lo que es anterior no es un anuncio perdido: es
+// el archivo, que nunca estuvo en Bluesky y no tiene por qué entrar ahora.
+async function cuentaAbierta(handle) {
+  const u = `https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${encodeURIComponent(handle)}`;
+  const r = await fetch(u).then((x) => x.json());
+  if (!r.createdAt) throw new Error(`Bluesky no dice cuándo se abrió "${handle}": ${r.error || 'sin fecha'}`);
+  return r.createdAt;
+}
+
+// Cuándo ENTRÓ la ficha en el repositorio, que no es la fecha del avance: una
+// ficha escrita ayer puede llevar fecha del martes pasado, porque se cubren los
+// días que faltan. Lo que decide si hay que anunciarla es cuándo se escribió.
+function entroEnElRepositorio(id) {
+  try {
+    const salida = execFileSync('git', [
+      'log', '--diff-filter=A', '--format=%aI', '--reverse', '--', `src/content/events/${id}/`,
+    ], { encoding: 'utf8' }).trim();
+    return salida.split('\n')[0] || null;
+  } catch {
+    return null; // sin historial (clon superficial) no se adivina: mejor callar
+  }
+}
+
 // ── X ───────────────────────────────────────────────────────────────────────
 
 const pct = (s) => encodeURIComponent(s).replace(/[!*'()]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
@@ -206,6 +266,26 @@ if (ids) {
     if (!e) throw new Error(`no existe la ficha "${id}"`);
     return e;
   });
+} else if (PENDIENTES) {
+  const handle = process.env.BLUESKY_HANDLE;
+  if (!handle) {
+    console.error('✗ falta BLUESKY_HANDLE: sin saber de qué cuenta se habla no se puede mirar qué le falta.');
+    process.exit(1);
+  }
+  const [dichas, abierta] = await Promise.all([yaAnunciadas(handle), cuentaAbierta(handle)]);
+  const ventana = new Date(Date.now() - VENTANA_DIAS * 864e5).toISOString();
+  const corte = abierta > ventana ? abierta : ventana;
+  const faltan = eventos
+    .filter((e) => {
+      if (dichas.has(e.id)) return false;
+      const entro = entroEnElRepositorio(e.id);
+      return entro !== null && entro >= corte;
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
+  console.log(`${handle} ya ha anunciado ${dichas.size} fichas.`);
+  console.log(`Se mira lo escrito desde ${corte.slice(0, 10)}: faltan ${faltan.length}.`);
+  if (faltan.length > TOPE) console.log(`Salen las ${TOPE} primeras; el resto, en la siguiente pasada.`);
+  elegidas = faltan.slice(0, TOPE);
 } else {
   const dia = fecha || eventos.map((e) => e.date).sort().at(-1);
   elegidas = eventos.filter((e) => e.date === dia);
@@ -245,7 +325,10 @@ for (const e of elegidas) {
 
   if (!PUBLICAR) continue;
 
-  for (const [nombre, fn] of [['Bluesky', bluesky], ['X', equis]]) {
+  // Lo que falta se deduce del historial de Bluesky, así que solo se le puede
+  // devolver a Bluesky: X no sabe qué dijo ya y acabaría repitiéndose.
+  const redes = PENDIENTES ? [['Bluesky', bluesky]] : [['Bluesky', bluesky], ['X', equis]];
+  for (const [nombre, fn] of redes) {
     try {
       const r = await fn(mensajes);
       console.log(r.saltado ? `\n${nombre}: saltado, ${r.saltado}` : `\n${nombre}: ${r.publicado.join(' ')}`);

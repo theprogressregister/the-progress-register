@@ -10,7 +10,12 @@ permissions:
 
 concurrency:
   group: publicar
-  cancel-in-progress: true
+  # No se cancela lo que ya esta corriendo. Cancelar parecia inofensivo: al fin
+  # y al cabo la ejecucion siguiente vuelve a subir la web entera. Pero el paso
+  # de redes no, porque cada ejecucion anuncia solo las fichas de SU fusion, asi
+  # que una cancelada se lleva ese anuncio para siempre. Paso el 20 de diciembre
+  # de 2026: tres fichas en la web y ninguna en Bluesky. Mejor encolar y esperar.
+  cancel-in-progress: false
 
 jobs:
   deploy:

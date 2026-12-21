@@ -1,0 +1,40 @@
+name: Anunciar lo que falte
+
+# Bluesky se anuncia sola al fusionar una propuesta. Pero un anuncio se puede
+# perder —una ejecucion cancelada, una clave caducada, un corte de red— y el
+# camino normal no vuelve a pasar por ahi: cada fusion anuncia solo lo suyo.
+# Este boton mira que fichas recientes no estan todavia en la cuenta y las
+# publica. Si no falta ninguna, no hace nada y lo dice.
+#
+# Se lanza a mano: Actions -> Anunciar lo que falte -> Run workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # El mismo grupo que "Publicar": asi un anuncio nunca corre a la vez que un
+  # despliegue, y ninguno de los dos cancela al otro.
+  group: publicar
+
+jobs:
+  anunciar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Hace falta el historial para saber cuando entro cada ficha.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Anunciar en Bluesky lo que falte
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: node scripts/social.mjs --pendientes --post
