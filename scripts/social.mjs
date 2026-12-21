@@ -19,6 +19,12 @@
 // mensaje con enlace, que son todos los nuestros; con la cuenta recién abierta
 // no sale a cuenta. --copiar escupe los textos sin adornos para pegarlos.
 // Si algún día se pagan las claves de X, el automático ya está escrito.
+//
+// Y en X el enlace va aparte: un mensaje que saca al lector fuera de la red
+// llega a menos gente, así que el titular viaja solo y los enlaces se cuelgan
+// debajo, en la última respuesta del hilo. Solo afecta a --copiar. Bluesky no
+// penaliza los enlaces y los suyos siguen dentro del mensaje, donde además los
+// necesita para subrayarlos con una faceta.
 
 import { createHmac, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -76,7 +82,7 @@ const enlace = (e, lang) => `${BASE}${lang === 'es' ? '/es' : ''}/events/${e.id}
 
 // Se arma por trozos y se van quitando los prescindibles hasta que cabe. El
 // titular y el enlace no se tocan nunca: sin ellos el mensaje no sirve de nada.
-function componer(e, lang, limite) {
+function componer(e, lang, limite, conEnlace = true) {
   const t = e.text?.[lang];
   if (!t) return null;
   const url = enlace(e, lang);
@@ -90,11 +96,12 @@ function componer(e, lang, limite) {
     null,
   ];
   for (const medio of candidatos) {
-    const partes = [t.title, medio, `· ${estado}`, url].filter(Boolean);
+    const partes = [t.title, medio, `· ${estado}`, conEnlace ? url : null].filter(Boolean);
     const texto = partes.join('\n\n').replace(/\n\n· /, '\n· ');
     if ([...texto].length <= limite) return { texto, url };
   }
-  return { texto: `${t.title}\n· ${estado}\n\n${url}`, url };
+  const minimo = `${t.title}\n· ${estado}`;
+  return { texto: conEnlace ? `${minimo}\n\n${url}` : minimo, url };
 }
 
 // ── Bluesky ─────────────────────────────────────────────────────────────────
@@ -306,13 +313,33 @@ for (const e of elegidas) {
     .filter(Boolean);
 
   if (COPIAR) {
+    // Para X se rehacen sin enlace: al quitarlo sobran unos cincuenta
+    // caracteres, que es justo lo que suele faltarle al pie de la cifra.
+    const pelados = ['en', 'es']
+      .map((lang) => {
+        const m = componer(e, lang, LIMITE.x, false);
+        return m && { ...m, lang };
+      })
+      .filter(Boolean);
+
+    const idioma = { en: 'INGLÉS', es: 'ESPAÑOL' };
+    const pasos = pelados.map((m, i) => ({
+      rotulo: i === 0
+        ? `${idioma[m.lang]} — 1) el mensaje, suelto`
+        : `${idioma[m.lang]} — ${i + 1}) respuesta al anterior`,
+      texto: m.texto,
+    }));
+    pasos.push({
+      rotulo: `ENLACES — ${pasos.length + 1}) última respuesta del hilo`,
+      texto: pelados.map((m) => `${m.lang.toUpperCase()}: ${m.url}`).join('\n'),
+    });
+
     // Nada de etiquetas pegadas al texto: lo que va debajo de cada rótulo se
     // selecciona entero y se pega en X tal cual.
     console.log(`\n===== ${e.id} · ${e.date} =====`);
-    const rotulo = { en: 'INGLÉS — mensaje principal', es: 'ESPAÑOL — va como respuesta al de arriba' };
-    for (const m of mensajes) {
-      console.log(`\n--- ${rotulo[m.lang]} (${[...m.texto].length}/${LIMITE.x}) ---\n`);
-      console.log(m.texto);
+    for (const paso of pasos) {
+      console.log(`\n--- ${paso.rotulo} (${[...paso.texto].length}/${LIMITE.x}) ---\n`);
+      console.log(paso.texto);
     }
     continue;
   }

@@ -11,6 +11,14 @@ propuesta, con `scripts/social.mjs`. X se publica a mano: su API dejó de ser gr
 y cobra 0,20 $ por cada mensaje que lleve un enlace, que son todos los nuestros.
 Por eso la tarea diaria termina dando los textos de X preparados para copiar.
 
+**En X el enlace va en una respuesta, no en el mensaje.** Un mensaje que saca al
+lector fuera de la red llega a menos gente, así que `--copiar` da el hilo ya
+partido: el titular en inglés suelto, el español colgando de él, y los dos
+enlaces en una última respuesta. Se pegan en ese orden. Al quitar el enlace
+sobran unos cincuenta caracteres, que es justo lo que solía faltarle al pie de
+la cifra. Bluesky no penaliza los enlaces y sigue llevando el suyo dentro del
+mensaje, donde además lo necesita para subrayarlo con una faceta.
+
 ---
 
 ## 1. Noticias del día — todos los días a las 7:10
