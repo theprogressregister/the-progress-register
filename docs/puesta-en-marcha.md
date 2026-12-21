@@ -127,6 +127,17 @@ cambie la contraseña o el identificador.
 enlaces ha dicho ya y publica los que falten de lo escrito en las últimas tres semanas. Si no
 falta nada, no hace nada. No puede repetirse: lo que ya está en la cuenta no vuelve a salir.
 
+El rescate cuenta **por idioma, no por ficha**. Parece un detalle y no lo es: el 21 de
+diciembre de 2026 Bluesky devolvió `UpstreamFailure` justo en el segundo mensaje de una
+ficha, así que el inglés salió y el español no. Contando por ficha, aquella figuraba como
+dicha y el rescate no la habría visto nunca. Ahora el español que falte se cuelga del
+inglés que ya está, y el hilo queda como si no hubiera fallado nada.
+
+Y antes de llegar a eso, el anuncio **reintenta** lo que suena a tropiezo pasajero
+—`UpstreamFailure`, un 503, una conexión cortada— hasta tres veces, esperando 1, 2 y 4
+segundos. Un rechazo de verdad, como una clave que no vale, falla a la primera: repetirlo
+no lo arregla y solo retrasa el aviso.
+
 El 20 de diciembre de 2026 hizo falta. Tres propuestas fusionadas seguidas, y cada fusión
 cancelaba el despliegue de la anterior: la web quedó bien —la última lo sube todo— pero el
 anuncio de las tres fichas se fue con la ejecución cancelada, porque cada una anuncia solo lo
