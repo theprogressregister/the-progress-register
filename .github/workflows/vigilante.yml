@@ -1,0 +1,126 @@
+name: Vigilante
+
+# Mira una vez al dia si la maquina sigue viva, y abre una incidencia si no.
+#
+# El hueco que tapa: las tareas que escriben el registro corren en el ordenador
+# de Alfonso y solo con la app abierta. Si no corren —el PC apagado, la app
+# cerrada, la suscripcion caida, un permiso nuevo que nadie puede conceder a las
+# 7 de la manana— no se entera nadie, porque el unico que podria levantar la
+# mano es justo el que no ha arrancado. Paso el 19, el 20 y el 21 de diciembre
+# de 2026: tres dias sin ficha, descubiertos mirando la web.
+#
+# Por eso vigila GitHub y no el PC. Esto corre en los servidores de GitHub, asi
+# que su diagnostico no depende de la maquina que esta diagnosticando.
+#
+# Lo que mira son dos cosas, y las dos son hechos, no opiniones:
+#   1. ¿Ha entrado alguna ficha en las ultimas 26 horas? La regla 6 obliga a
+#      publicar todos los dias —un dia flojo se cubre con el archivo—, asi que
+#      un dia sin ficha es siempre una averia, nunca una decision editorial.
+#   2. ¿Responde la web? Esto no lo sabe el repositorio: un despliegue roto o un
+#      dominio caido no dejan rastro en git.
+#
+# Las 26 horas no son redondeo: la tarea sale a las 7:15 y esto mira a las 11:00
+# UTC, asi que hay casi cuatro horas de margen, y el solape de dos horas evita
+# que un retraso normal de la tarea se lea como una averia. El cron de GitHub
+# tampoco es puntual y puede llegar tarde; con esta ventana da igual.
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Hace falta el historial para saber cuando entro la ultima ficha.
+          fetch-depth: 0
+
+      - name: Mirar si la maquina sigue viva
+        id: mirar
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -uo pipefail
+          AVISOS=""
+          HORAS_MAX=26
+
+          # ── 1. ¿Ha entrado alguna ficha? ───────────────────────────────────
+          # La fecha que importa es cuando ENTRO en el repositorio, no la del
+          # avance: una ficha escrita hoy puede llevar fecha del martes pasado,
+          # porque se cubren los dias que faltan.
+          ULTIMA=$(git log -1 --diff-filter=A --format=%ct -- 'src/content/events/*/data.json')
+          if [ -z "$ULTIMA" ]; then
+            AVISOS="${AVISOS}- No encuentro ninguna ficha en el historial. Eso no deberia pasar nunca.\n"
+          else
+            HORAS=$(( ( $(date +%s) - ULTIMA ) / 3600 ))
+            ULTIMO_ID=$(git log -1 --diff-filter=A --name-only --format= -- 'src/content/events/*/data.json' \
+                        | sed -n 's#^src/content/events/\([^/]*\)/.*#\1#p' | head -1)
+            echo "Ultima ficha: $ULTIMO_ID, hace $HORAS h."
+            if [ "$HORAS" -gt "$HORAS_MAX" ]; then
+              AVISOS="${AVISOS}- **Sin fichas nuevas desde hace ${HORAS} horas.** La ultima fue \`${ULTIMO_ID}\`. La regla 6 obliga a publicar todos los dias, asi que esto es una averia y no una decision.\n"
+            fi
+          fi
+
+          # ── 2. ¿Responde la web? ──────────────────────────────────────────
+          WEB="${SITE_URL:-https://theprogressregister.com}"
+          CODIGO=$(curl -s -o /tmp/portada.html -w '%{http_code}' --max-time 20 --retry 2 "$WEB/" || echo 000)
+          echo "La web responde $CODIGO."
+          if [ "$CODIGO" != "200" ]; then
+            AVISOS="${AVISOS}- **La web responde \`${CODIGO}\`** en ${WEB}/ (se esperaba 200). Un despliegue roto o un dominio caido no dejan rastro en git, asi que esto solo se ve desde fuera.\n"
+          # Un 200 no basta: este sitio devuelve 200 hasta en direcciones que no
+          # existen, asi que un despliegue que subiera una web vacia tambien
+          # responderia 200. Se mira que dentro haya algo reconocible.
+          elif ! grep -q 'The Progress Register' /tmp/portada.html; then
+            AVISOS="${AVISOS}- **La web responde 200 pero la portada no trae su propio nombre.** Eso apunta a un despliegue que ha subido algo roto o vacio: el codigo de estado no lo distingue.\n"
+          fi
+
+          if [ -z "$AVISOS" ]; then
+            echo "todo_bien=si" >> "$GITHUB_OUTPUT"
+            echo "Nada que decir."
+          else
+            echo "todo_bien=no" >> "$GITHUB_OUTPUT"
+            { echo 'avisos<<FIN'; printf "%b" "$AVISOS"; echo 'FIN'; } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Avisar
+        if: steps.mirar.outputs.todo_bien == 'no'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AVISOS: ${{ steps.mirar.outputs.avisos }}
+          TITULO: La maquina no ha publicado
+        run: |
+          set -euo pipefail
+          # Una sola incidencia abierta cada vez. Si ya hay una, se comenta en
+          # ella: cinco dias de averia son cinco comentarios en un hilo, no cinco
+          # incidencias que haya que cerrar a mano desde el movil.
+          ABIERTA=$(gh issue list --state open --search "\"$TITULO\" in:title" --json number --jq '.[0].number // empty')
+          HOY=$(date -u '+%Y-%m-%d %H:%M UTC')
+
+          {
+            echo "$AVISOS"
+            echo
+            echo "Comprobado el $HOY por el flujo Vigilante."
+            echo
+            echo "Las tareas que escriben el registro corren en el ordenador de Alfonso y solo"
+            echo "con la app abierta. Lo primero que hay que mirar, por orden: que el PC este"
+            echo "encendido con la app abierta, que la suscripcion de Claude siga al corriente,"
+            echo "y los registros de la tarea en la app (una marcada \`succeeded\` puede haber"
+            echo "muerto igual: hay que mirar lo que hizo, no la etiqueta)."
+            echo
+            echo "Para cubrir el dia que falte, basta con lanzar la tarea diaria a mano: cubre"
+            echo "los dias que encuentre vacios, cada uno con su fecha real."
+          } > /tmp/cuerpo.md
+
+          if [ -n "$ABIERTA" ]; then
+            gh issue comment "$ABIERTA" --body-file /tmp/cuerpo.md
+            echo "Comentado en la incidencia #$ABIERTA."
+          else
+            gh issue create --title "$TITULO" --body-file /tmp/cuerpo.md
+          fi
