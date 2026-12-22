@@ -1,0 +1,51 @@
+---
+// La página que faltaba.
+//
+// Sin este archivo, Cloudflare Pages responde a cualquier dirección con la
+// portada y un 200. Comprobado el 22 de diciembre de 2026: `/no-existe-nada` y
+// `/events/no-existe/` devolvían las dos un 200. Eso es un «soft 404», y tiene
+// dos consecuencias feas: un buscador indexa direcciones inventadas como si
+// fueran páginas de verdad, y un enlace roto —en una red social, en un correo,
+// en la cita de otra web— parece que funciona cuando no lleva a ninguna parte.
+// Con el archivo presente, Pages lo sirve con el estado 404 que corresponde.
+//
+// Va en los dos idiomas en la misma página, y no es pereza: Pages sirve UN solo
+// archivo para todas las direcciones que no existen, también las que empiezan
+// por `/es/`. Así que esta página no puede elegir idioma, porque no sabe a quién
+// le está hablando. Dicho en dos líneas cortas, cabe sin molestar.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  lang="en"
+  title="Page not found — The Progress Register"
+  description="That address is not here."
+  path="/404"
+  noIndex={true}
+>
+  <Header lang="en" path="/" />
+  <main id="lost">
+    <section class="hero">
+      <h1>Page not found</h1>
+      <p>That address is not here. It may be mistyped, or the page may have moved.</p>
+      <p lang="es">
+        <strong>Página no encontrada.</strong> Esa dirección no existe aquí. Puede estar mal
+        escrita, o la página puede haber cambiado de sitio.
+      </p>
+      <p class="ways">
+        <a href="/">The Progress Register</a>
+        <a href="/es/" lang="es">En español</a>
+      </p>
+    </section>
+  </main>
+  <Footer lang="en" />
+</Base>
+
+<style>
+  #lost .hero { padding-block: clamp(48px, 10vh, 96px); }
+  #lost p { margin-top: 14px; max-width: 46ch; }
+  #lost .ways { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; }
+  #lost .ways a { font-weight: 600; }
+</style>
