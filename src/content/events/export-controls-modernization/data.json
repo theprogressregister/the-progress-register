@@ -1,0 +1,23 @@
+{
+  "id": "export-controls-modernization",
+  "date": "2026-12-20",
+  "area": "tech",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "21,000",
+    "es": "21.000"
+  },
+  "sources": [
+    {
+      "name": "Government Publishing Office: the text passed by the Senate",
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm"
+    },
+    {
+      "name": "Government Publishing Office: the record of the document",
+      "url": "https://www.govinfo.gov/app/details/BILLS-119s6088es"
+    }
+  ],
+  "corrections": []
+}
