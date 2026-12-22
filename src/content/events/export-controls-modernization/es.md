@@ -1,7 +1,7 @@
 ---
 title: "Una ley de control de chips pasa el Senado, con un registro de dónde está cada chip de IA exportado"
 deck: "También exige licencia para alcanzar esos chips por internet, y deja ese umbral en blanco para el Departamento de Comercio."
-figureCaption: "rendimiento total de procesamiento a partir del cual un circuito de centro de datos pasa a ser restringido, una de las dos vías hacia una licencia que hay que denegar sin más"
+figureCaption: "rendimiento total que vuelve restringido a un circuito de centro de datos, una de las dos vías a una licencia denegada sin más"
 ---
 
 ## what
