@@ -11,6 +11,20 @@ export const STATUSES = /** @type {const} */ (['ok', 'by', 'rev']);
 export const KINDS = /** @type {const} */ (['leap', 'candidate']);
 export const SECTIONS = /** @type {const} */ (['what', 'why', 'unknown']);
 
+// El registro empezó a publicar el 1 de diciembre de 2026. Todo lo que lleva
+// fecha anterior se escribió mirando atrás, no el día que pasó: es archivo, no
+// actualidad. Se publica igual —los días flojos se cubren con el archivo en vez
+// de inflar una noticia— pero rotulado, para no confundir actividad editorial
+// con progreso.
+//
+// No es un umbral que se pueda afinar, es una fecha: o el registro existía ese
+// día o no existía. Por eso no hace falta marcar ninguna ficha a mano, y por eso
+// no se puede olvidar el rótulo.
+export const REGISTRO_DESDE = '2026-12-01';
+
+/** ¿Esta ficha mira atrás? @param {{date: string}} e */
+export const esArchivo = (e) => e.date < REGISTRO_DESDE;
+
 // La raíz del proyecto: tanto `astro build` como `node scripts/check.mjs`
 // se ejecutan desde ahí.
 export const ROOT = process.env.PROJECT_ROOT || process.cwd();

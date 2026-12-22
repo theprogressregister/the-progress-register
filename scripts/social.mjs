@@ -12,8 +12,18 @@
 //   node scripts/social.mjs --comprobar          ¿sigue valiendo la clave de Bluesky?
 //   node scripts/social.mjs --pendientes         lo que la cuenta de Bluesky aún no ha dicho
 //
-// Cada ficha son dos mensajes: el inglés, y el español colgando de él como
-// respuesta. Así quien siga la cuenta ve un hilo y no dos mensajes sueltos.
+// X VA SOLO EN INGLÉS (decidido el 22 de diciembre de 2026). Es la ventana
+// internacional del registro, y además cada mensaje suyo con enlace cuesta
+// 0,20 $: no se paga por decir dos veces lo mismo a un público que en su mayoría
+// solo va a leer una de las dos.
+//
+// Bluesky sigue en los dos idiomas. Es gratis y se publica sola, su público es
+// mayoritariamente anglófono, y quitarle el inglés habría sido dejar el idioma
+// grande de esa red fuera del único canal que no cuesta nada. Cada ficha son dos
+// mensajes: el inglés, y el español colgando de él como respuesta, así que quien
+// siga la cuenta ve un hilo y no dos mensajes sueltos.
+//
+// Cambiar de idioma un canal es cambiar la línea de IDIOMA y nada más.
 //
 // En X se publica a mano. Su API dejó de ser gratis y cobra 0,20 $ por cada
 // mensaje con enlace, que son todos los nuestros; con la cuenta recién abierta
@@ -21,14 +31,13 @@
 // Si algún día se pagan las claves de X, el automático ya está escrito.
 //
 // Y en X el enlace va aparte: un mensaje que saca al lector fuera de la red
-// llega a menos gente, así que el titular viaja solo y los enlaces se cuelgan
-// debajo, en la última respuesta del hilo. Solo afecta a --copiar. Bluesky no
-// penaliza los enlaces y los suyos siguen dentro del mensaje, donde además los
-// necesita para subrayarlos con una faceta.
+// llega a menos gente, así que el titular viaja solo y el enlace va debajo, en
+// una respuesta. Bluesky no penaliza los enlaces y los suyos siguen dentro del
+// mensaje, donde además los necesita para subrayarlos con una faceta.
 
 import { createHmac, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { loadEvents } from '../src/lib/content.mjs';
+import { loadEvents, esArchivo } from '../src/lib/content.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
@@ -39,11 +48,17 @@ const PUBLICAR = args.includes('--post') && !COPIAR;
 const BASE = (process.env.SITE_URL || 'https://theprogressregister.com').replace(/\/$/, '');
 
 const LIMITE = { x: 280, bluesky: 300 };
+const IDIOMA = { x: ['en'], bluesky: ['en', 'es'] };
 const ESTADO = {
   ok: { en: 'confirmed', es: 'confirmado' },
   by: { en: 'per its authors', es: 'según sus autores' },
   rev: { en: 'under review', es: 'en revisión' },
 };
+// Una ficha del archivo se anuncia rotulada y con su año delante del titular.
+// En la web se distingue sola porque se ordena por fecha; en una red social, no:
+// ahí todo parece de hoy, y un avance de 2012 anunciado a secas se lee como una
+// novedad. El rótulo es lo que impide confundir actividad editorial con progreso.
+const ARCHIVO = { en: 'From the archive', es: 'Del archivo' };
 
 // ── Comprobar la conexión ───────────────────────────────────────────────────
 
@@ -90,17 +105,21 @@ function componer(e, lang, limite, conEnlace = true) {
   const cifra = e.figure?.[lang];
   const pie = t.figureCaption;
 
+  const encabezado = esArchivo(e)
+    ? `${ARCHIVO[lang]} · ${e.date.slice(0, 4)}\n${t.title}`
+    : t.title;
+
   const candidatos = [
     cifra && pie ? `${cifra} ${pie}` : null,
     cifra ? String(cifra) : null,
     null,
   ];
   for (const medio of candidatos) {
-    const partes = [t.title, medio, `· ${estado}`, conEnlace ? url : null].filter(Boolean);
+    const partes = [encabezado, medio, `· ${estado}`, conEnlace ? url : null].filter(Boolean);
     const texto = partes.join('\n\n').replace(/\n\n· /, '\n· ');
     if ([...texto].length <= limite) return { texto, url };
   }
-  const minimo = `${t.title}\n· ${estado}`;
+  const minimo = `${encabezado}\n· ${estado}`;
   return { texto: conEnlace ? `${minimo}\n\n${url}` : minimo, url };
 }
 
@@ -328,7 +347,7 @@ if (ids) {
   for (const e of eventos) {
     const entro = entroEnElRepositorio(e.id);
     if (entro === null || entro < corte) continue;
-    const idiomas = ['en', 'es'].filter((lang) => !dichas.has(`${lang}:${e.id}`));
+    const idiomas = IDIOMA.bluesky.filter((lang) => !dichas.has(`${lang}:${e.id}`));
     if (!idiomas.length) continue;
     // Si el inglés ya salió y solo falta el español, el español se cuelga de
     // él en vez de salir suelto: el hilo queda igual que si no hubiera fallado.
@@ -354,41 +373,44 @@ if (!elegidas.length) {
   process.exit(0);
 }
 
-for (const e of elegidas) {
-  const mensajes = ['en', 'es']
-    .filter((lang) => !e._idiomas || e._idiomas.includes(lang))
-    .map((lang) => {
-      const limite = Math.min(LIMITE.x, LIMITE.bluesky);
-      const m = componer(e, lang, limite);
-      return m && { ...m, lang };
-    })
-    .filter(Boolean);
+// Qué le toca a cada canal. Son mensajes distintos, no el mismo en dos sitios:
+// cada red tiene su idioma, su límite de caracteres y su manera de llevar el
+// enlace. En X el titular viaja solo y el enlace va en una respuesta; en Bluesky
+// el enlace va dentro del mensaje, que es donde la faceta puede subrayarlo.
+function mensajesPara(e, canal) {
+  const idiomas = IDIOMA[canal].filter((lang) => !e._idiomas || e._idiomas.includes(lang));
+  if (!idiomas.length) return [];
 
-  if (COPIAR) {
-    // Para X se rehacen sin enlace: al quitarlo sobran unos cincuenta
-    // caracteres, que es justo lo que suele faltarle al pie de la cifra.
-    const pelados = ['en', 'es']
-      .map((lang) => {
-        const m = componer(e, lang, LIMITE.x, false);
-        return m && { ...m, lang };
-      })
+  if (canal === 'bluesky') {
+    return idiomas
+      .map((lang) => { const m = componer(e, lang, LIMITE.bluesky); return m && { ...m, lang }; })
       .filter(Boolean);
+  }
 
-    const idioma = { en: 'INGLÉS', es: 'ESPAÑOL' };
-    const pasos = pelados.map((m, i) => ({
-      rotulo: i === 0
-        ? `${idioma[m.lang]} — 1) el mensaje, suelto`
-        : `${idioma[m.lang]} — ${i + 1}) respuesta al anterior`,
+  const pelados = idiomas
+    .map((lang) => { const m = componer(e, lang, LIMITE.x, false); return m && { ...m, lang }; })
+    .filter(Boolean);
+  if (!pelados.length) return [];
+  // La última del hilo: solo el enlace, que es lo que se penaliza.
+  const enlaces = pelados.map((m) => m.url).join('\n');
+  return [...pelados, { texto: enlaces, url: pelados[0].url, lang: pelados[0].lang, soloEnlace: true }];
+}
+
+for (const e of elegidas) {
+  if (COPIAR) {
+    const pasos = mensajesPara(e, 'x').map((m, i, todos) => ({
+      rotulo: m.soloEnlace
+        ? `${i + 1}) respuesta con el enlace`
+        : i === 0
+          ? `1) el mensaje, suelto`
+          : `${i + 1}) respuesta al anterior`,
       texto: m.texto,
     }));
-    pasos.push({
-      rotulo: `ENLACES — ${pasos.length + 1}) última respuesta del hilo`,
-      texto: pelados.map((m) => `${m.lang.toUpperCase()}: ${m.url}`).join('\n'),
-    });
+    if (!pasos.length) continue;
 
     // Nada de etiquetas pegadas al texto: lo que va debajo de cada rótulo se
     // selecciona entero y se pega en X tal cual.
-    console.log(`\n===== ${e.id} · ${e.date} =====`);
+    console.log(`\n===== ${e.id} · ${e.date} · X (${IDIOMA.x.join(', ')}) =====`);
     for (const paso of pasos) {
       console.log(`\n--- ${paso.rotulo} (${[...paso.texto].length}/${LIMITE.x}) ---\n`);
       console.log(paso.texto);
@@ -396,20 +418,26 @@ for (const e of elegidas) {
     continue;
   }
 
+  const mensajes = mensajesPara(e, 'bluesky');
   console.log(`\n── ${e.id} (${e.date}) ─────────────────────────────`);
   for (const m of mensajes) {
-    console.log(`\n[${m.lang}] ${[...m.texto].length} caracteres`);
+    console.log(`\n[Bluesky · ${m.lang}] ${[...m.texto].length} caracteres`);
     console.log(m.texto);
   }
+  if (!mensajes.length) console.log('\n(nada que decir en Bluesky)');
 
   if (!PUBLICAR) continue;
 
   // Lo que falta se deduce del historial de Bluesky, así que solo se le puede
   // devolver a Bluesky: X no sabe qué dijo ya y acabaría repitiéndose.
-  const redes = PENDIENTES ? [['Bluesky', bluesky]] : [['Bluesky', bluesky], ['X', equis]];
-  for (const [nombre, fn] of redes) {
+  const canales = PENDIENTES
+    ? [['Bluesky', bluesky, 'bluesky']]
+    : [['Bluesky', bluesky, 'bluesky'], ['X', equis, 'x']];
+  for (const [nombre, fn, canal] of canales) {
+    const suyos = canal === 'bluesky' ? mensajes : mensajesPara(e, canal);
+    if (!suyos.length) continue;
     try {
-      const r = await fn(mensajes, e._ancla || null);
+      const r = await fn(suyos, e._ancla || null);
       console.log(r.saltado ? `\n${nombre}: saltado, ${r.saltado}` : `\n${nombre}: ${r.publicado.join(' ')}`);
     } catch (err) {
       // Que falle una red no puede tumbar el despliegue ni impedir la otra.

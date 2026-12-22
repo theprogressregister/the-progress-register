@@ -57,10 +57,37 @@ Un resumen de prensa que repite la nota de la empresa **no** convierte `by` en `
    *mil millones* en español.
 6. **Entre una y tres noticias al día**, la más importante primero. Las menores que sobren esperan
    al día siguiente, con su fecha real. Si un día no hay nada que cumpla, se publica una ficha
-   histórica del archivo en vez de inflar una noticia floja.
+   histórica del archivo en vez de inflar una noticia floja, **rotulada como tal** —«From the
+   archive» · «Del archivo»— y nunca como si fuera un acontecimiento nuevo: actividad editorial
+   no es progreso. El rótulo no se pone a mano ni se puede olvidar: una ficha con fecha anterior
+   al 1 de diciembre de 2026 es archivo por definición, porque el registro no existía ese día.
+   Sale en su página y delante del titular en lo que se publica en redes, con el año.
 7. **Correcciones.** Un error no se borra: se corrige, se fecha y se anota. La corrección va en
    `corrections` dentro del `data.json` de la ficha (o en `src/data/corrections.json` si es general),
    con fecha y los dos idiomas. Si ya salió en redes, se responde al mensaje original con la corrección.
+
+## Las redes
+
+| Canal | Idioma |
+| --- | --- |
+| X | inglés |
+| Bluesky | inglés y español |
+| La web | inglés y español |
+
+**X va solo en inglés** (decidido el 22 de diciembre de 2026). Es la ventana internacional del
+registro —investigadores y publicaciones de cualquier país— y además cada mensaje suyo con enlace
+cuesta 0,20 $: no se paga por decir dos veces lo mismo. Se publica a mano:
+`npm run social -- --copiar` da el mensaje y, aparte, la respuesta con el enlace, porque un
+mensaje que saca al lector fuera de la red llega a menos gente. Se pegan en ese orden.
+
+**Bluesky va en los dos.** Es gratis y se publica sola al fusionar, así que el inglés ahí no cuesta
+nada, y su público es mayoritariamente anglófono. Cada ficha es un hilo: el inglés, y el español
+colgando de él.
+
+Cambiar de idioma un canal es cambiar una línea, `IDIOMA`, en `scripts/social.mjs`.
+
+**A revisar a los 60 días** (hacia el 20 de febrero de 2027) mirando seguidores, interacciones y
+visitas a la web. Una decisión de distribución no se mantiene por inercia.
 
 ## Una noticia en disco
 

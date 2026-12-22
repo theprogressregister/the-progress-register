@@ -20,6 +20,7 @@ export const UI = {
     },
     status: { ok: 'Confirmed', by: 'Per its authors', rev: 'Under review' },
     kind: { leap: 'Milestone', candidate: 'Milestone candidate' },
+    archive: 'From the archive',
     nav: {
       latest: 'Latest',
       record: 'Record',
@@ -89,6 +90,7 @@ export const UI = {
     },
     status: { ok: 'Confirmado', by: 'Según sus autores', rev: 'En revisión' },
     kind: { leap: 'Gran salto', candidate: 'Candidato a gran salto' },
+    archive: 'Del archivo',
     nav: {
       latest: 'Hoy',
       record: 'Diario',

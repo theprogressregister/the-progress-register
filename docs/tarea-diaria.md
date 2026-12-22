@@ -6,10 +6,14 @@ Se crean en la app de Claude, pestaña **Code → Scheduled**, con la opción
 Al crear cada una hay que pulsar **Run now** una vez y aceptar los permisos que pida.
 Si no, se queda esperando.
 
-**Las redes van por caminos distintos.** Bluesky se publica solo al fusionar una
+**Las redes van por caminos distintos.** Bluesky se publica sola al fusionar una
 propuesta, con `scripts/social.mjs`. X se publica a mano: su API dejó de ser gratis
 y cobra 0,20 $ por cada mensaje que lleve un enlace, que son todos los nuestros.
 Por eso la tarea diaria termina dando los textos de X preparados para copiar.
+
+**X va solo en inglés.** Así que la tarea deja **dos** textos por ficha, no tres:
+el mensaje en inglés y la respuesta con el enlace. Bluesky sigue en los dos
+idiomas —es gratis y su público es sobre todo anglófono— y sale sola al fusionar.
 
 **La propuesta del día entra sola si no hay nada que decidir.** Lo decide
 `npm run fusionar`, y cierra en falso: con que una puerta se cierre, espera a
@@ -32,11 +36,18 @@ GitHub no dispararía el despliegue, y la web no se actualizaría.
 
 **En X el enlace va en una respuesta, no en el mensaje.** Un mensaje que saca al
 lector fuera de la red llega a menos gente, así que `--copiar` da el hilo ya
-partido: el titular en inglés suelto, el español colgando de él, y los dos
-enlaces en una última respuesta. Se pegan en ese orden. Al quitar el enlace
-sobran unos cincuenta caracteres, que es justo lo que solía faltarle al pie de
-la cifra. Bluesky no penaliza los enlaces y sigue llevando el suyo dentro del
-mensaje, donde además lo necesita para subrayarlo con una faceta.
+partido: el titular en inglés suelto y el enlace en una respuesta. Se pegan en
+ese orden. Al quitar el enlace sobran unos cincuenta caracteres, que es justo lo
+que solía faltarle al pie de la cifra. Bluesky no penaliza los enlaces y sigue
+llevando el suyo dentro del mensaje, donde además lo necesita para subrayarlo
+con una faceta.
+
+**Una ficha del archivo se anuncia rotulada.** Si el día se cubre con una ficha
+histórica, el mensaje empieza por «From the archive · <año>» antes del titular.
+En la web se distingue sola porque se ordena por fecha; en una red social no, y
+un avance de 2012 anunciado a secas se lee como una novedad. El rótulo lo pone
+`social.mjs` solo, por la fecha de la ficha: no hay que escribirlo ni se puede
+olvidar.
 
 ---
 
@@ -66,7 +77,9 @@ Hoy:
 7. Deja los mensajes de X listos para pegar:
    `npm run social -- --copiar --ids <las fichas de hoy>`. Copia la salida tal
    cual al final de tu mensaje, dentro de un bloque de código, sin reescribirla.
-   X se publica a mano; Bluesky sale solo al fusionar.
+   Son dos por ficha —el mensaje en inglés y la respuesta con el enlace—, porque
+   X va solo en inglés. X se publica a mano; Bluesky sale sola al fusionar, y esa
+   sí lleva los dos idiomas.
 8. Decide si la propuesta puede entrar sola. Si ninguna ficha es gran salto ni
    candidato y ninguna habla de Anthropic, escribe en el texto de la propuesta
    la marca `<!-- fusion: automatica -->`; si hay algo que Alfonso deba mirar,
@@ -76,7 +89,8 @@ Hoy:
 
 No fusiones nunca la propuesta a mano, ni con `gh pr merge`: está denegado.
 Si no hay ningún avance que cumpla las reglas, no inventes: propón una ficha
-histórica del archivo y dilo.
+histórica del archivo, con su fecha real, y dilo claramente. Saldrá rotulada
+«Del archivo» sola, por la fecha; no la presentes como novedad.
 ```
 
 ## 2. Resumen semanal — domingos a las 10:20
