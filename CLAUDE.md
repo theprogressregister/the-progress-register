@@ -66,28 +66,28 @@ Un resumen de prensa que repite la nota de la empresa **no** convierte `by` en `
    `corrections` dentro del `data.json` de la ficha (o en `src/data/corrections.json` si es general),
    con fecha y los dos idiomas. Si ya salió en redes, se responde al mensaje original con la corrección.
 
-## Las redes: un idioma por canal
+## Las redes
 
 | Canal | Idioma |
 | --- | --- |
 | X | inglés |
-| Bluesky | español |
+| Bluesky | inglés y español |
 | La web | inglés y español |
 
-X es la ventana internacional del registro, y por eso habla inglés: investigadores y
-publicaciones de cualquier país. Bluesky es donde se cultiva el público en español. Antes cada
-ficha salía en los dos idiomas en las dos redes, y eso quiere decir que a cualquier seguidor le
-sobraba la mitad de lo que recibía. Nadie pierde nada: la web sigue entera en los dos idiomas.
+**X va solo en inglés** (decidido el 22 de diciembre de 2026). Es la ventana internacional del
+registro —investigadores y publicaciones de cualquier país— y además cada mensaje suyo con enlace
+cuesta 0,20 $: no se paga por decir dos veces lo mismo. Se publica a mano:
+`npm run social -- --copiar` da el mensaje y, aparte, la respuesta con el enlace, porque un
+mensaje que saca al lector fuera de la red llega a menos gente. Se pegan en ese orden.
 
-Bluesky se publica sola al fusionar. X se publica a mano, porque su API cobra 0,20 $ por mensaje
-con enlace: `npm run social -- --copiar` da el mensaje y, aparte, la respuesta con el enlace —un
-mensaje que saca al lector fuera de la red llega a menos gente—. Se pegan en ese orden.
+**Bluesky va en los dos.** Es gratis y se publica sola al fusionar, así que el inglés ahí no cuesta
+nada, y su público es mayoritariamente anglófono. Cada ficha es un hilo: el inglés, y el español
+colgando de él.
 
 Cambiar de idioma un canal es cambiar una línea, `IDIOMA`, en `scripts/social.mjs`.
 
-**Decidido el 22 de diciembre de 2026, y a revisar a los 60 días** (hacia el 20 de febrero de
-2027) mirando seguidores, interacciones y visitas a la web. Una decisión de distribución no se
-mantiene por inercia.
+**A revisar a los 60 días** (hacia el 20 de febrero de 2027) mirando seguidores, interacciones y
+visitas a la web. Una decisión de distribución no se mantiene por inercia.
 
 ## Una noticia en disco
 

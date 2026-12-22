@@ -11,9 +11,9 @@ propuesta, con `scripts/social.mjs`. X se publica a mano: su API dejó de ser gr
 y cobra 0,20 $ por cada mensaje que lleve un enlace, que son todos los nuestros.
 Por eso la tarea diaria termina dando los textos de X preparados para copiar.
 
-**Y cada canal tiene un idioma: X en inglés, Bluesky en español, la web en los dos.**
-Así que la tarea deja **dos** textos por ficha, no tres: el mensaje en inglés y la
-respuesta con el enlace. El español sale solo en Bluesky al fusionar.
+**X va solo en inglés.** Así que la tarea deja **dos** textos por ficha, no tres:
+el mensaje en inglés y la respuesta con el enlace. Bluesky sigue en los dos
+idiomas —es gratis y su público es sobre todo anglófono— y sale sola al fusionar.
 
 **La propuesta del día entra sola si no hay nada que decidir.** Lo decide
 `npm run fusionar`, y cierra en falso: con que una puerta se cierre, espera a
@@ -78,8 +78,8 @@ Hoy:
    `npm run social -- --copiar --ids <las fichas de hoy>`. Copia la salida tal
    cual al final de tu mensaje, dentro de un bloque de código, sin reescribirla.
    Son dos por ficha —el mensaje en inglés y la respuesta con el enlace—, porque
-   X va solo en inglés. X se publica a mano; el español sale solo en Bluesky al
-   fusionar.
+   X va solo en inglés. X se publica a mano; Bluesky sale sola al fusionar, y esa
+   sí lleva los dos idiomas.
 8. Decide si la propuesta puede entrar sola. Si ninguna ficha es gran salto ni
    candidato y ninguna habla de Anthropic, escribe en el texto de la propuesta
    la marca `<!-- fusion: automatica -->`; si hay algo que Alfonso deba mirar,

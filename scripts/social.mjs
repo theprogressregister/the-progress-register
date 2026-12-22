@@ -12,13 +12,16 @@
 //   node scripts/social.mjs --comprobar          ¿sigue valiendo la clave de Bluesky?
 //   node scripts/social.mjs --pendientes         lo que la cuenta de Bluesky aún no ha dicho
 //
-// UN IDIOMA POR CANAL (decidido el 22 de diciembre de 2026). X habla inglés y
-// Bluesky español; la web sigue entera en los dos. Antes cada ficha salía en los
-// dos idiomas en las dos redes, y eso significa que a cualquier seguidor le
-// sobraba la mitad de lo que recibía: cada mensaje era irrelevante para medio
-// público y la cuenta parecía la mitad de activa de lo que era. Así cada canal
-// tiene una identidad reconocible, y nadie pierde nada: el español entero está
-// en la web.
+// X VA SOLO EN INGLÉS (decidido el 22 de diciembre de 2026). Es la ventana
+// internacional del registro, y además cada mensaje suyo con enlace cuesta
+// 0,20 $: no se paga por decir dos veces lo mismo a un público que en su mayoría
+// solo va a leer una de las dos.
+//
+// Bluesky sigue en los dos idiomas. Es gratis y se publica sola, su público es
+// mayoritariamente anglófono, y quitarle el inglés habría sido dejar el idioma
+// grande de esa red fuera del único canal que no cuesta nada. Cada ficha son dos
+// mensajes: el inglés, y el español colgando de él como respuesta, así que quien
+// siga la cuenta ve un hilo y no dos mensajes sueltos.
 //
 // Cambiar de idioma un canal es cambiar la línea de IDIOMA y nada más.
 //
@@ -45,7 +48,7 @@ const PUBLICAR = args.includes('--post') && !COPIAR;
 const BASE = (process.env.SITE_URL || 'https://theprogressregister.com').replace(/\/$/, '');
 
 const LIMITE = { x: 280, bluesky: 300 };
-const IDIOMA = { x: ['en'], bluesky: ['es'] };
+const IDIOMA = { x: ['en'], bluesky: ['en', 'es'] };
 const ESTADO = {
   ok: { en: 'confirmed', es: 'confirmado' },
   by: { en: 'per its authors', es: 'según sus autores' },
@@ -344,13 +347,10 @@ if (ids) {
   for (const e of eventos) {
     const entro = entroEnElRepositorio(e.id);
     if (entro === null || entro < corte) continue;
-    // Solo se mira el idioma que hoy le toca a Bluesky. Los mensajes en inglés
-    // que hay en la cuenta son de cuando salían los dos; no son un hueco que
-    // rellenar, y pedirlos otra vez sería volver a duplicar.
     const idiomas = IDIOMA.bluesky.filter((lang) => !dichas.has(`${lang}:${e.id}`));
     if (!idiomas.length) continue;
-    // Si de aquella época quedó el inglés publicado y falta el español, el
-    // español se cuelga de él: el hilo queda igual que si no hubiera fallado.
+    // Si el inglés ya salió y solo falta el español, el español se cuelga de
+    // él en vez de salir suelto: el hilo queda igual que si no hubiera fallado.
     const ancla = idiomas.includes('en') ? null : dichas.get(`en:${e.id}`) || null;
     faltan.push({ ...e, _idiomas: idiomas, _ancla: ancla });
   }
