@@ -11,6 +11,15 @@ propuesta, con `scripts/social.mjs`. X se publica a mano: su API dejó de ser gr
 y cobra 0,20 $ por cada mensaje que lleve un enlace, que son todos los nuestros.
 Por eso la tarea diaria termina dando los textos de X preparados para copiar.
 
+**Y los deja en la propuesta, no solo en su mensaje.** `npm run fusionar` los
+pega como comentario del pull request, un bloque por mensaje. El mensaje final de
+una tarea programada vive en su propia pantalla, y esa pantalla no la abre nadie:
+el 22 de diciembre de 2026 la propuesta entró sola, la web se actualizó, Bluesky
+lo anunció, y los dos textos de X no llegaron a ninguna parte. De un comentario,
+en cambio, GitHub manda aviso al correo y al móvil, y cada bloque se copia de un
+toque. Si hiciera falta recuperarlos de un día que ya pasó:
+`npm run fusionar -- --pr <número> --seco`.
+
 **X va solo en inglés.** Así que la tarea deja **dos** textos por ficha, no tres:
 el mensaje en inglés y la respuesta con el enlace. Bluesky sigue en los dos
 idiomas —es gratis y su público es sobre todo anglófono— y sale sola al fusionar.
@@ -84,8 +93,9 @@ Hoy:
    candidato y ninguna habla de Anthropic, escribe en el texto de la propuesta
    la marca `<!-- fusion: automatica -->`; si hay algo que Alfonso deba mirar,
    escribe `<!-- fusion: a mano -->` y di qué es. Después lanza
-   `npm run fusionar`, que vuelve a comprobarlo por su cuenta y solo activa la
-   fusión si todas las puertas están abiertas.
+   `npm run fusionar`, que vuelve a comprobarlo por su cuenta, deja los textos
+   de X en un comentario de la propuesta y solo activa la fusión si todas las
+   puertas están abiertas.
 
 No fusiones nunca la propuesta a mano, ni con `gh pr merge`: está denegado.
 Si no hay ningún avance que cumpla las reglas, no inventes: propón una ficha

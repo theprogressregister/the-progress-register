@@ -9,6 +9,7 @@
 //   node scripts/social.mjs --date 2026-12-17    las de ese día, en seco
 //   node scripts/social.mjs --ids a --post       publica de verdad
 //   node scripts/social.mjs --copiar             los textos pelados, para pegar a mano
+//   node scripts/social.mjs --copiar --json      los mismos, en crudo, para otro programa
 //   node scripts/social.mjs --comprobar          ¿sigue valiendo la clave de Bluesky?
 //   node scripts/social.mjs --pendientes         lo que la cuenta de Bluesky aún no ha dicho
 //
@@ -42,6 +43,11 @@ import { loadEvents, esArchivo } from '../src/lib/content.mjs';
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const COPIAR = args.includes('--copiar');
+// --copiar escupe los textos para leerlos en una consola. Con --json salen
+// ademas en crudo, para que otro programa los coloque donde se lean mejor:
+// scripts/fusionar.mjs los deja como comentario de la propuesta, un bloque
+// por mensaje, que en el movil se copia de un toque.
+const JSON_SALIDA = args.includes('--json');
 const PENDIENTES = args.includes('--pendientes');
 // --copiar nunca publica, aunque venga --post detrás.
 const PUBLICAR = args.includes('--post') && !COPIAR;
@@ -396,6 +402,8 @@ function mensajesPara(e, canal) {
   return [...pelados, { texto: enlaces, url: pelados[0].url, lang: pelados[0].lang, soloEnlace: true }];
 }
 
+const bloques = [];
+
 for (const e of elegidas) {
   if (COPIAR) {
     const pasos = mensajesPara(e, 'x').map((m, i, todos) => ({
@@ -407,6 +415,11 @@ for (const e of elegidas) {
       texto: m.texto,
     }));
     if (!pasos.length) continue;
+
+    if (JSON_SALIDA) {
+      bloques.push({ id: e.id, date: e.date, archivo: esArchivo(e), pasos });
+      continue;
+    }
 
     // Nada de etiquetas pegadas al texto: lo que va debajo de cada rótulo se
     // selecciona entero y se pega en X tal cual.
@@ -447,5 +460,7 @@ for (const e of elegidas) {
   }
 }
 
-if (COPIAR) console.log('\n(solo texto: aquí no se publica nada)');
+if (COPIAR && JSON_SALIDA) {
+  console.log(JSON.stringify({ limite: LIMITE.x, idioma: IDIOMA.x, fichas: bloques }, null, 2));
+} else if (COPIAR) console.log('\n(solo texto: aquí no se publica nada)');
 else if (!PUBLICAR) console.log('\n(en seco: no se ha publicado nada; hace falta --post)');

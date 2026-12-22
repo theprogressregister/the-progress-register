@@ -80,6 +80,10 @@ cuesta 0,20 $: no se paga por decir dos veces lo mismo. Se publica a mano:
 `npm run social -- --copiar` da el mensaje y, aparte, la respuesta con el enlace, porque un
 mensaje que saca al lector fuera de la red llega a menos gente. Se pegan en ese orden.
 
+Esos textos no se quedan en la consola de quien los saca: `npm run fusionar` los deja como
+comentario de la propuesta, un bloque por mensaje. Lo que solo existe en la pantalla de una
+tarea programada no le llega a nadie, y un texto que nadie lee es un texto que no se publica.
+
 **Bluesky va en los dos.** Es gratis y se publica sola al fusionar, así que el inglés ahí no cuesta
 nada, y su público es mayoritariamente anglófono. Cada ficha es un hilo: el inglés, y el español
 colgando de él.

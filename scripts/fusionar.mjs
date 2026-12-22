@@ -52,8 +52,8 @@ const para = (m) => motivos.push(m);
 
 const pr = JSON.parse(
   pedido
-    ? gh('pr', 'view', pedido, '--json', 'number,title,body,headRefName,files,state,isDraft')
-    : gh('pr', 'view', '--json', 'number,title,body,headRefName,files,state,isDraft'),
+    ? gh('pr', 'view', pedido, '--json', 'number,title,body,headRefName,files,state,isDraft,comments')
+    : gh('pr', 'view', '--json', 'number,title,body,headRefName,files,state,isDraft,comments'),
 );
 
 console.log(`Propuesta #${pr.number}: ${pr.title}`);
@@ -112,12 +112,105 @@ for (const id of fichas) {
   if (enAnthropic || /anthropic/i.test(texto)) para(`"${id}" habla de Anthropic`);
 }
 
+// ── Los textos de X, en la propuesta ────────────────────────────────────────
+
+// En X se publica a mano, así que alguien tiene que leer esos textos. La tarea
+// los dejaba en su mensaje final, y ahí es justo donde se perdían: ese mensaje
+// vive en la pantalla de la tarea, y esa pantalla no la abre nadie. Pasó el 22
+// de diciembre de 2026 —la propuesta entró sola, la web se actualizó, Bluesky
+// lo anunció, y los dos textos de X no llegaron a ninguna parte—.
+//
+// Como comentario de la propuesta sí llegan: GitHub manda el aviso al correo y
+// al móvil, que es donde se leen. Van en bloques sueltos, uno por mensaje,
+// porque en el móvil cada bloque trae su botón de copiar y así no hay que
+// seleccionar a dedo dentro de un pegote de texto.
+//
+// Va antes del veredicto a propósito: los textos hacen falta igual —o más— los
+// días en que la propuesta se queda esperando.
+//
+// Y se sacan llamando al propio social.mjs en vez de rehacer el texto aquí. Un
+// segundo sitio que arme los mensajes es un segundo sitio que se queda viejo el
+// día que cambie el límite de caracteres o el idioma de un canal.
+const MARCA_TEXTOS = '<!-- textos-x -->';
+const IDIOMAS = { en: 'inglés', es: 'español' };
+
+function textosDeX() {
+  if (!fichas.length) return;
+  // En seco se enseñan igual aunque la propuesta ya esté fusionada: así
+  // `--pr 20 --seco` vuelve a dar los textos de un día que ya pasó, que es la
+  // forma cómoda de recuperarlos si se perdieron.
+  if (!SECO && pr.state !== 'OPEN') return;
+  if (!SECO && (pr.comments || []).some((c) => (c.body || '').includes(MARCA_TEXTOS))) {
+    console.log('\nLos textos de X ya estaban en la propuesta.');
+    return;
+  }
+
+  let crudo;
+  try {
+    crudo = execFileSync(
+      process.execPath,
+      [join(ROOT, 'scripts', 'social.mjs'), '--copiar', '--json', '--ids', fichas.join(',')],
+      { encoding: 'utf8', cwd: ROOT },
+    );
+  } catch (err) {
+    console.error(`\n⚠ no he podido sacar los textos de X: ${err.stderr || err.message}`);
+    return;
+  }
+
+  let datos;
+  try { datos = JSON.parse(crudo); }
+  catch (err) { console.error(`\n⚠ no entiendo lo que ha devuelto social.mjs: ${err.message}`); return; }
+  if (!datos.fichas?.length) return;
+
+  const lineas = [
+    MARCA_TEXTOS,
+    '## Para pegar en X',
+    '',
+    'En X se publica a mano: su API cobra 0,20 $ por cada mensaje con enlace, que',
+    'son todos los nuestros. Cada ficha va partida en dos, porque un mensaje que',
+    'saca al lector fuera de la red llega a menos gente: primero el mensaje suelto',
+    'y después el enlace, colgado de él como respuesta. Se pegan en ese orden.',
+    '',
+    `En X solo se publica en ${datos.idioma.map((l) => IDIOMAS[l] || l).join(' y ')}. De Bluesky no hay`,
+    'que hacer nada: sale sola al fusionar, y esa sí lleva los dos idiomas.',
+  ];
+
+  for (const f of datos.fichas) {
+    lineas.push('', `### ${f.id} · ${f.date}${f.archivo ? ' · del archivo' : ''}`);
+    for (const paso of f.pasos) {
+      lineas.push('', `**${paso.rotulo}** · ${[...paso.texto].length}/${datos.limite}`, '', '```', paso.texto, '```');
+    }
+  }
+
+  // En seco se enseña y no se toca nada, que es lo que --seco promete.
+  const cuerpo = lineas.join('\n');
+  if (SECO) {
+    console.log('\n(en seco) el comentario que dejaría en la propuesta:\n');
+    console.log(cuerpo);
+    return;
+  }
+
+  try {
+    gh('pr', 'comment', String(pr.number), '--body', cuerpo);
+    console.log('\nLos textos de X quedan en un comentario de la propuesta.');
+  } catch (err) {
+    // Que no lleguen los textos no es motivo para no fusionar: la web es lo que
+    // importa, y los textos se pueden volver a sacar a mano cuando sea.
+    console.error(`\n⚠ no he podido comentar la propuesta: ${err.stderr || err.message}`);
+    console.error(`  Se sacan con: npm run social -- --copiar --ids ${fichas.join(',')}`);
+  }
+}
+
+textosDeX();
+
 // ── El veredicto ────────────────────────────────────────────────────────────
 
 if (motivos.length) {
   console.log('\nNo se fusiona sola. Motivos:');
   for (const m of motivos) console.log(`  · ${m}`);
-  console.log('\nLa propuesta queda abierta para que la apruebe Alfonso.');
+  console.log(pr.state === 'OPEN'
+    ? '\nLa propuesta queda abierta para que la apruebe Alfonso.'
+    : '\nNo hay nada que fusionar.');
   process.exit(0);
 }
 
