@@ -126,6 +126,14 @@ Avisos (`⚠`) no bloquean; errores (`✗`) sí.
 Se calcula solo, a partir de la fecha del **último gran salto confirmado**. No se toca a mano.
 La portada, `/embed/clock` y `events.json` leen todos el mismo dato.
 
+## Lo que falta por hacer
+
+Las mejoras acordadas y todavía no hechas están en `docs/hoja-de-ruta.md`: las dos capas
+(Diario y Grandes Hitos), la metodología publicada, la página de correcciones, el reloj
+reformulado, `formally verified`, la historia profunda y el JSON como infraestructura. De ahí
+sale el siguiente trabajo cuando no hay nada más urgente. No es una lista de promesas con
+fecha, y no cambia nada de lo de arriba.
+
 ## Qué no toca Claude
 
 Las claves de X, Bluesky y Cloudflare viven en los secretos del repositorio de GitHub.
