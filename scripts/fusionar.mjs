@@ -42,10 +42,23 @@ const RAMAS = /^(noticias|semana|revision)\//;
 // un error deja de ser una ficha equivocada y pasa a ser otra cosa.
 const TOCABLE = [/^src\/content\/events\//, /^src\/data\//];
 
-// La tarea tiene que decirlo con todas las letras. Si no lo dice, o si dice lo
-// contrario, espera. Que falte la marca no es un descuido benigno.
-const MARCA_SI = '<!-- fusion: automatica -->';
-const MARCA_NO = '<!-- fusion: a mano -->';
+// La tarea puede pedir que lo mire una persona, pero solo por los motivos que
+// CLAUDE.md enumera, y entonces lo dice con todas las letras.
+//
+// Que no diga nada ya no para la propuesta. Antes hacia falta que escribiera
+// «fusionate» y, si no, esperaba: eso convertia cualquier titubeo de la tarea en
+// un dia sin publicar. Paso el 23 de diciembre de 2026 —dos fichas escritas y en
+// verde, paradas por una cabecera `agent:` en la web de Moonshot, esperando un
+// toque que nadie sabia que tenia que dar—.
+//
+// Quien decide son las cuatro puertas de arriba, que son hechos que se comprueban
+// aqui mismo. Una tarea que se afirma segura de si misma no demuestra nada: si se
+// equivoca al juzgar, se equivoca igual al firmar que no se ha equivocado.
+//
+// Sin el `-->` a proposito, para que valga tambien `<!-- fusion: a mano: gran
+// salto -->` y el motivo salga en el veredicto.
+const MARCA_NO = '<!-- fusion: a mano';
+const MOTIVO = /<!-- fusion: a mano:?\s*([^>]*?)\s*-->/;
 
 const motivos = [];
 const para = (m) => motivos.push(m);
@@ -64,8 +77,10 @@ if (pr.isDraft) para('está en borrador');
 if (!RAMAS.test(pr.headRefName)) para(`la rama "${pr.headRefName}" no es de una tarea diaria, semanal ni mensual`);
 
 const cuerpo = pr.body || '';
-if (cuerpo.includes(MARCA_NO)) para('la propia tarea ha pedido que la mires tú');
-else if (!cuerpo.includes(MARCA_SI)) para(`falta la marca ${MARCA_SI} en el texto de la propuesta`);
+if (cuerpo.includes(MARCA_NO)) {
+  const motivo = (cuerpo.match(MOTIVO) || [])[1];
+  para(`la propia tarea ha pedido que la mires tú${motivo ? `: ${motivo}` : ''}`);
+}
 
 const ficheros = (pr.files || []).map((f) => f.path);
 const fuera = ficheros.filter((p) => !TOCABLE.some((r) => r.test(p)));

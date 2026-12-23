@@ -12,12 +12,14 @@ name: Vigilante
 # Por eso vigila GitHub y no el PC. Esto corre en los servidores de GitHub, asi
 # que su diagnostico no depende de la maquina que esta diagnosticando.
 #
-# Lo que mira son dos cosas, y las dos son hechos, no opiniones:
+# Lo que mira son tres cosas, y las tres son hechos, no opiniones:
 #   1. ¿Ha entrado alguna ficha en las ultimas 26 horas? La regla 6 obliga a
 #      publicar todos los dias —un dia flojo se cubre con el archivo—, asi que
 #      un dia sin ficha es siempre una averia, nunca una decision editorial.
 #   2. ¿Responde la web? Esto no lo sabe el repositorio: un despliegue roto o un
 #      dominio caido no dejan rastro en git.
+#   3. ¿Hay una propuesta del dia esperando un toque? No es una averia: es la
+#      maquina parada en una puerta. Desde fuera se ve igual —la web no cambia—.
 #
 # Las 26 horas no son redondeo: la tarea sale a las 7:15 y esto mira a las 11:00
 # UTC, asi que hay casi cuatro horas de margen, y el solape de dos horas evita
@@ -32,6 +34,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: read
 
 jobs:
   vigilar:
@@ -46,6 +49,7 @@ jobs:
         id: mirar
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
           AVISOS=""
@@ -80,6 +84,35 @@ jobs:
           elif ! grep -q 'The Progress Register' /tmp/portada.html; then
             AVISOS="${AVISOS}- **La web responde 200 pero la portada no trae su propio nombre.** Eso apunta a un despliegue que ha subido algo roto o vacio: el codigo de estado no lo distingue.\n"
           fi
+
+          # ── 3. ¿Hay una propuesta esperando un toque? ─────────────────────
+          # La tarea escribe la ficha, abre la propuesta y la fusiona sola si no
+          # hay nada que decidir. Cuando si lo hay, la propuesta se queda abierta
+          # —correcto— y la web no cambia —tambien correcto—, pero nadie se
+          # entera: GitHub avisa al abrirla y ese aviso se pierde entre los
+          # demas. Paso el 23 de diciembre de 2026: dos fichas escritas a las
+          # 6:38, en verde, paradas por una cabecera de la web de Moonshot, y
+          # descubiertas por Alfonso al ver la web igual que el dia antes.
+          #
+          # Tres horas de margen: la tarea sale a las 7:15 y esto mira a las
+          # 11:00 UTC, asi que una propuesta que se fusiona sola ya no esta.
+          HORAS_PR=3
+          AHORA=$(date -u +%s)
+          while IFS=$'\t' read -r NUM RAMA CREADA; do
+            [ -z "${NUM:-}" ] && continue
+            # Solo las ramas de las tareas. Las demas propuestas son de codigo y
+            # no se fusionan solas por diseño: que esperen no es una averia.
+            case "$RAMA" in
+              noticias/*|semana/*|revision/*) ;;
+              *) continue ;;
+            esac
+            DESDE=$(( ( AHORA - $(date -u -d "$CREADA" +%s) ) / 3600 ))
+            echo "Propuesta #$NUM ($RAMA) abierta desde hace $DESDE h."
+            if [ "$DESDE" -ge "$HORAS_PR" ]; then
+              AVISOS="${AVISOS}- **La propuesta #${NUM} lleva ${DESDE} horas esperando un toque.** Es la del dia (\`${RAMA}\`) y no se ha fusionado sola, asi que hay algo que decidir dentro: lo dice ella misma al final de su texto. Mientras siga abierta, la web no cambia.\n"
+            fi
+          done < <(gh pr list --state open --json number,headRefName,createdAt \
+                     --jq '.[] | [.number, .headRefName, .createdAt] | @tsv' 2>/dev/null)
 
           if [ -z "$AVISOS" ]; then
             echo "todo_bien=si" >> "$GITHUB_OUTPUT"
@@ -116,6 +149,9 @@ jobs:
             echo
             echo "Para cubrir el dia que falte, basta con lanzar la tarea diaria a mano: cubre"
             echo "los dias que encuentre vacios, cada uno con su fecha real."
+            echo
+            echo "Si lo que hay es una propuesta esperando, no hace falta nada de eso: se lee el"
+            echo "final de su texto, que dice que hay que decidir, y se fusiona o no segun eso."
           } > /tmp/cuerpo.md
 
           if [ -n "$ABIERTA" ]; then
