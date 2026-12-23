@@ -25,6 +25,13 @@ export const REGISTRO_DESDE = '2026-12-01';
 /** ¿Esta ficha mira atrás? @param {{date: string}} e */
 export const esArchivo = (e) => e.date < REGISTRO_DESDE;
 
+/**
+ * Un gran salto publicado que todavía no mueve el reloj.
+ * La ficha está en la web y se lee entera; lo único que espera es el reloj.
+ * @param {{kind: string|null, clock?: string|null}} e
+ */
+export const esperaReloj = (e) => e.kind === 'leap' && e.clock === 'pending';
+
 // La raíz del proyecto: tanto `astro build` como `node scripts/check.mjs`
 // se ejecutan desde ahí.
 export const ROOT = process.env.PROJECT_ROOT || process.cwd();
@@ -38,6 +45,18 @@ export const dataSchema = z.object({
   area: z.enum(AREAS),
   status: z.enum(STATUSES),
   kind: z.enum(KINDS).nullable().default(null),
+  // Un gran salto se publica como cualquier otra ficha, pero el reloj no se
+  // mueve hasta que Alfonso lo confirma. Mientras tanto lleva "pending" aquí.
+  //
+  // Este es el único campo del esquema que no se deduce: poner el reloj a cero
+  // es la afirmación más fuerte que hace esta web y es la que no debería tomar
+  // sola la misma máquina que escribe la ficha. Todo lo demás —el rótulo del
+  // archivo, el conflicto de interés— sale de los datos.
+  //
+  // Si falta, el salto cuenta. Es el lado seguro: una ficha escrita a mano a la
+  // que se le olvide el campo mueve el reloj y se ve; al revés, el reloj se
+  // quedaría quieto sin que nadie lo notara, que es el error que no avisa.
+  clock: z.enum(['pending']).nullable().default(null),
   short: z.string().min(1).nullable().default(null),
   figure: z
     .object({ en: z.string().min(1), es: z.string().min(1) })

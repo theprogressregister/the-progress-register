@@ -1,6 +1,7 @@
 ---
 import { t, eventPath } from '../i18n/ui.mjs';
 import { recordFrom } from '../lib/home.mjs';
+import { esperaReloj } from '../lib/content.mjs';
 import { monthYear, capitalise } from '../lib/format.mjs';
 
 interface Props { lang: 'en' | 'es'; events: any[] }
@@ -17,8 +18,10 @@ const rows = events.map((e) => ({
   monthLabel: capitalise(monthYear(e.date, lang)),
   area: e.area,
   areaLabel: ui.area[e.area],
-  kind: e.kind,
-  tag: e.kind ? ui.kind[e.kind] : ui.status[e.status],
+  // Un salto pendiente de confirmar se lista como candidato: ni el color ni el
+  // rotulo pueden decir «hito» mientras el reloj no se haya movido.
+  kind: esperaReloj(e) ? 'candidate' : e.kind,
+  tag: esperaReloj(e) ? ui.kindAwaiting : e.kind ? ui.kind[e.kind] : ui.status[e.status],
   title: e.text[lang].title,
   deck: e.text[lang].deck,
   href: eventPath(lang, e.id),

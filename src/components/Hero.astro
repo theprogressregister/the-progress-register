@@ -1,12 +1,17 @@
 ---
 import { t, eventPath } from '../i18n/ui.mjs';
-import { leaps as leapsOf, gapsBetween, daysSinceLastLeap, mean } from '../lib/clock.mjs';
+import { leaps as leapsOf, gapsBetween, daysSinceLastLeap, mean, awaitingClock } from '../lib/clock.mjs';
 import { ringsMarkup, DEFAULT_WIDTH } from '../lib/rings.mjs';
 import { fullDate } from '../lib/format.mjs';
 
 interface Props { lang: 'en' | 'es'; events: any[] }
 const { lang, events } = Astro.props;
 const ui = t(lang);
+
+// Un gran salto publicado que todavia no mueve el reloj. Sale aqui a proposito:
+// si la ficha esta en la web y la cuenta no la incluye, callarselo seria una
+// contradiccion a la vista de cualquiera que mire las dos cosas.
+const espera = awaitingClock(events)[0] ?? null;
 
 const leaps = leapsOf(events);
 const gaps = gapsBetween(leaps);
@@ -51,6 +56,14 @@ const last = clockData.leaps[selected];
       <h1>{ui.sinceHeadline}</h1>
       <p>{ui.sinceLead(recent, recentAvg, oldAvg)}</p>
       <p>{ui.homeLead}</p>
+      {
+        espera && (
+          <p class="espera">
+            <strong>{ui.awaitingTitle}:</strong>{' '}
+            <a href={eventPath(lang, espera.id)}>{espera.text[lang].title}</a>. {ui.awaitingLead}
+          </p>
+        )
+      }
     </div>
     <div class="ring">
       <svg

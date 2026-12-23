@@ -15,11 +15,19 @@ export const todayUTC = (now = new Date()) =>
 /** @param {string} iso */
 export const isoToday = (now = new Date()) => new Date(todayUTC(now)).toISOString().slice(0, 10);
 
-/** Grandes saltos confirmados, del más antiguo al más reciente. */
+/**
+ * Grandes saltos que mueven el reloj, del más antiguo al más reciente.
+ * Un salto con `clock: "pending"` está publicado pero todavía no cuenta: la
+ * ficha se lee igual, y el reloj espera a que Alfonso lo confirme.
+ */
 export const leaps = (events) =>
   events
-    .filter((e) => e.kind === 'leap' && e.status === 'ok')
+    .filter((e) => e.kind === 'leap' && e.status === 'ok' && e.clock !== 'pending')
     .sort((a, b) => utc(a.date) - utc(b.date));
+
+/** Grandes saltos publicados que esperan confirmación, del más reciente al más antiguo. */
+export const awaitingClock = (events) =>
+  events.filter((e) => e.kind === 'leap' && e.clock === 'pending').sort((a, b) => utc(b.date) - utc(a.date));
 
 /** Candidatos a gran salto, del más reciente al más antiguo. */
 export const candidates = (events) =>

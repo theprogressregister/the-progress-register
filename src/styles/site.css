@@ -102,6 +102,9 @@ footer{background:var(--hot);color:var(--night)}footer .in{display:flex;flex-wra
 .top a.lang{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:3px}
 .pn a:last-child:not(:first-child){text-align:right}
 .pn:has(a:only-child){grid-template-columns:minmax(0,1fr)}
+.hero .espera{font-size:16px;line-height:1.5;color:var(--soft);border-left:3px solid var(--line);padding-left:12px;margin-top:16px}
+.hero .espera a{text-decoration:underline}
+footer .colofon{font-size:15px;color:var(--soft);max-width:60ch;margin-top:10px}
 footer .feeds{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;width:100%;margin-top:4px}
 footer .feeds a{min-height:44px;display:inline-flex;align-items:center}
 .fix li span a{color:var(--link)}

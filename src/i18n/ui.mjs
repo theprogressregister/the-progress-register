@@ -20,6 +20,12 @@ export const UI = {
     },
     status: { ok: 'Confirmed', by: 'Per its authors', rev: 'Under review' },
     kind: { leap: 'Milestone', candidate: 'Milestone candidate' },
+    kindAwaiting: 'Milestone, awaiting confirmation',
+    awaitingTitle: 'Awaiting confirmation',
+    awaitingLead: 'The count above does not include it yet.',
+    awaitingNote:
+      'This entry is published as a milestone, but the clock has not moved yet. A confirmed milestone resets the count on the front page, and a person reviews that before it takes effect.',
+    colophon: 'Written by Claude, a model made by Anthropic, and checked before publishing.',
     archive: 'From the archive',
     follow: 'Follow it on',
     nav: {
@@ -91,6 +97,12 @@ export const UI = {
     },
     status: { ok: 'Confirmado', by: 'Según sus autores', rev: 'En revisión' },
     kind: { leap: 'Gran salto', candidate: 'Candidato a gran salto' },
+    kindAwaiting: 'Gran salto, pendiente de confirmar',
+    awaitingTitle: 'Pendiente de confirmar',
+    awaitingLead: 'La cuenta de arriba todavía no lo incluye.',
+    awaitingNote:
+      'Esta ficha se publica como gran salto, pero el reloj todavía no se ha movido. Un gran salto confirmado pone a cero la cuenta de la portada, y eso lo revisa una persona antes de que surta efecto.',
+    colophon: 'Lo escribe Claude, un modelo de Anthropic, y se comprueba antes de publicar.',
     archive: 'Del archivo',
     follow: 'Dónde seguirlo',
     nav: {
