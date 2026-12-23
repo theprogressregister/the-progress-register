@@ -1,0 +1,27 @@
+{
+  "id": "mistral-discovery",
+  "date": "2026-12-22",
+  "area": "ai",
+  "status": "rev",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "478",
+    "es": "478"
+  },
+  "sources": [
+    {
+      "name": "Mistral AI: the announcement",
+      "url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+      "name": "Mistral AI: the reasoning traces behind the mathematics claims",
+      "url": "https://github.com/mistral/mistral-5-discovery-release-20261222/tree/main/maths_traces"
+    },
+    {
+      "name": "CERN: the agreement with Mistral",
+      "url": "https://home.cern/cern-and-mistral-join-forces-to-accelerate-ai-for-science/"
+    }
+  ],
+  "corrections": []
+}
