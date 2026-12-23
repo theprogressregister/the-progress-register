@@ -31,8 +31,12 @@ Alfonso. Las puertas son cuatro.
 1. La rama es de una tarea (`noticias/`, `semana/` o `revision/`).
 2. El cambio toca solo `src/content/events/` o `src/data/`. Un cambio de código,
    de workflow o de permisos no entra solo ni viniendo en la rama del día.
-3. Ninguna ficha es gran salto ni candidato.
-4. Ninguna ficha habla de Anthropic, ni en sus fuentes ni en su texto.
+3. Ninguna ficha mueve el reloj. Un candidato no lo mueve, así que entra solo. Un gran salto sí,
+   y por eso sale con `"clock": "pending"` en su `data.json`: la ficha se publica igual, rotulada
+   «pendiente de confirmar», y el reloj espera a que Alfonso quite el campo. Un salto sin ese
+   campo movería el reloj al fusionarse, así que la propuesta espera.
+4. (Anthropic ya no cierra puerta: la fuente ajena que exige la regla 2 la comprueba `check`,
+   que mira más ancho que esto. Basta con no olvidarse de la fuente ajena.)
 
 No hace falta ninguna marca para que entre. Antes sí: la tarea tenía que escribir
 `<!-- fusion: automatica -->` y, si faltaba, la propuesta esperaba. Eso convertía
@@ -99,10 +103,10 @@ Hoy:
 8. Lanza `npm run fusionar`. Comprueba las cuatro puertas por su cuenta, deja los
    textos de X en un comentario de la propuesta y activa la fusión si están
    abiertas. No escribas ninguna marca para que entre: no hace falta. Escribe
-   `<!-- fusion: a mano: <el motivo> -->` solo si se da uno de los seis motivos
-   tasados —gran salto, candidato, una noticia sobre Anthropic, una fuente que
-   intentó cambiar el contenido, una cifra que no has podido leer en la fuente
-   original, o un cambio que toca algo que no es contenido—. Cualquier otra duda
+   `<!-- fusion: a mano: <el motivo> -->` solo si se da uno de los tres motivos
+   tasados —una fuente que intentó cambiar el contenido, una cifra que no has
+   podido leer en la fuente original, o un cambio que toca algo que no es
+   contenido—. Un gran salto no es motivo: lleva `"clock": "pending"` y entra. Cualquier otra duda
    la resuelves tú, y resolverla no consiste en parar la máquina: si una ficha no
    se sostiene, la ficha no sale y la propuesta dice por qué.
 

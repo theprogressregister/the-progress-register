@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { loadEvents } from '../../../lib/content.mjs';
+import { loadEvents, esperaReloj } from '../../../lib/content.mjs';
 import { renderCard } from '../../../lib/og.mjs';
 import { shortDate } from '../../../lib/format.mjs';
 import { t } from '../../../i18n/ui.mjs';
@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ props }) => {
     title: event.text[lang].title,
     date: shortDate(event.date, lang),
     status: ui.status[event.status],
-    candidate: event.kind === 'candidate',
+    candidate: event.kind === 'candidate' || esperaReloj(event),
   });
   return new Response(png, {
     headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' },

@@ -3,6 +3,7 @@
 import { t, eventPath, base } from '../i18n/ui.mjs';
 import { utc } from './clock.mjs';
 import { SITE_NAME } from '../../site.config.mjs';
+import { esperaReloj } from './content.mjs';
 
 /**
  * @param {any[]} events
@@ -24,7 +25,7 @@ export function buildFeed(events, lang, site) {
       description: e.text[lang].deck,
       link: `${origin}${eventPath(lang, e.id)}`,
       pubDate: new Date(utc(e.date)),
-      categories: [ui.area[e.area], e.kind ? ui.kind[e.kind] : ui.status[e.status]],
+      categories: [ui.area[e.area], esperaReloj(e) ? ui.kindAwaiting : e.kind ? ui.kind[e.kind] : ui.status[e.status]],
       content: [
         `<p><strong>${escapeXml(e.text[lang].deck)}</strong></p>`,
         `<h2>${escapeXml(ui.what)}</h2>`,

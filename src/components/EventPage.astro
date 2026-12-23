@@ -4,7 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ShareCard from './ShareCard.astro';
 import { t, eventPath } from '../i18n/ui.mjs';
-import { esArchivo } from '../lib/content.mjs';
+import { esArchivo, esperaReloj } from '../lib/content.mjs';
 import { paragraphsToHtml } from '../lib/inline.mjs';
 import { fullDate, shortDate } from '../lib/format.mjs';
 import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
@@ -16,7 +16,10 @@ const ui = t(lang);
 const text = event.text[lang];
 const path = `/events/${event.id}`;
 const figure = event.figure?.[lang] ?? null;
-const variant = event.kind === 'leap' ? 'leap' : event.kind === 'candidate' ? 'cand' : 'plain';
+// Un gran salto pendiente de confirmar se pinta como un candidato, no como un
+// salto: mientras el reloj no se mueva, la ficha no puede vestirse de hito.
+const espera = esperaReloj(event);
+const variant = espera ? 'cand' : event.kind === 'leap' ? 'leap' : event.kind === 'candidate' ? 'cand' : 'plain';
 const image = `/og/${lang}/${event.id}.png`;
 
 const corrections = (event.corrections ?? []).slice().sort((a: any, b: any) => (a.date < b.date ? 1 : -1));
@@ -57,13 +60,14 @@ const jsonLd = {
       <div class="in">
         <div class="meta">
           <strong>{ui.status[event.status]}</strong>
-          {event.kind && <span>{ui.kind[event.kind]}</span>}
+          {event.kind && <span>{espera ? ui.kindAwaiting : ui.kind[event.kind]}</span>}
           {esArchivo(event) && <span>{ui.archive}</span>}
           <span>{ui.area[event.area]}</span>
           <time datetime={event.date}>{fullDate(event.date, lang)}</time>
         </div>
         <h1 tabindex="-1">{text.title}</h1>
         <p class="deck">{text.deck}</p>
+        {espera && <p class="espera">{ui.awaitingNote}</p>}
       </div>
     </header>
 
@@ -118,7 +122,7 @@ const jsonLd = {
             title={text.title}
             date={shortDate(event.date, lang)}
             status={ui.status[event.status]}
-            candidate={event.kind === 'candidate'}
+            candidate={event.kind === 'candidate' || espera}
           />
           <button
             type="button"
@@ -158,6 +162,10 @@ const jsonLd = {
 <style is:global>
   .fixlist li { border-top: 1px solid var(--line); padding-block: 12px; font-size: 17px }
   .fixlist time { color: var(--soft) }
+  .espera {
+    margin-top: 14px; padding: 12px 14px; font-size: 16px; line-height: 1.5;
+    color: var(--soft); border-left: 3px solid var(--line); background: var(--soft-bg, transparent);
+  }
 </style>
 
 <script>

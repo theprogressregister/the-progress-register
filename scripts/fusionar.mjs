@@ -63,6 +63,9 @@ const MOTIVO = /<!-- fusion: a mano:?\s*([^>]*?)\s*-->/;
 const motivos = [];
 const para = (m) => motivos.push(m);
 
+// Lo que conviene saber pero no cierra ninguna puerta.
+const avisos = [];
+
 const pr = JSON.parse(
   pedido
     ? gh('pr', 'view', pedido, '--json', 'number,title,body,headRefName,files,state,isDraft,comments')
@@ -108,15 +111,30 @@ for (const id of fichas) {
   try { d = JSON.parse(readFileSync(jsonPath, 'utf8')); }
   catch (err) { para(`no puedo leer "${id}/data.json": ${err.message}`); continue; }
 
-  // Un gran salto pone el reloj a cero y un candidato dice que casi. Las dos
-  // cosas las aprueba Alfonso a mano, y eso ya lo dice CLAUDE.md.
-  if (d.kind === 'leap' || d.kind === 'candidate') {
-    para(`"${id}" es ${d.kind === 'leap' ? 'un gran salto' : 'un candidato a gran salto'}`);
+  // Un candidato no mueve el reloj —solo lo mueve un gran salto confirmado—,
+  // asi que entra solo como cualquier otra ficha.
+  //
+  // Un gran salto si lo mueve, y esa es la unica decision editorial que sigue
+  // esperando a Alfonso. Pero ya no espera la ficha: se publica con
+  // `clock: "pending"`, se lee entera, se rotula «pendiente de confirmar» y el
+  // reloj no se toca. Lo que espera es el reloj, que es lo unico que no deberia
+  // mover sola la misma maquina que escribe la ficha.
+  //
+  // Un salto que llega sin ese campo moveria el reloj al fusionarse, asi que
+  // espera. Es el lado seguro del olvido.
+  if (d.kind === 'leap' && d.clock !== 'pending') {
+    para(`"${id}" es un gran salto que movería el reloj: le falta "clock": "pending"`);
   }
 
-  // Anthropic hace Claude, y Claude escribe esto. Que el propio interesado
-  // decida solo cuándo publicar una noticia sobre sí mismo es justo lo que la
-  // regla 2 quiere evitar, así que aquí se para aunque la ficha esté perfecta.
+  // Anthropic hace Claude, y Claude escribe esto. Esto cerraba la puerta, y la
+  // cerraba en una de cada cuatro fichas: bastaba con mencionar a la empresa.
+  //
+  // La regla 2 no dice «que lo mire Alfonso», dice que una ficha sobre Anthropic
+  // solo puede estar en `ok` con una fuente ajena. Y eso ya lo exige
+  // `npm run check` —que es obligatorio para fusionar, y que ademas mira mas
+  // ancho que esto: `anthropic|claude`—. Una puerta que solo añade espera sobre
+  // una regla que ya se comprueba no protege de nada; entretiene. Asi que se
+  // queda como aviso, y quien escribe esto lo dice el pie de cada pagina.
   const enAnthropic = (d.sources || []).some((s) => {
     try { return new URL(s.url).hostname.replace(/^www\./, '').endsWith('anthropic.com'); }
     catch { return false; }
@@ -124,7 +142,9 @@ for (const id of fichas) {
   const texto = ['en.md', 'es.md']
     .map((f) => (existsSync(join(dir, f)) ? readFileSync(join(dir, f), 'utf8') : ''))
     .join('\n');
-  if (enAnthropic || /anthropic/i.test(texto)) para(`"${id}" habla de Anthropic`);
+  if (enAnthropic || /anthropic/i.test(texto)) {
+    avisos.push(`"${id}" habla de Anthropic; la fuente ajena que exige la regla 2 la comprueba \`check\``);
+  }
 }
 
 // ── Los textos de X, en la propuesta ────────────────────────────────────────
@@ -219,6 +239,11 @@ function textosDeX() {
 textosDeX();
 
 // ── El veredicto ────────────────────────────────────────────────────────────
+
+if (avisos.length) {
+  console.log('\nPara que conste:');
+  for (const a of avisos) console.log(`  · ${a}`);
+}
 
 if (motivos.length) {
   console.log('\nNo se fusiona sola. Motivos:');

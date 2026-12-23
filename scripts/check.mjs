@@ -123,6 +123,16 @@ for (const e of events) {
     if (e.status !== 'ok') error(e.id, 'un gran salto solo puede estar en estado "ok" (Confirmado)');
     if (!e.short) error(e.id, 'un gran salto necesita el campo "short" para el reloj');
   }
+  // Un gran salto se publica en cuanto esta escrito, pero el reloj espera a que
+  // Alfonso lo confirme. Si esa confirmacion no llega, el reloj se queda parado
+  // en el salto anterior y nadie lo nota: la ficha esta publicada y parece que
+  // todo va bien. A las dos semanas, se dice.
+  if (e.kind === 'leap' && e.clock === 'pending') {
+    const pendingDays = Math.round((utc(today) - utc(e.date)) / 86400000);
+    if (pendingDays > 14) {
+      warn(e.id, `gran salto sin confirmar desde hace ${pendingDays} días: el reloj sigue contando desde el anterior`);
+    }
+  }
   if (e.kind === 'candidate' && e.status === 'ok') {
     warn(e.id, 'un candidato confirmado debería pasar a gran salto o dejar de ser candidato');
   }
