@@ -1,0 +1,52 @@
+---
+// «Del fuego a hoy»: el registro largo, en su propia página.
+//
+// Va aparte de la portada a propósito. La portada responde a «qué ha pasado»;
+// esta página responde a «comparado con qué», y esa es una pregunta que no se
+// hace todos los días pero que, cuando alguien se la hace, es lo que comparte.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Deep from './Deep.astro';
+import Day from './Day.astro';
+import { t, base } from '../i18n/ui.mjs';
+import { loadEvents } from '../lib/content.mjs';
+import { milestones } from '../lib/deep.mjs';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+import { organizacion } from '../lib/schema.mjs';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+const events = loadEvents();
+const path = '/long';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${ui.deepTitle} — ${SITE_NAME}`,
+  description: ui.deepLead,
+  url: `${SITE_URL}${base(lang)}${path}`,
+  inLanguage: ui.locale,
+  isPartOf: organizacion(),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: milestones().length,
+    itemListElement: milestones().map((m: any, i: number) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: m[lang].title,
+      url: m.source.url,
+    })),
+  },
+};
+---
+
+<Base lang={lang} title={`${ui.deepTitle} — ${SITE_NAME}`} description={ui.deepLead} path={path} jsonLd={jsonLd}>
+  <Header lang={lang} path={path} />
+  <main>
+    <Deep lang={lang} top={true} />
+    <Day lang={lang} events={events} />
+  </main>
+  <Footer lang={lang} />
+</Base>

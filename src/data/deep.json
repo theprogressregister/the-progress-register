@@ -1,0 +1,305 @@
+{
+  "from": -1000000,
+  "milestones": [
+    {
+      "id": "fire",
+      "year": -1000000,
+      "about": true,
+      "area": "tech",
+      "source": { "name": "Berna et al., PNAS (2012)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3356665/" },
+      "en": {
+        "title": "The controlled use of fire",
+        "line": "Burnt bone and ash inside Wonderwerk Cave, in South Africa, put people keeping a fire about a million years ago. It bought light after dusk, warmth away from the tropics, and food that takes less work to digest."
+      },
+      "es": {
+        "title": "El uso controlado del fuego",
+        "line": "Huesos quemados y ceniza dentro de la cueva de Wonderwerk, en Sudáfrica, sitúan a gente manteniendo un fuego hace alrededor de un millón de años. Dio luz después del anochecer, calor fuera de los trópicos y comida que cuesta menos digerir."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 50, 50, 7, 2]],
+          "caption": { "en": "One night, in the dark.", "es": "Una noche, a oscuras." }
+        },
+        "after": {
+          "shapes": [["spokes", 50, 50, 34, 6], ["ring", 50, 50, 34, 6, 5, 2], ["c", 50, 50, 11, 1]],
+          "caption": { "en": "Light, heat and cooked food around one point.", "es": "Luz, calor y comida cocinada alrededor de un punto." }
+        }
+      }
+    },
+    {
+      "id": "farming",
+      "year": -9500,
+      "about": true,
+      "area": "bio",
+      "source": { "name": "Larson et al., PNAS (2014)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4035915/" },
+      "en": {
+        "title": "Farming",
+        "line": "In the Fertile Crescent, wheat, barley and the first animals came under human care around 9500 BC. Food stopped being found and started being produced, and people stayed in one place to produce it."
+      },
+      "es": {
+        "title": "La agricultura",
+        "line": "En el Creciente Fértil, el trigo, la cebada y los primeros animales pasaron a cuidado humano hacia el 9500 a.C. La comida dejó de encontrarse y empezó a producirse, y la gente se quedó quieta en un sitio para producirla."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 18, 24, 5, 2], ["c", 72, 18, 5, 2], ["c", 40, 62, 5, 2], ["c", 86, 54, 5, 2], ["c", 28, 84, 5, 2], ["c", 62, 40, 5, 2], ["c", 80, 82, 5, 2]],
+          "caption": { "en": "Food is where you find it.", "es": "La comida está donde se encuentra." }
+        },
+        "after": {
+          "shapes": [["c", 50, 50, 42, 0], ["grid", 28, 28, 44, 44, 4, 4, 4, 2]],
+          "caption": { "en": "Food is where you put it, and you stay.", "es": "La comida está donde se pone, y uno se queda." }
+        }
+      }
+    },
+    {
+      "id": "writing",
+      "year": -3200,
+      "about": true,
+      "area": "tech",
+      "source": { "name": "Cuneiform Digital Library Initiative", "url": "https://cdli.earth/" },
+      "en": {
+        "title": "Writing",
+        "line": "The clay tablets of Uruk, around 3200 BC, begin as accounts: how much grain, owed by whom. What one person knew could now outlive them and reach someone they would never meet."
+      },
+      "es": {
+        "title": "La escritura",
+        "line": "Las tablillas de arcilla de Uruk, hacia el 3200 a.C., empiezan siendo cuentas: cuánto grano y quién lo debe. Lo que sabía una persona podía ya sobrevivirla y llegar a alguien a quien nunca vería."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 32, 50, 7, 2], ["c", 68, 50, 7, 2], ["l", 39, 50, 61, 50]],
+          "caption": { "en": "One person tells another.", "es": "Alguien se lo cuenta a alguien." }
+        },
+        "after": {
+          "shapes": [["c", 12, 50, 8, 1], ["l", 20, 50, 97, 50], ["c", 38, 50, 5, 2], ["c", 58, 50, 5, 2], ["c", 77, 50, 5, 2], ["c", 94, 50, 5, 2]],
+          "caption": { "en": "And four more who come later.", "es": "Y a otros cuatro que llegan después." }
+        }
+      }
+    },
+    {
+      "id": "zero",
+      "year": 300,
+      "about": true,
+      "area": "math",
+      "source": { "name": "Bodleian Libraries, University of Oxford (2017)", "url": "https://www.bodleian.ox.ac.uk/news/2017/sep-14" },
+      "en": {
+        "title": "Zero as a number",
+        "line": "The oldest written zero sits in the Bakhshali manuscript, radiocarbon-dated to between AD 224 and 383. Four centuries later Brahmagupta wrote down the rules for calculating with it."
+      },
+      "es": {
+        "title": "El cero",
+        "line": "El cero escrito más antiguo está en el manuscrito Bakhshali, datado por radiocarbono entre el 224 y el 383 de nuestra era. Cuatro siglos después, Brahmagupta escribió las reglas para calcular con él."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["row", 14, 50, 72, 9, 5, 2]],
+          "caption": { "en": "You can count what is there.", "es": "Se cuenta lo que hay." }
+        },
+        "after": {
+          "shapes": [["c", 12, 50, 8, 0], ["row", 30, 50, 58, 9, 5, 2]],
+          "caption": { "en": "And now also what is not.", "es": "Y ahora también lo que no hay." }
+        }
+      }
+    },
+    {
+      "id": "printing",
+      "year": 1450,
+      "about": true,
+      "area": "tech",
+      "source": { "name": "British Library", "url": "https://www.bl.uk/collection-items/gutenberg-bible" },
+      "en": {
+        "title": "Printing with movable type",
+        "line": "Gutenberg's Bible, printed in Mainz around 1450, is the first European book made with movable type. A text could be copied without being written out again, and so without changing a little each time."
+      },
+      "es": {
+        "title": "La imprenta de tipos móviles",
+        "line": "La Biblia de Gutenberg, impresa en Maguncia hacia 1450, es el primer libro europeo hecho con tipos móviles. Un texto podía copiarse sin volver a escribirse a mano, y por tanto sin cambiar un poco en cada copia."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 20, 50, 13, 1]],
+          "caption": { "en": "One book, one copyist, one copy.", "es": "Un libro, un copista, una copia." }
+        },
+        "after": {
+          "shapes": [["c", 14, 50, 11, 1], ["grid", 38, 22, 56, 56, 5, 4, 4, 2]],
+          "caption": { "en": "One setting, twenty copies that match.", "es": "Una composición, veinte copias iguales." }
+        }
+      }
+    },
+    {
+      "id": "principia",
+      "year": 1687,
+      "about": false,
+      "area": "math",
+      "source": { "name": "Newton, Principia (1687), Motte translation", "url": "https://www.gutenberg.org/ebooks/28233" },
+      "en": {
+        "title": "Newton's Principia",
+        "line": "In 1687 Newton showed that a falling apple and an orbiting moon obey one law, written as mathematics. From then on a theory had to predict numbers that somebody could go and measure."
+      },
+      "es": {
+        "title": "Los Principia de Newton",
+        "line": "En 1687 Newton mostró que una manzana que cae y una luna en órbita obedecen a una sola ley, escrita como matemáticas. Desde entonces una teoría tiene que predecir cifras que alguien pueda ir a medir."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 16, 76, 5, 2], ["c", 30, 58, 5, 2], ["c", 44, 66, 5, 2], ["c", 58, 38, 5, 2], ["c", 70, 44, 5, 2], ["c", 84, 22, 5, 2], ["c", 50, 52, 5, 2]],
+          "caption": { "en": "Facts that do not touch each other.", "es": "Hechos que no se tocan." }
+        },
+        "after": {
+          "shapes": [["l", 10, 82, 92, 18], ["c", 16, 77, 5, 1], ["c", 30, 66, 5, 1], ["c", 44, 55, 5, 1], ["c", 58, 44, 5, 1], ["c", 72, 33, 5, 1], ["c", 86, 22, 5, 1]],
+          "caption": { "en": "One law running through all of them.", "es": "Una sola ley que pasa por todos." }
+        }
+      }
+    },
+    {
+      "id": "vaccination",
+      "year": 1796,
+      "about": false,
+      "area": "bio",
+      "source": { "name": "Riedel, Proc (Bayl Univ Med Cent) (2005)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1200696/" },
+      "en": {
+        "title": "Vaccination",
+        "line": "Jenner inoculated a boy with cowpox in 1796 and then exposed him to smallpox, which did not take. Smallpox was declared eradicated in 1980, still the only human disease on that list."
+      },
+      "es": {
+        "title": "La vacuna",
+        "line": "Jenner inoculó a un niño con viruela de las vacas en 1796 y después lo expuso a la viruela humana, que no prendió. La viruela se declaró erradicada en 1980, y sigue siendo la única enfermedad humana en esa lista."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["ring", 50, 50, 34, 10, 6, 1]],
+          "caption": { "en": "The disease goes all the way round.", "es": "La enfermedad da la vuelta entera." }
+        },
+        "after": {
+          "shapes": [["ring", 50, 50, 34, 10, 6, 0], ["c", 50, 16, 6, 1]],
+          "caption": { "en": "It arrives and stops.", "es": "Llega y se para." }
+        }
+      }
+    },
+    {
+      "id": "induction",
+      "year": 1831,
+      "about": false,
+      "area": "tech",
+      "source": { "name": "Philosophical Transactions A (2015), on Faraday (1832)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4360079/" },
+      "en": {
+        "title": "Electromagnetic induction",
+        "line": "Faraday showed in 1831 that a moving magnet makes a current in a wire. Power could be made in one place and used in another, which is what a grid is."
+      },
+      "es": {
+        "title": "La inducción electromagnética",
+        "line": "Faraday mostró en 1831 que un imán en movimiento genera corriente en un cable. La energía se podía producir en un sitio y usarse en otro, que es lo que es una red eléctrica."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 20, 50, 12, 1], ["c", 80, 50, 8, 0]],
+          "caption": { "en": "The power is at the river.", "es": "La fuerza está en el río." }
+        },
+        "after": {
+          "shapes": [["c", 20, 50, 12, 1], ["l", 32, 50, 72, 50], ["c", 80, 50, 8, 1], ["ring", 80, 50, 20, 6, 3, 1]],
+          "caption": { "en": "And now also where it is needed.", "es": "Y ahora también donde hace falta." }
+        }
+      }
+    },
+    {
+      "id": "penicillin",
+      "year": 1928,
+      "about": false,
+      "area": "bio",
+      "source": { "name": "Fleming, Br J Exp Pathol (1929)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2048009/" },
+      "en": {
+        "title": "Penicillin",
+        "line": "Fleming found in 1928 that a mould had cleared a ring in his plate of bacteria. Infections that killed became infections that were treated, and that ring is still how the effect is measured."
+      },
+      "es": {
+        "title": "La penicilina",
+        "line": "Fleming encontró en 1928 que un moho había despejado un anillo en su placa de bacterias. Infecciones que mataban pasaron a tratarse, y ese anillo sigue siendo la forma de medir el efecto."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["grid", 14, 14, 72, 72, 7, 7, 3, 2]],
+          "caption": { "en": "The plate fills up.", "es": "La placa se llena." }
+        },
+        "after": {
+          "shapes": [["grid", 14, 14, 72, 72, 7, 7, 3, 2], ["c", 50, 50, 24, 3]],
+          "caption": { "en": "A ring where nothing grows.", "es": "Un anillo donde no crece nada." }
+        }
+      }
+    },
+    {
+      "id": "transistor",
+      "year": 1947,
+      "about": false,
+      "area": "tech",
+      "source": { "name": "Nobel Prize in Physics 1956", "url": "https://www.nobelprize.org/prizes/physics/1956/summary/" },
+      "en": {
+        "title": "The transistor",
+        "line": "Bardeen, Brattain and Shockley built a working solid-state switch at Bell Labs in 1947. Everything in this record that computes anything is made of them, by the billion."
+      },
+      "es": {
+        "title": "El transistor",
+        "line": "Bardeen, Brattain y Shockley construyeron en 1947 un interruptor de estado sólido que funcionaba, en los Bell Labs. Todo lo que calcula algo en este registro está hecho de ellos, por miles de millones."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 50, 50, 27, 0], ["c", 50, 50, 8, 1]],
+          "caption": { "en": "One glass valve, one switch.", "es": "Una válvula de vidrio, un interruptor." }
+        },
+        "after": {
+          "shapes": [["grid", 10, 10, 80, 80, 8, 8, 2.5, 1]],
+          "caption": { "en": "The same space, 64 switches.", "es": "El mismo sitio, 64 interruptores." }
+        }
+      }
+    },
+    {
+      "id": "dna",
+      "year": 1953,
+      "about": false,
+      "area": "bio",
+      "source": { "name": "Watson and Crick, Nature (1953)", "url": "https://www.nature.com/articles/171737a0" },
+      "en": {
+        "title": "The structure of DNA",
+        "line": "Watson and Crick published the double helix in 1953, resting on Franklin's and Wilkins's X-ray work. Inheritance became something written in a sequence that can be read."
+      },
+      "es": {
+        "title": "La estructura del ADN",
+        "line": "Watson y Crick publicaron la doble hélice en 1953, apoyándose en el trabajo de rayos X de Franklin y Wilkins. La herencia pasó a ser algo escrito en una secuencia que se puede leer."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["c", 50, 50, 27, 0]],
+          "caption": { "en": "A cell, and no idea what is inside.", "es": "Una célula, y ni idea de qué hay dentro." }
+        },
+        "after": {
+          "shapes": [["l", 28, 12, 72, 50], ["l", 72, 50, 28, 88], ["l", 72, 12, 28, 50], ["l", 28, 50, 72, 88], ["l", 34, 22, 66, 22], ["l", 38, 36, 62, 36], ["l", 38, 64, 62, 64], ["l", 34, 78, 66, 78]],
+          "caption": { "en": "A sequence, written in four letters.", "es": "Una secuencia, escrita en cuatro letras." }
+        }
+      }
+    },
+    {
+      "id": "web",
+      "year": 1989,
+      "about": false,
+      "area": "tech",
+      "source": { "name": "Berners-Lee, CERN (1989)", "url": "https://cds.cern.ch/record/369245" },
+      "en": {
+        "title": "The World Wide Web",
+        "line": "Berners-Lee proposed it at CERN in March 1989, as a way of keeping the laboratory's documents linked to one another. Anything else in this record that you can check, you check through it."
+      },
+      "es": {
+        "title": "La web",
+        "line": "Berners-Lee la propuso en el CERN en marzo de 1989, como una forma de mantener enlazados entre sí los documentos del laboratorio. Cualquier otra cosa de este registro que se pueda comprobar, se comprueba a través de ella."
+      },
+      "diagram": {
+        "before": {
+          "shapes": [["ring", 50, 50, 34, 6, 6, 2]],
+          "caption": { "en": "Machines that know nothing of each other.", "es": "Máquinas que no saben unas de otras." }
+        },
+        "after": {
+          "shapes": [["mesh", 50, 50, 34, 6], ["ring", 50, 50, 34, 6, 6, 2]],
+          "caption": { "en": "Anything can link to anything.", "es": "Cualquier cosa puede enlazar con cualquier otra." }
+        }
+      }
+    }
+  ]
+}

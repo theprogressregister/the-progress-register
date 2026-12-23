@@ -1,5 +1,6 @@
 ---
-import { t, eventPath } from '../i18n/ui.mjs';
+import { t, eventPath, base } from '../i18n/ui.mjs';
+import { SITE_URL } from '../../site.config.mjs';
 import { leaps as leapsOf, gapsBetween, daysSinceLastLeap, mean, awaitingClock } from '../lib/clock.mjs';
 import { ringsMarkup, DEFAULT_WIDTH } from '../lib/rings.mjs';
 import { fullDate } from '../lib/format.mjs';
@@ -21,6 +22,13 @@ const selected = leaps.length - 1;
 const recent = Math.min(4, gaps.length);
 const recentAvg = mean(gaps.slice(-recent));
 const oldAvg = mean(gaps.slice(0, recent));
+
+// La barra: cuánto llevamos esperando comparado con lo que se suele esperar.
+// Un número suelto no dice si 33 días son muchos o pocos; al lado de la media
+// de toda la cuenta, sí. Se queda a tope cuando la espera ya pasó de la media,
+// que es justo cuando la barra tiene algo que decir.
+const avgAll = mean(gaps);
+const waitPct = avgAll ? Math.min(100, (since / avgAll) * 100) : 0;
 
 const svgInner = ringsMarkup(leaps, {
   width: DEFAULT_WIDTH,
@@ -54,6 +62,16 @@ const last = clockData.leaps[selected];
     <div class="say">
       <span class="count" id="since" data-last-leap={clockData.lastLeapDate}>{since}</span>
       <h1>{ui.sinceHeadline}</h1>
+      {
+        avgAll > 0 && (
+          <div class="gauge">
+            <div class="bar" role="img" aria-label={ui.waitLabel(since, avgAll)}>
+              <i style={`--w:${waitPct.toFixed(1)}%`}></i>
+            </div>
+            <span>{ui.waitLabel(since, avgAll)}</span>
+          </div>
+        )
+      }
       <p>{ui.sinceLead(recent, recentAvg, oldAvg)}</p>
       <p>{ui.homeLead}</p>
       {
@@ -64,6 +82,14 @@ const last = clockData.leaps[selected];
           </p>
         )
       }
+      <button
+        type="button"
+        id="sharehome"
+        data-text={ui.shareText(since)}
+        data-url={`${SITE_URL}${base(lang)}/`}
+        data-copy={ui.shareHome}
+        data-ok={ui.copied}
+        data-ko={ui.copyFailed}>{ui.shareHome}</button>
     </div>
     <div class="ring">
       <svg
@@ -147,4 +173,22 @@ const last = clockData.leaps[selected];
     new ResizeObserver(draw).observe(svg);
     draw();
   }
+
+  // Compartir la portada. Donde el sistema tiene su propio compartir (casi todos
+  // los móviles) se usa ese; donde no, se copia al portapapeles, que es lo único
+  // que un navegador de escritorio sabe hacer sin pedir permisos.
+  const share = document.getElementById('sharehome');
+  share?.addEventListener('click', async () => {
+    const { text = '', url = '', copy = '', ok = '', ko = '' } = share.dataset;
+    try {
+      if (navigator.share) await navigator.share({ text, url });
+      else {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        share.textContent = ok;
+      }
+    } catch (err) {
+      if (err?.name !== 'AbortError') share.textContent = ko;
+    }
+    setTimeout(() => { share.textContent = copy; }, 1800);
+  });
 </script>

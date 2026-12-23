@@ -1,0 +1,42 @@
+---
+// Los doce hitos que van del fuego a la web, cada uno con su dibujo.
+//
+// Sirven de vara de medir: sin ellos, la lista de grandes saltos de esta web
+// empieza en 2012 y son todos de inteligencia artificial, que es lo que uno ve
+// cuando solo mira el trozo de la historia en el que vive.
+import { t } from '../i18n/ui.mjs';
+import Diagram from './Diagram.astro';
+import { milestones, yearLabel } from '../lib/deep.mjs';
+
+interface Props { lang: 'en' | 'es'; top?: boolean }
+const { lang, top = false } = Astro.props;
+const ui = t(lang);
+const list = milestones();
+---
+
+<section class="band" id="deep">
+  <div class="in">
+    {top ? <h1 tabindex="-1">{ui.deepTitle}</h1> : <h2>{ui.deepTitle}</h2>}
+    <p class="intro">{ui.deepLead}</p>
+    <ol class="deep">
+      {
+        list.map((m: any) => (
+          <li>
+            <div class="when">
+              <b>{yearLabel(m, lang)}</b>
+              <span>{ui.area[m.area]}</span>
+            </div>
+            <div class="what">
+              <h3>{m[lang].title}</h3>
+              <p>{m[lang].line}</p>
+              <p class="src">
+                <a href={m.source.url} rel="noopener">{m.source.name}</a>
+              </p>
+            </div>
+            <Diagram diagram={m.diagram} lang={lang} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 ---
-import { t } from '../i18n/ui.mjs';
+import { t, base } from '../i18n/ui.mjs';
+import { SITE_URL } from '../../site.config.mjs';
 import { inlineToHtml } from '../lib/inline.mjs';
 import { shortDate } from '../lib/format.mjs';
 import method from '../data/method.json';
@@ -14,6 +15,13 @@ const fromEvents = events.flatMap((e: any) =>
   (e.corrections ?? []).map((c: any) => ({ date: c.date, en: c.en, es: c.es })),
 );
 const corrections = [...siteCorrections, ...fromEvents].sort((a, b) => (a.date < b.date ? 1 : -1));
+
+// El reloj se podia poner en otra web desde hace semanas, pero habia que saber
+// escribir el <iframe> a mano. Un reloj que hay que teclear no lo pone nadie.
+const embedCode =
+  `<iframe src="${SITE_URL}${base(lang)}/embed/clock" ` +
+  `title="${ui.clockEmbedTitle}" width="320" height="220" ` +
+  `style="border:0" loading="lazy"></iframe>`;
 ---
 
 <section class="band" id="method">
@@ -53,5 +61,31 @@ const corrections = [...siteCorrections, ...fromEvents].sort((a, b) => (a.date <
         }
       </ul>
     </div>
+    <div class="embedx">
+      <h3>{ui.embedTitle}</h3>
+      <p>{ui.embedLead}</p>
+      <code>{embedCode}</code>
+      <button
+        type="button"
+        id="embedc"
+        data-text={embedCode}
+        data-copy={ui.embedCopy}
+        data-ok={ui.copied}
+        data-ko={ui.copyFailed}>{ui.embedCopy}</button>
+    </div>
   </div>
 </section>
+
+<script>
+  const button = document.getElementById('embedc');
+  button?.addEventListener('click', async () => {
+    const { text = '', copy = '', ok = '', ko = '' } = button.dataset;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = ok;
+    } catch {
+      button.textContent = ko;
+    }
+    setTimeout(() => { button.textContent = copy; }, 1800);
+  });
+</script>

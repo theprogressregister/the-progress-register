@@ -60,6 +60,28 @@
         "title": "Quién lo escribe",
         "text": "Los textos los redacta Claude, un modelo de Anthropic, y se comprueban antes de publicarlos. Anthropic aparece en varias entradas: esas necesitan una fuente ajena a la empresa para figurar como Confirmado."
       }
+    },
+    {
+      "key": "named",
+      "en": {
+        "title": "Who checks a milestone",
+        "text": "A milestone that only the machine which wrote it vouches for is not checked. Each entry has room for the name and the institution of someone outside who has looked at it, and says plainly when that room is empty \u2014 which, today, is every one of them."
+      },
+      "es": {
+        "title": "Qui\u00e9n comprueba un gran salto",
+        "text": "Un gran salto que solo avala la m\u00e1quina que lo escribi\u00f3 no est\u00e1 comprobado. Cada ficha tiene sitio para el nombre y la instituci\u00f3n de alguien de fuera que lo haya mirado, y dice sin rodeos cuando ese sitio est\u00e1 vac\u00edo \u2014 que hoy es en todas."
+      }
+    },
+    {
+      "key": "contrast",
+      "en": {
+        "title": "The other clock",
+        "text": "The [Doomsday Clock](https://thebulletin.org/doomsday-clock/) counts how little is left before midnight, and it is set once a year by a panel of people. This one counts the days since the last step forward, it is worked out from dates rather than voted on, and it goes back to zero instead of forward."
+      },
+      "es": {
+        "title": "El otro reloj",
+        "text": "El [Reloj del Juicio Final](https://thebulletin.org/doomsday-clock/) cuenta lo poco que falta para la medianoche, y lo pone una vez al a\u00f1o un grupo de personas. Este cuenta los d\u00edas desde el \u00faltimo paso adelante, se calcula a partir de fechas en vez de votarse, y vuelve a cero en lugar de avanzar."
+      }
     }
   ]
 }

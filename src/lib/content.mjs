@@ -39,6 +39,26 @@ export const EVENTS_DIR = join(ROOT, 'src', 'content', 'events');
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Un dibujo: un antes y un después, cada uno con sus figuras y su pie en los dos
+// idiomas. Las figuras son listas cortas de números —los tipos están en
+// src/lib/diagram.mjs— y no SVG escrito a mano, para que todos los dibujos de la
+// web salgan del mismo sitio y se parezcan entre ellos.
+const panelSchema = z.object({
+  shapes: z.array(z.array(z.union([z.string(), z.number()]))).min(1),
+  caption: z.object({ en: z.string().min(1), es: z.string().min(1) }),
+});
+export const diagramSchema = z.object({ before: panelSchema, after: panelSchema });
+
+// Quién lo ha comprobado desde fuera, con nombre y apellidos. Esta web la
+// escribe un modelo, y la única forma de que un gran salto pese es que haya una
+// persona ajena dispuesta a que su nombre salga al lado. Mientras esté vacío, la
+// ficha lo dice; no se finge una revisión que no existe.
+const verifiedSchema = z.object({
+  name: z.string().min(1),
+  where: z.string().min(1),
+  url: z.string().url().optional(),
+});
+
 export const dataSchema = z.object({
   id: z.string().regex(slug, 'el id debe ser minúsculas y guiones'),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'la fecha debe ser AAAA-MM-DD'),
@@ -57,6 +77,8 @@ export const dataSchema = z.object({
   // que se le olvide el campo mueve el reloj y se ve; al revés, el reloj se
   // quedaría quieto sin que nadie lo notara, que es el error que no avisa.
   clock: z.enum(['pending']).nullable().default(null),
+  diagram: diagramSchema.nullable().default(null),
+  verified: z.array(verifiedSchema).default([]),
   short: z.string().min(1).nullable().default(null),
   figure: z
     .object({ en: z.string().min(1), es: z.string().min(1) })

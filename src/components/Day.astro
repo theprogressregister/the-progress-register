@@ -1,0 +1,64 @@
+---
+// El día de la humanidad: el millón de años desde el fuego, metido en 24 horas.
+//
+// El reloj de la portada cuenta días y empieza en 2012, que es poco sitio para
+// entender si lo de ahora es rápido o no. Este cuenta lo mismo con otra vara: si
+// todo lo que llevamos desde el fuego fuera un día, la agricultura empieza a las
+// 23:43 y la web llega tres segundos antes de medianoche. No hace falta decir
+// que es asombroso; basta con poner las horas.
+import { t } from '../i18n/ui.mjs';
+import { dayRows, zoom, registerSpan, yearLabel, DAY_SECONDS } from '../lib/deep.mjs';
+import { leaps as leapsOf } from '../lib/clock.mjs';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+
+const rows = dayRows(lang);
+const z = zoom(lang);
+const leaps = leapsOf(events);
+const register = registerSpan(leaps, lang);
+
+// Dónde empieza, en el día entero, el tramo que se amplía debajo.
+const civilisationAt = (z.start.seconds / DAY_SECONDS) * 100;
+---
+
+<section class="band" id="day">
+  <div class="in">
+    <h2>{ui.dayTitle}</h2>
+    <p class="intro">{ui.dayLead(z.start.left)}</p>
+
+    <div class="dayb">
+      <span class="lab">{ui.dayWhole}</span>
+      <div class="bar" role="img" aria-label={ui.dayBarLabel(z.start.left)}>
+        <i style={`--at:${civilisationAt.toFixed(3)}%`}></i>
+      </div>
+      <div class="ends"><span>00:00</span><span>24:00</span></div>
+    </div>
+
+    <div class="dayb">
+      <span class="lab">{ui.dayZoom(z.start.left)}</span>
+      <div class="bar zoom" role="img" aria-label={ui.dayZoomLabel}>
+        {z.rows.map((r: any) => <u style={`--at:${r.at.toFixed(3)}%`} title={r[lang].title}></u>)}
+      </div>
+      <div class="ends"><span>{z.start.time}</span><span>24:00</span></div>
+    </div>
+
+    <ol class="hours">
+      {
+        rows.map((r: any) => (
+          <li>
+            <time>{r.time}</time>
+            <div>
+              <strong>{r[lang].title}</strong>
+              <span>{yearLabel(r, lang)}</span>
+            </div>
+            <b>{r.left}</b>
+          </li>
+        ))
+      }
+    </ol>
+
+    {register && <p class="note">{ui.dayRegister(leaps.length, register.label, register.firstYear)}</p>}
+  </div>
+</section>

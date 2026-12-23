@@ -22,7 +22,7 @@ button,input{font:inherit;font-size:16px;color:inherit;background:none;border:1p
 .top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top nav a:hover{text-decoration:underline}
 .top button{border:0;padding:0;text-decoration:underline;text-underline-offset:3px;min-width:44px}
 body[data-v=plain] .top{background:var(--bg);color:var(--ink)}body[data-v=cand] .top{background:var(--night);color:#fff}
-@media(max-width:660px){.top b{flex:1}.top nav{order:3;width:100%;margin:0;justify-content:space-between}}
+@media(max-width:660px){.top b{flex:1}.top nav{order:3;width:100%;margin:0;flex-wrap:wrap;gap:0 18px;justify-content:flex-start}.top nav a{min-height:40px}}
 
 .hero{background:var(--hot);color:var(--night);padding-inline:max(5vw,18px);overflow:hidden}
 .stage{display:grid;grid-template:"a r" auto "p r" 1fr / minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,36px) clamp(20px,4vw,64px);padding-block:clamp(16px,2.4vw,32px) clamp(36px,5vw,64px)}
@@ -117,3 +117,78 @@ body.embed .count{font-size:clamp(64px,22vw,160px)}
 body.embed p{font-size:clamp(14px,4.4vw,20px);max-width:22ch;margin:8px auto 0;font-weight:500}
 body.embed a{color:inherit;text-decoration:none;display:block}
 body.embed small{display:block;margin-top:14px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+
+/* ── La portada partida en páginas: el reloj con su barra, el diario y el registro largo ── */
+.band h1{font-size:clamp(32px,5vw,46px)}
+.gauge{margin-top:18px;max-width:40ch}
+.gauge .bar{height:12px;background:rgba(15,12,11,.22)}
+.gauge .bar i{display:block;height:100%;width:var(--w);min-width:3px;background:var(--night)}
+.gauge span{display:block;margin-top:7px;font-size:15px;font-weight:500}
+.say button{margin-top:20px;border-color:var(--night)}
+.few .more{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.few .more strong{font-weight:700;font-size:19px;text-decoration:underline;text-underline-offset:3px}
+.few .more span{flex:none;font-size:15px;color:var(--soft)}
+.after{margin-top:30px;max-width:60ch}
+.after a{color:var(--link);font-weight:500}
+
+/* El dibujo: antes a la izquierda, después a la derecha, y una flecha de seis segundos */
+.dg{margin:0}
+.dg svg{display:block;width:100%;max-width:440px;height:auto}
+.dg figcaption{display:grid;grid-template-columns:1fr 1fr;gap:8px clamp(14px,4vw,44px);max-width:440px;margin-top:8px;font-size:14px;line-height:1.35;color:var(--soft)}
+.dg-arrow{animation:dgsweep 6s ease-in-out infinite;opacity:.3}
+@keyframes dgsweep{0%,35%{opacity:.25;transform:translateX(-2px)}55%,92%{opacity:1;transform:translateX(2px)}100%{opacity:.25;transform:translateX(-2px)}}
+.one .dg{margin-top:8px}
+.one .dg svg{max-width:520px}
+.one .dg figcaption{max-width:520px}
+
+/* Del fuego a hoy */
+.deep{margin-top:36px}
+.deep li{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr) minmax(0,1.3fr);gap:16px clamp(20px,4vw,48px);border-top:1px solid var(--line);padding-block:clamp(22px,3vw,34px)}
+.deep .when b{display:block;font-size:clamp(21px,2.4vw,27px);line-height:1.1;letter-spacing:-.03em}
+.deep .when span{display:block;margin-top:4px;font-size:15px;color:var(--soft)}
+.deep h3{font-size:clamp(22px,2.6vw,28px)}
+.deep .what p{margin-top:9px;max-width:54ch}
+.deep .src{font-size:15px}
+.deep .src a{color:var(--link)}
+@media(max-width:880px){.deep li{grid-template-columns:minmax(0,1fr)}}
+
+/* El día de la humanidad */
+#day{background:var(--tint)}
+.dayb{margin-top:30px}
+.dayb .lab{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+.dayb .bar{position:relative;height:30px;margin-top:8px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.dayb .bar i{position:absolute;top:0;bottom:0;left:var(--at);right:0;min-width:3px;background:var(--hot)}
+.dayb .bar.zoom{background:var(--hot);border-color:var(--hot)}
+.dayb .bar u{position:absolute;top:0;bottom:0;left:var(--at);width:2px;margin-left:-1px;background:var(--night);text-decoration:none}
+.dayb .ends{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.hours{margin-top:40px}
+.hours li{display:grid;grid-template-columns:clamp(78px,11vw,112px) minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;border-top:1px solid var(--line);padding-block:13px}
+.hours time{font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hours strong{display:block;font-weight:500}
+.hours div span{font-size:15px;color:var(--soft)}
+.hours b{text-align:right;color:var(--link);font-variant-numeric:tabular-nums}
+.note{margin-top:28px;max-width:62ch;color:var(--soft)}
+@media(max-width:560px){.hours li{grid-template-columns:84px minmax(0,1fr)}.hours b{grid-column:2;text-align:left;margin-top:4px}}
+
+/* Tu vida en saltos */
+.lifef{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.lifef label{flex:none;font-size:16px;font-weight:500}
+.lifef input{width:10ch;text-align:center}
+.lifeo{margin-top:30px}
+.lifeo .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+.lifeo .big b{font-size:clamp(56px,10vw,104px);line-height:.88;letter-spacing:-.05em;color:var(--hot);font-variant-numeric:tabular-nums}
+.lifeo .big span{max-width:26ch;font-size:19px}
+.lifel{margin-top:22px}
+.lifel li{display:grid;grid-template-columns:6ch minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-block:11px}
+.lifel time{color:var(--soft);font-variant-numeric:tabular-nums}
+.lifel a{color:var(--link)}
+.lifeo .bad{color:var(--link)}
+.lifeo button{margin-top:20px}
+
+/* El código para llevarse el reloj a otra web */
+.embedx{margin-top:56px;border-top:2px solid var(--ink);padding-top:14px}
+.embedx h3{font-size:26px}
+.embedx p{margin-top:8px;max-width:58ch}
+.embedx code{display:block;margin-top:14px;padding:13px 15px;background:var(--tint);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.embedx button{margin-top:14px}
+.top nav a{white-space:nowrap}

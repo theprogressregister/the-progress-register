@@ -1,0 +1,32 @@
+---
+import { diagramMarkup, BOX } from '../lib/diagram.mjs';
+
+interface Props {
+  diagram: any;
+  lang: 'en' | 'es';
+  /** Texto para quien no ve el dibujo. Si falta, se arman los dos pies. */
+  label?: string;
+}
+const { diagram, lang, label } = Astro.props;
+const markup = diagramMarkup(diagram);
+const beforeCaption = diagram?.before?.caption?.[lang] ?? '';
+const afterCaption = diagram?.after?.caption?.[lang] ?? '';
+const alt = label || [beforeCaption, afterCaption].filter(Boolean).join(' → ');
+---
+
+{
+  markup && (
+    <figure class="dg">
+      <svg
+        role="img"
+        aria-label={alt}
+        viewBox={`0 0 ${BOX.w} ${BOX.h}`}
+        set:html={markup}
+      />
+      <figcaption>
+        <span>{beforeCaption}</span>
+        <span>{afterCaption}</span>
+      </figcaption>
+    </figure>
+  )
+}
