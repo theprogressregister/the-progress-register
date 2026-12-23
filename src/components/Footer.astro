@@ -1,10 +1,22 @@
 ---
 import { t, base } from '../i18n/ui.mjs';
+import { SITE_PROFILES } from '../../site.config.mjs';
 
 interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 const ui = t(lang);
 const b = base(lang);
+
+// Los mismos perfiles que el `sameAs` de schema.org, para que lo que dice el
+// dato estructurado y lo que dice la página no puedan contradecirse. `rel="me"`
+// es la mitad comprobable: la web afirma que esas cuentas son suyas, y las
+// cuentas enlazan de vuelta. Hasta ahora la web no enlazaba a ninguna, que es
+// una cosa rara en un sitio que publica en dos redes todos los días.
+const perfiles = [
+  { nombre: 'X', url: SITE_PROFILES[0] },
+  { nombre: 'Bluesky', url: SITE_PROFILES[1] },
+  { nombre: 'GitHub', url: SITE_PROFILES[2] },
+];
 ---
 
 <footer class="band">
@@ -16,6 +28,10 @@ const b = base(lang);
       <a href={`${b}/rss.xml`}>RSS</a>
       <a href="/events.json">JSON</a>
       <a href={`${b}/embed/clock`}>{ui.clockEmbedTitle}</a>
+    </div>
+    <div class="feeds">
+      <span>{ui.follow}:</span>
+      {perfiles.map((p) => <a href={p.url} rel="me noopener">{p.nombre}</a>)}
     </div>
   </div>
 </footer>

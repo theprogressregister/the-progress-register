@@ -11,7 +11,8 @@ import Method from './Method.astro';
 import { t, base } from '../i18n/ui.mjs';
 import { loadEvents } from '../lib/content.mjs';
 import { daysSinceLastLeap } from '../lib/clock.mjs';
-import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+import { SITE_URL, SITE_NAME, SITE_ALT_NAMES } from '../../site.config.mjs';
+import { organizacion, SITIO_ID } from '../lib/schema.mjs';
 
 interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
@@ -28,11 +29,13 @@ const description =
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': SITIO_ID,
   name: SITE_NAME,
+  alternateName: SITE_ALT_NAMES,
   url: `${SITE_URL}${base(lang)}/`,
   description,
   inLanguage: ui.locale,
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: organizacion(),
 };
 ---
 
