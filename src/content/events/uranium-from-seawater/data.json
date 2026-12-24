@@ -1,0 +1,23 @@
+{
+  "id": "uranium-from-seawater",
+  "date": "2026-12-24",
+  "area": "tech",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "96.6%",
+    "es": "96,6 %"
+  },
+  "sources": [
+    {
+      "name": "Nature Communications: the paper, open access, accepted version",
+      "url": "https://www.nature.com/articles/s41467-026-80595-5"
+    },
+    {
+      "name": "Springer Nature: the supplementary information, with the cycling, selectivity, energy and cost tables",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-80595-5/MediaObjects/41467_2026_80595_MOESM1_ESM.pdf"
+    }
+  ],
+  "corrections": []
+}
