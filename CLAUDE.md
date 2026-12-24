@@ -59,6 +59,61 @@ Un resumen de prensa que repite la nota de la empresa **no** convierte `by` en `
 - **Candidato** (`kind: "candidate"`): sería un salto, pero falta la comprobación externa. No mueve
   el reloj, así que se publica solo como cualquier otra ficha.
 
+## El hito de la semana
+
+No se escribe en ninguna ficha: se deduce. Es la ficha más fuerte de los últimos siete días —un
+gran salto si lo hay, si no un candidato, si no la que lleva cifra clave— y sale en la portada con
+las tres siguientes debajo. Mañana puede ser otra sin que nadie toque nada. Lo decide `featured()`
+en `src/lib/home.mjs`. Un nivel editorial que hubiera que declarar a mano es un nivel que algún
+día se olvida; este no se puede olvidar.
+
+Quedan tres escalones y solo el primero pide una decisión humana: **gran salto** (mueve el reloj,
+lo confirma Alfonso), **hito de la semana** (se deduce, no mueve nada) y **diario** (todo lo demás,
+en su propia página).
+
+## El registro largo
+
+`src/data/deep.json`: doce hitos del fuego a la web, en `/long`, cada uno con su dibujo y su
+fuente. Están porque sin ellos la cuenta de esta web empieza en 2012 y son todos de inteligencia
+artificial, que es lo que se ve cuando uno mira solo el trozo de historia en el que vive.
+
+No son noticias y tienen reglas propias, porque las de arriba están escritas para lo de esta
+semana y no sirven tal cual para 1687:
+
+- **No entran en el diario ni mueven el reloj.** Viven en `src/data/deep.json` y no en
+  `src/content/events/`. Nada de lo que pasó en 1687 pone el reloj a cero.
+- **La fuente puede ser de segunda mano**, al contrario que en la regla 5. Un hecho de hace tres
+  siglos se apoya en la revisión, el archivo o el museo que lo custodia, no en el artículo
+  original. Lo que no cambia es que la fuente tiene que estar y tiene que responder.
+- **La fecha es un año y puede ser aproximada**: `"about": true` y se rotula «hacia el 1450». El
+  millón de años del fuego se dice con palabras, porque «998.000 a.C.» finge una precisión que el
+  radiocarbono no da.
+- **Las cifras coinciden entre los dos idiomas**, igual que en una ficha. `npm run check` lo exige.
+- **Cada uno lleva su dibujo**, un antes y un después.
+
+El día de la humanidad —ese millón de años metido en 24 horas— se calcula solo a partir de estos
+años, en `src/lib/deep.mjs`. No hay ninguna hora escrita a mano.
+
+## Los dibujos
+
+Un dibujo no se escribe como SVG dentro de los datos: se declara como una lista corta de figuras
+—un punto, una línea, un anillo de puntos, una rejilla— y lo dibuja `src/lib/diagram.mjs`. Si cada
+ficha trajera su propio SVG, en un mes esto serían doce webs distintas. Los colores son códigos
+(`0` borde, `1` naranja, `2` tinta, `3` el fondo), nunca colores escritos, para que el tema claro
+y el oscuro no haya que pensarlos dos veces.
+
+Siempre hay un **antes** y un **después**, uno al lado del otro y con su pie en los dos idiomas.
+Los doce hitos largos ya lo llevan; una ficha del diario puede llevarlo en el campo `diagram` de
+su `data.json`, y si no lo lleva no pasa nada.
+
+## Quién comprueba un gran salto
+
+Esta web la escribe un modelo. Un gran salto que solo avala la máquina que lo escribió se sostiene
+sobre quien lo escribió, que es justo lo que no basta. El campo `verified` de `data.json` guarda el
+nombre y la institución de quien lo haya mirado desde fuera —`[{ "name": …, "where": …, "url": … }]`—
+y la ficha lo enseña. Hoy no lo lleva ninguno de los trece, la ficha lo dice sin rodeos y
+`npm run check` cuenta cuántos faltan. Nunca se inventa un nombre para rellenarlo.
+
 ## Reglas editoriales
 
 1. **Fuentes.** Cada noticia necesita al menos una fuente original (el artículo, el repositorio,
@@ -120,6 +175,7 @@ visitas a la web. Una decisión de distribución no se mantiene por inercia.
 ```
 src/content/events/<id>/
   data.json   fecha, área, estado, tipo, reloj, cifra clave, fuentes, correcciones
+              y, si los hay, dibujo (`diagram`) y quién lo ha comprobado (`verified`)
   en.md       título, entradilla, pie de la cifra + ## what / ## why / ## unknown
   es.md       lo mismo en español
 ```
@@ -131,11 +187,30 @@ src/content/events/<id>/
 
 Para empezar una ficha: `npm run new -- <id>`.
 
+## Las páginas
+
+En los dos idiomas: sin prefijo el inglés, con `/es` el español.
+
+| Dirección | Qué hay |
+| --- | --- |
+| `/` | El reloj, el hito de la semana, los grandes saltos, tu vida en saltos, las medidas y el método |
+| `/record` | El diario entero, con buscador y filtros |
+| `/long` | Del fuego a hoy: los doce hitos largos y el día de la humanidad |
+| `/events/<id>` | Una ficha |
+| `/rss.xml` · `/leaps.xml` | Todo · solo los grandes saltos confirmados |
+| `/events.json` · `/embed/clock` | Los datos y el reloj para otras webs |
+
+El diario estaba en la portada y ocupaba el 46 % de lo que había que bajar en un móvil: cuarenta y
+seis fichas seguidas delante de alguien que todavía no sabe qué es esto. Una portada dice qué es
+esto y qué ha pasado esta semana; el archivo entero es otra visita.
+
 ## Qué comprueba `npm run check`
 
 Los dos idiomas · el esquema de `data.json` · que las cifras coincidan entre idiomas ·
 que los enlaces respondan · titulares repetidos · fechas futuras · más de tres noticias en un día ·
-las reglas de gran salto y de Anthropic · que alguna fuente sea original.
+las reglas de gran salto y de Anthropic · que alguna fuente sea original · el registro largo
+(sus dos idiomas, sus cifras, sus enlaces y que cada figura de cada dibujo se sepa dibujar) ·
+cuántos grandes saltos siguen sin un revisor externo con nombre.
 
 De los enlaces: un 404 y un dominio que no resuelve son errores. Un servidor que responde
 403 a los robots o que no coge el teléfono es solo un aviso —la página se lee bien desde un

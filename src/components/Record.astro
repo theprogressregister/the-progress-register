@@ -4,8 +4,10 @@ import { recordFrom } from '../lib/home.mjs';
 import { esperaReloj } from '../lib/content.mjs';
 import { monthYear, capitalise } from '../lib/format.mjs';
 
-interface Props { lang: 'en' | 'es'; events: any[] }
-const { lang, events } = Astro.props;
+interface Props { lang: 'en' | 'es'; events: any[]; top?: boolean }
+// `top` es true cuando el diario es la pagina entera y no una seccion de la
+// portada: entonces su titulo es el <h1> del documento.
+const { lang, events, top = false } = Astro.props;
 const ui = t(lang);
 const from = recordFrom(events);
 const currentMonth = events[0]?.date.slice(0, 7) ?? '';
@@ -54,7 +56,8 @@ let lastDay = -1;
 
 <section class="band" id="record">
   <div class="in">
-    <h2>{ui.recordTitle}</h2>
+    {top ? <h1 tabindex="-1">{ui.recordTitle}</h1> : <h2>{ui.recordTitle}</h2>}
+    {top && <p class="intro">{ui.recordLead}</p>}
     <div class="bar">
       <div class="chips" id="chips" role="group" aria-label={ui.recordTitle}>
         {

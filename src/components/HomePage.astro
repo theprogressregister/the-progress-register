@@ -1,11 +1,24 @@
 ---
+// La portada, en seis tramos y por este orden:
+//
+//   1  el reloj: cuánto llevamos esperando, y cuánto se suele esperar
+//   2  el hito de la semana, con las tres fichas siguientes y la puerta al diario
+//   3  los grandes saltos y lo que tarda cada uno, con la puerta al registro largo
+//   4  tu vida en saltos
+//   5  las cinco medidas
+//   6  el método
+//
+// El diario entero se ha ido a /record. Estaba aquí, y en un móvil ocupaba casi
+// la mitad de lo que había que bajar: cuarenta y seis fichas seguidas delante de
+// alguien que todavía no sabe qué es esto. Una portada tiene que decir qué es
+// esto y qué ha pasado esta semana; el archivo entero es otra visita.
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Hero from './Hero.astro';
 import Latest from './Latest.astro';
-import Record from './Record.astro';
 import Timeline from './Timeline.astro';
+import Life from './Life.astro';
 import Measures from './Measures.astro';
 import Method from './Method.astro';
 import { t, base } from '../i18n/ui.mjs';
@@ -45,8 +58,8 @@ const jsonLd = {
   <main id="home">
     <Hero lang={lang} events={events} />
     <Latest lang={lang} events={events} />
-    <Record lang={lang} events={events} />
     <Timeline lang={lang} events={events} />
+    <Life lang={lang} events={events} />
     <Measures lang={lang} />
     <Method lang={lang} events={events} />
   </main>

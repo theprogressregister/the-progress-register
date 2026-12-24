@@ -9,13 +9,21 @@ import { esperaReloj } from './content.mjs';
  * @param {any[]} events
  * @param {'en'|'es'} lang
  * @param {URL|string|undefined} site
+ * @param {{only?: 'leaps'}} options `only: 'leaps'` deja solo los grandes saltos
+ *   confirmados. Es lo más parecido a un aviso por correo que se puede dar sin
+ *   depender de nadie: una entrada cada vez que el reloj vuelve a cero, que al
+ *   ritmo de ahora son unas pocas al año.
  */
-export function buildFeed(events, lang, site) {
+export function buildFeed(events, lang, site, options = {}) {
   const ui = t(lang);
   const origin = String(site ?? '').replace(/\/$/, '');
+  const onlyLeaps = options.only === 'leaps';
+  if (onlyLeaps) {
+    events = events.filter((e) => e.kind === 'leap' && e.status === 'ok' && e.clock !== 'pending');
+  }
   return {
-    title: `${SITE_NAME} — ${ui.tagline}`,
-    description: ui.description,
+    title: onlyLeaps ? ui.leapsFeedTitle : `${SITE_NAME} — ${ui.tagline}`,
+    description: onlyLeaps ? ui.leapsFeedLead : ui.description,
     site: `${origin}${base(lang)}/`,
     trailingSlash: false,
     xmlns: { content: 'http://purl.org/rss/1.0/modules/content/' },

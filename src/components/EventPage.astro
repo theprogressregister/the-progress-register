@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import ShareCard from './ShareCard.astro';
+import Diagram from './Diagram.astro';
 import { t, eventPath } from '../i18n/ui.mjs';
 import { esArchivo, esperaReloj } from '../lib/content.mjs';
 import { paragraphsToHtml } from '../lib/inline.mjs';
@@ -74,6 +75,7 @@ const jsonLd = {
     <div class="band" style="padding-top:0">
       <div class="in sb">
         <div class="txt">
+          {event.diagram && <Diagram diagram={event.diagram} lang={lang} />}
           <h2>{ui.what}</h2>
           <Fragment set:html={paragraphsToHtml(text.what)} />
           <h2>{ui.why}</h2>
@@ -117,6 +119,26 @@ const jsonLd = {
               <li><a href={s.url} rel="noopener">{s.name}</a></li>
             ))}
           </ul>
+          {
+            event.kind === 'leap' && (
+              <>
+                <h2>{ui.verifiedTitle}</h2>
+                {event.verified.length > 0 ? (
+                  <ul>
+                    {event.verified.map((v: any) => (
+                      <li>
+                        {v.url ? <a href={v.url} rel="noopener">{v.name}</a> : <span>{v.name}</span>}
+                        {' — '}
+                        {v.where}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="nobody">{ui.verifiedNone}</p>
+                )}
+              </>
+            )
+          }
           <h2>{ui.share}</h2>
           <ShareCard
             title={text.title}
@@ -161,6 +183,8 @@ const jsonLd = {
 
 <style is:global>
   .fixlist li { border-top: 1px solid var(--line); padding-block: 12px; font-size: 17px }
+  .side .nobody { font-size: 16px; color: var(--soft); margin-top: 6px; max-width: 34ch }
+  .txt .dg { margin-bottom: 30px }
   .fixlist time { color: var(--soft) }
   .espera {
     margin-top: 14px; padding: 12px 14px; font-size: 16px; line-height: 1.5;

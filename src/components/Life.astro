@@ -1,0 +1,144 @@
+---
+// Tu vida en saltos: cuántos de estos han pasado desde que naciste.
+//
+// Es el mismo dato de la portada contado de la única forma que no se puede
+// discutir, porque el lector es la unidad de medida. Y es lo único de esta web
+// que alguien quiere enseñarle a otro sin que se lo pidan.
+//
+// Los textos viajan al navegador como plantillas con huecos ({n}, {year}) en vez
+// de como frases hechas: así el español y el inglés siguen viviendo los dos en
+// src/i18n/ui.mjs y no hay una tercera copia escondida dentro de este script.
+import { t, eventPath, base } from '../i18n/ui.mjs';
+import { leaps as leapsOf, isoToday } from '../lib/clock.mjs';
+import { milestones } from '../lib/deep.mjs';
+import { SITE_URL } from '../../site.config.mjs';
+
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
+const ui = t(lang);
+
+const leaps = leapsOf(events);
+const thisYear = Number(isoToday().slice(0, 4));
+
+const data = {
+  leaps: leaps.map((e: any) => ({
+    year: Number(e.date.slice(0, 4)),
+    title: e.text[lang].title,
+    href: eventPath(lang, e.id),
+  })),
+  deep: milestones().map((m: any) => ({ year: m.year, title: m[lang].title })),
+  longHref: `${base(lang)}/long`,
+  url: `${SITE_URL}${base(lang)}/`,
+  thisYear,
+  t: {
+    since: ui.lifeSince,
+    none: ui.lifeNone,
+    already: ui.lifeAlready,
+    more: ui.lifeMore,
+    share: ui.lifeShare,
+    copy: ui.lifeCopy,
+    done: ui.copied,
+    bad: ui.lifeBad,
+  },
+};
+---
+
+<section class="band" id="life">
+  <div class="in">
+    <h2>{ui.lifeTitle}</h2>
+    <p class="intro">{ui.lifeLead(leaps.length)}</p>
+    <form class="lifef" id="lifef">
+      <label for="born">{ui.lifeLabel}</label>
+      <input
+        type="number"
+        id="born"
+        name="born"
+        inputmode="numeric"
+        min="1900"
+        max={thisYear}
+        step="1"
+        placeholder="1996"
+        autocomplete="bday-year"
+        required
+      />
+      <button type="submit">{ui.lifeGo}</button>
+    </form>
+    <div class="lifeo" id="lifeo" aria-live="polite"></div>
+    <noscript><p class="note">{ui.lifeNoScript}</p></noscript>
+  </div>
+</section>
+
+<script type="application/json" id="life-data" set:html={JSON.stringify(data)} />
+
+<script>
+  const node = document.getElementById('life-data');
+  if (node) {
+    const data = JSON.parse(node.textContent || '{}');
+    const form = document.getElementById('lifef');
+    const input = document.getElementById('born');
+    const out = document.getElementById('lifeo');
+
+    const esc = (s) =>
+      String(s).replace(/[&<>"']/g, (c) =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+      );
+
+    /** Rellena los huecos {clave} de una plantilla. */
+    const fill = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
+
+    const render = (year) => {
+      if (!Number.isInteger(year) || year < 1900 || year > data.thisYear) {
+        out.innerHTML = `<p class="bad">${esc(fill(data.t.bad, { max: data.thisYear }))}</p>`;
+        return;
+      }
+      const lived = data.leaps.filter((l) => l.year >= year);
+      const already = data.deep.filter((m) => m.year < year);
+      const first = lived[0];
+      const last = lived[lived.length - 1];
+
+      const list = lived
+        .map((l) => `<li><time>${l.year}</time><a href="${l.href}">${esc(l.title)}</a></li>`)
+        .join('');
+
+      const share = lived.length
+        ? fill(data.t.share, {
+            year,
+            n: lived.length,
+            first: first.title,
+            firstYear: first.year,
+            last: last.title,
+            lastYear: last.year,
+            url: data.url,
+          })
+        : fill(data.t.none, { year });
+
+      out.innerHTML =
+        `<p class="big"><b>${lived.length}</b><span>${esc(fill(data.t.since, { year, n: lived.length }))}</span></p>` +
+        (list ? `<ol class="lifel">${list}</ol>` : `<p>${esc(fill(data.t.none, { year }))}</p>`) +
+        (already.length
+          ? `<p class="note">${esc(
+              fill(data.t.already, { n: already.length, last: already[already.length - 1].title }),
+            )} <a href="${data.longHref}">${esc(data.t.more)}</a></p>`
+          : '') +
+        `<button type="button" id="lifec" data-text="${esc(share)}">${esc(data.t.copy)}</button>`;
+
+      const copy = document.getElementById('lifec');
+      copy?.addEventListener('click', async () => {
+        const text = copy.dataset.text || '';
+        try {
+          if (navigator.share) await navigator.share({ text });
+          else await navigator.clipboard.writeText(text);
+          copy.textContent = data.t.done;
+        } catch {
+          /* cancelado por quien lo pulsa: no hay nada que decir */
+        }
+        setTimeout(() => { copy.textContent = data.t.copy; }, 1800);
+      });
+    };
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      render(Number(input.value));
+    });
+  }
+</script>

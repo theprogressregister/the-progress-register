@@ -1,5 +1,6 @@
 ---
-import { t, eventPath } from '../i18n/ui.mjs';
+import { t, eventPath, base } from '../i18n/ui.mjs';
+import { zoom } from '../lib/deep.mjs';
 import { gapGroups, leaps as leapsOf, gapsBetween } from '../lib/clock.mjs';
 import { formatDate, monthYear } from '../lib/format.mjs';
 import { inlineToHtml } from '../lib/inline.mjs';
@@ -19,6 +20,11 @@ const intro = first
     )
   : '';
 const year = (iso: string) => iso.slice(0, 4);
+
+// La puerta al registro largo. Esta sección dice que la espera se acorta, y la
+// pregunta siguiente es «¿comparado con qué?». Comparado con el millón de años
+// que hay desde el fuego, que es lo que hay al otro lado del enlace.
+const civil = zoom(lang).start;
 ---
 
 <section class="band" id="timeline">
@@ -54,5 +60,8 @@ const year = (iso: string) => iso.slice(0, 4);
         ))
       }
     </div>
+    <p class="after">
+      <a href={`${base(lang)}/long`}>{ui.deepTitle}</a> — {ui.deepTease(civil.left)}
+    </p>
   </div>
 </section>

@@ -1,0 +1,56 @@
+---
+// El diario entero en su propia pagina. Estaba en la portada, donde ocupaba
+// casi la mitad de lo que habia que bajar en un movil: cuarenta y seis fichas
+// seguidas delante de alguien que todavia no sabe que es esto. La portada dice
+// que importa esta semana; el diario completo, con su buscador y sus filtros,
+// es a donde se viene cuando ya se sabe.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Record from './Record.astro';
+import { t } from '../i18n/ui.mjs';
+import { loadEvents } from '../lib/content.mjs';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+import { organizacion } from '../lib/schema.mjs';
+import { base } from '../i18n/ui.mjs';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+const events = loadEvents();
+const path = '/record';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${ui.recordTitle} — ${SITE_NAME}`,
+  description: ui.recordLead,
+  url: `${SITE_URL}${base(lang)}${path}`,
+  inLanguage: ui.locale,
+  isPartOf: organizacion(),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: events.length,
+    itemListElement: events.slice(0, 20).map((e: any, i: number) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}${base(lang)}/events/${e.id}`,
+      name: e.text[lang].title,
+    })),
+  },
+};
+---
+
+<Base
+  lang={lang}
+  title={`${ui.recordTitle} — ${SITE_NAME}`}
+  description={ui.recordLead}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} path={path} />
+  <main>
+    <Record lang={lang} events={events} top={true} />
+  </main>
+  <Footer lang={lang} />
+</Base>

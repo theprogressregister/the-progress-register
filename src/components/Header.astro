@@ -10,14 +10,23 @@ const { lang, path } = Astro.props;
 const ui = t(lang);
 const b = base(lang);
 const otherHref = `${base(ui.other.code)}${path === '/' ? '/' : path}`;
-const sections = ['latest', 'record', 'timeline', 'measures', 'method'] as const;
+// El diario y el registro largo ya no son dos trozos de la portada, son dos
+// paginas: el menu tiene que llevar a la pagina y no a un ancla que ya no existe.
+const sections = [
+  { key: 'latest', href: `${b}/#latest` },
+  { key: 'record', href: `${b}/record`, at: '/record' },
+  { key: 'timeline', href: `${b}/#timeline` },
+  { key: 'deep', href: `${b}/long`, at: '/long' },
+  { key: 'measures', href: `${b}/#measures` },
+  { key: 'method', href: `${b}/#method` },
+] as const;
 ---
 
 <header class="top">
   <div class="in">
     <b><a href={homePath(lang)}>The Progress Register</a></b>
     <nav aria-label={ui.nav.record}>
-      {sections.map((s) => <a href={`${b}/#${s}`}>{ui.nav[s]}</a>)}
+      {sections.map((s) => <a href={s.href} aria-current={'at' in s && path === s.at ? 'page' : undefined}>{ui.nav[s.key]}</a>)}
     </nav>
     <a class="lang" href={otherHref} hreflang={ui.other.code} lang={ui.other.code}>{ui.other.name}</a>
   </div>

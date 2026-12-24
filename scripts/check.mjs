@@ -15,6 +15,8 @@
 import { loadEvents, LANGS } from '../src/lib/content.mjs';
 import { numbersIn, missing } from '../src/lib/numbers.mjs';
 import { isoToday, utc } from '../src/lib/clock.mjs';
+import { milestones, problemsIn, sources as deepSources } from '../src/lib/deep.mjs';
+import { shapeToSvg } from '../src/lib/diagram.mjs';
 
 const args = process.argv.slice(2);
 const checkLinks = !args.includes('--no-links');
@@ -168,6 +170,46 @@ for (const [date, n] of perDay) {
   if (n > 3) error(date, `${n} noticias ese día; el máximo son 3`);
 }
 
+// ── 3 bis. El registro largo: los hitos del fuego a la web ──────────────────
+// No son noticias y no entran en el diario, pero se publican igual y con su
+// fuente, asi que se comprueban igual: los dos idiomas, las cifras y que el
+// dibujo se pueda dibujar.
+if (!only) {
+  for (const problem of problemsIn()) error('deep', problem);
+
+  for (const m of milestones()) {
+    const where = `deep/${m.id}`;
+    const en = numbersIn(m.en.line, 'en');
+    const es = numbersIn(m.es.line, 'es');
+    const onlyEn = missing(en, es, 'up');
+    const onlyEs = missing(es, en, 'down');
+    if (onlyEn.length) error(where, `cifras solo en inglés: ${onlyEn.join(', ')}`);
+    if (onlyEs.length) error(where, `cifras solo en español: ${onlyEs.join(', ')}`);
+
+    for (const side of ['before', 'after']) {
+      for (const shape of m.diagram[side].shapes) {
+        if (!shapeToSvg(shape)) error(where, `figura que no se sabe dibujar en "${side}": ${JSON.stringify(shape)}`);
+      }
+    }
+  }
+}
+
+// ── 3 ter. Quién ha comprobado los grandes saltos ───────────────────────────
+// Esta web la escribe un modelo. Un gran salto que nadie de fuera firma con su
+// nombre se sostiene solo sobre quien lo escribió, y eso es justo lo que no
+// basta. No bloquea —ninguna ficha de hoy lo tiene— pero se dice el número, que
+// es la unica forma de que no se olvide.
+if (!only) {
+  const leaps = events.filter((e) => e.kind === 'leap');
+  const sinNombre = leaps.filter((e) => !(e.verified ?? []).length);
+  if (sinNombre.length) {
+    warn(
+      'revisión',
+      `${sinNombre.length} de ${leaps.length} grandes saltos sin ningún revisor externo con nombre`,
+    );
+  }
+}
+
 // ── 4. Enlaces ──────────────────────────────────────────────────────────────
 const UA = 'the-progress-register-linkcheck/1.0 (+https://github.com/)';
 
@@ -224,7 +266,12 @@ async function pool(items, worker, size = 6) {
 }
 
 if (checkLinks) {
-  const urls = [...new Set(events.flatMap((e) => e.sources.map((s) => `${e.id}\u0000${s.url}`)))];
+  const urls = [
+    ...new Set([
+      ...events.flatMap((e) => e.sources.map((s) => `${e.id}\u0000${s.url}`)),
+      ...(only ? [] : deepSources().map((s) => `${s.id}\u0000${s.url}`)),
+    ]),
+  ];
   process.stderr.write(`Comprobando ${urls.length} enlaces…\n`);
   await pool(urls, async (item) => {
     const [id, url] = item.split('\u0000');
