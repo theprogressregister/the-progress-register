@@ -1,0 +1,27 @@
+{
+  "id": "memristive-cognitive-map",
+  "date": "2026-12-23",
+  "area": "tech",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "36.7×",
+    "es": "36,7×"
+  },
+  "sources": [
+    {
+      "name": "Nature: the paper",
+      "url": "https://www.nature.com/articles/s41586-026-11456-w"
+    },
+    {
+      "name": "Springer Nature: the supplementary information, with the GPU comparison and the device-fault study",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11456-w/MediaObjects/41586_2026_11456_MOESM1_ESM.pdf"
+    },
+    {
+      "name": "Springer Nature: the peer review file",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11456-w/MediaObjects/41586_2026_11456_MOESM2_ESM.pdf"
+    }
+  ],
+  "corrections": []
+}

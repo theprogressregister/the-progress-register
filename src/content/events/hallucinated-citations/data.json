@@ -1,0 +1,27 @@
+{
+  "id": "hallucinated-citations",
+  "date": "2026-12-23",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "100,000",
+    "es": "100.000"
+  },
+  "sources": [
+    {
+      "name": "Nature: the paper",
+      "url": "https://www.nature.com/articles/s41586-026-11457-9"
+    },
+    {
+      "name": "Nature: the News & Views, written by two of the paper's own peer reviewers",
+      "url": "https://www.nature.com/articles/d41586-026-03957-5"
+    },
+    {
+      "name": "Zenodo: the replication package, data and code",
+      "url": "https://zenodo.org/records/24733015"
+    }
+  ],
+  "corrections": []
+}

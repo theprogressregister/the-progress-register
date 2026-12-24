@@ -1,0 +1,19 @@
+---
+title: "A study counts more than 100,000 citations to papers that do not exist"
+deck: "A study of 5.5 million preprints and papers finds that references to non-existent work rose sharply once language models came into wide use, and that moderation, peer review and journal editing screen out only a fraction of them."
+figureCaption: "hallucinated citations the study estimates for 2025 alone, across its four corpora"
+---
+
+## what
+
+On 23 December 2026 Nature published a study by Zhenyue Zhao, Yihe Wang and colleagues at Cornell University, the University of California, Los Angeles, and the Haas School of Business in Berkeley. They took four corpora — arXiv, bioRxiv, SSRN and PubMed Central, 5.5 million papers between them — and checked, reference by reference, whether the cited work exists. References to non-existent articles rose sharply after language models came into wide use, which the authors put at more than 100,000 hallucinated citations in 2025 alone. The errors sit thinly across many papers rather than piling up in a few, and are most pronounced in fields that took up AI fastest, in manuscripts carrying linguistic signatures of AI-assisted writing, in smaller teams, and among authors with fewer past publications. The paper was received on 7 May 2026 and accepted on 16 November.
+
+Two side results give a sense of what this costs. At the ICLR 2026 conference, 648 submissions were rejected after a hallucination audit run once reviewing was over; their average review rating was 3.99, against 4.52 for the 13,811 other submissions that reached a final decision. And in a sample of 100 arXiv preprints per group, those carrying at least one unverifiable reference were likelier to contain a substantive technical mistake in the third quarter of 2025 — 57.1% against 35.6% — while in 2022 the same comparison ran the other way, 23.1% against 34.4%. The invented references are often attributed to real scholars, and not at random: set against controls, the people credited are 14.1 percentage points less likely to be authors with few publications and 12.4 points less likely to be authors with few citations, and their names are more often masculine-coded. The authors tested their own pipeline by auditing 100 unmatched references by hand in each corpus, and thank Pangram, which sells AI-text detection, for the API credits behind the linguistic-signature step.
+
+## why
+
+A citation is the one part of a paper a reader can check without repeating the work, and it is also the thread by which credit is assigned. If a measurable share of citations point at nothing, both uses degrade at once: the record stops being auditable, and credit drifts towards whoever a model has seen most. The second finding is the harder one for publishers. The errors are not being caught — preprint moderation, peer review and journal editorial processes screen out only a fraction — which suggests the safeguards that exist were built for a kind of error that arrives one at a time, not for one that can arrive with every draft.
+
+## unknown
+
+What an unmatched reference proves on its own. Detection is a matching pipeline with thresholds, validated by hand on 100 references per corpus; the authors report that their estimates fall inside the audited interval, but a reference that cannot be matched is not by itself a reference that an AI invented. Nothing in the study records which tool any author used: the link to AI runs through linguistic signatures and field-level uptake, not through evidence of use. The headline count is for 2025, so whether the curve kept climbing through 2026 is not settled here. And the study measures the problem without testing a remedy — it does not say which of the screens that failed could be made to work. Nature ran a News & Views alongside it, but it is written by two of the paper's own peer reviewers, so it is not an independent reading of the result.
