@@ -1,16 +1,20 @@
 ---
+// El diario entero, en su propia pagina. Cuando era una seccion de la portada
+// se recortaba a los dos ultimos meses para no empujar el resto de la pagina
+// hacia abajo; ahora la pagina es suya y no hay nada que empujar, asi que no
+// hay ventana. Importa: el enlace que trae hasta aqui promete «las 49 fichas»,
+// y con la ventana puesta se quedaban doce fuera —justo los grandes saltos
+// anteriores al registro, de AlexNet a la conjetura de Jacobi—, de modo que el
+// lector llegaba al final de la lista creyendo que habia visto el archivo
+// entero. El tramo oculto solo reaparecia si acertaba a buscar o a pulsar
+// «Grandes saltos».
 import { t, eventPath } from '../i18n/ui.mjs';
-import { recordFrom } from '../lib/home.mjs';
-import { esperaReloj } from '../lib/content.mjs';
+import { esperaReloj, REGISTRO_DESDE } from '../lib/content.mjs';
 import { monthYear, capitalise } from '../lib/format.mjs';
 
-interface Props { lang: 'en' | 'es'; events: any[]; top?: boolean }
-// `top` es true cuando el diario es la pagina entera y no una seccion de la
-// portada: entonces su titulo es el <h1> del documento.
-const { lang, events, top = false } = Astro.props;
+interface Props { lang: 'en' | 'es'; events: any[] }
+const { lang, events } = Astro.props;
 const ui = t(lang);
-const from = recordFrom(events);
-const currentMonth = events[0]?.date.slice(0, 7) ?? '';
 
 const rows = events.map((e) => ({
   id: e.id,
@@ -27,7 +31,6 @@ const rows = events.map((e) => ({
   title: e.text[lang].title,
   deck: e.text[lang].deck,
   href: eventPath(lang, e.id),
-  recent: e.date >= from,
 }));
 
 const chips = [
@@ -36,28 +39,28 @@ const chips = [
   ...Object.entries(ui.area).map(([key, label]) => ({ key, label })),
 ];
 
-/** Vista por defecto: el tramo reciente, agrupado por mes. */
-const visible = rows.filter((r) => r.recent);
-const groups: { month: string; label: string; note: boolean; rows: typeof visible }[] = [];
-for (const row of visible) {
+// Un mes anterior al 1 de diciembre de 2026 es archivo: el registro no existia
+// esos dias, asi que lo poco que hay de entonces no es lo que paso ese mes,
+// sino lo que ha quedado. El rotulo no se escribe a mano en ninguna ficha; se
+// deduce de la fecha, igual que en la pagina de cada una.
+const REGISTRO_MES = REGISTRO_DESDE.slice(0, 7);
+const note = (month: string) => (month < REGISTRO_MES ? ui.archiveMonth : '');
+
+const groups: { month: string; label: string; rows: typeof rows }[] = [];
+for (const row of rows) {
   let group = groups.at(-1);
   if (!group || group.month !== row.month) {
-    group = { month: row.month, label: row.monthLabel, note: false, rows: [] };
+    group = { month: row.month, label: row.monthLabel, rows: [] };
     groups.push(group);
   }
   group.rows.push(row);
 }
-for (const group of groups) {
-  group.note = group.month !== currentMonth && group.rows.every((r) => r.kind);
-}
-
-let lastDay = -1;
 ---
 
 <section class="band" id="record">
   <div class="in">
-    {top ? <h1 tabindex="-1">{ui.recordTitle}</h1> : <h2>{ui.recordTitle}</h2>}
-    {top && <p class="intro">{ui.recordLead}</p>}
+    <h1 tabindex="-1">{ui.recordTitle}</h1>
+    <p class="intro">{ui.recordLead}</p>
     <div class="bar">
       <div class="chips" id="chips" role="group" aria-label={ui.recordTitle}>
         {
@@ -72,25 +75,31 @@ let lastDay = -1;
     </div>
     <div id="feed">
       {
-        groups.map((group) => (
-          <>
-            <p class="mon">{group.label}{group.note ? ui.onlyMilestone : ''}</p>
-            {group.rows.map((r) => {
-              const repeated = r.day === lastDay;
-              lastDay = r.day;
-              return (
-                <a class={`row ${r.kind === 'leap' ? 'leap' : r.kind === 'candidate' ? 'cand' : ''}`} href={r.href}>
-                  <time class="n" datetime={r.date}>{repeated ? '' : r.day}</time>
-                  <div>
-                    <h3>{r.title}</h3>
-                    <p>{r.deck}</p>
-                  </div>
-                  <div class="tag"><span>{r.areaLabel}</span><span>{r.tag}</span></div>
-                </a>
-              );
-            })}
-          </>
-        ))
+        groups.map((group) => {
+          // El numero del dia se calla cuando se repite, para que dos fichas del
+          // mismo dia se lean como un bloque. La cuenta empieza de nuevo en cada
+          // mes: si no, un mes que acaba en el 13 ocultaria el 13 del siguiente.
+          let lastDay = -1;
+          return (
+            <>
+              <p class="mon">{group.label}{note(group.month)}</p>
+              {group.rows.map((r) => {
+                const repeated = r.day === lastDay;
+                lastDay = r.day;
+                return (
+                  <a class={`row ${r.kind === 'leap' ? 'leap' : r.kind === 'candidate' ? 'cand' : ''}`} href={r.href}>
+                    <time class="n" datetime={r.date}>{repeated ? '' : r.day}</time>
+                    <div>
+                      <h3>{r.title}</h3>
+                      <p>{r.deck}</p>
+                    </div>
+                    <div class="tag"><span>{r.areaLabel}</span><span>{r.tag}</span></div>
+                  </a>
+                );
+              })}
+            </>
+          );
+        })
       }
     </div>
   </div>
@@ -99,7 +108,7 @@ let lastDay = -1;
 <script
   type="application/json"
   id="record-data"
-  set:html={JSON.stringify({ rows, from, currentMonth, none: ui.none, only: ui.onlyMilestone })}
+  set:html={JSON.stringify({ rows, since: REGISTRO_MES, archive: ui.archiveMonth, none: ui.none })}
 />
 
 <script>
@@ -119,24 +128,16 @@ let lastDay = -1;
       !word || `${r.title} ${r.deck} ${r.areaLabel}`.toLowerCase().includes(word);
 
     const render = () => {
-      const near = data.rows.filter(
-        (r) => r.recent && (filter === 'all' || (filter === 'big' ? r.kind : r.area === filter)) && matches(r),
+      const list = data.rows.filter(
+        (r) => (filter === 'all' || (filter === 'big' ? r.kind : r.area === filter)) && matches(r),
       );
-      const far =
-        word || filter === 'big'
-          ? data.rows.filter(
-              (r) => !r.recent && (filter === 'all' || (filter === 'big' ? r.kind : r.area === filter)) && matches(r),
-            )
-          : [];
 
       let html = '';
       let month = '';
       let day = -1;
-      const list = [...near, ...far];
       for (const r of list) {
         if (r.month !== month) {
-          const note =
-            filter === 'all' && !word && r.month !== data.currentMonth && r.recent ? data.only : '';
+          const note = r.month < data.since ? data.archive : '';
           html += `<p class="mon">${escapeHtml(r.monthLabel)}${note}</p>`;
           month = r.month;
           day = -1;

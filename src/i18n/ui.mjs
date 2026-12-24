@@ -56,7 +56,7 @@ export const UI = {
     older: 'Previous',
     newer: 'Next',
     none: 'No entries match that filter.',
-    onlyMilestone: ', only the month’s milestone',
+    archiveMonth: ', from the archive',
     ringsLabel: (n) =>
       `${n} circles, one for each milestone since 2012. They close in on the centre, which is today. The buttons below step through them.`,
     avgBetween: (a, b) => `days on average between ${a} and ${b}`,
@@ -186,7 +186,7 @@ export const UI = {
     older: 'Anterior',
     newer: 'Siguiente',
     none: 'No hay entradas con ese filtro.',
-    onlyMilestone: ', solo el gran salto del mes',
+    archiveMonth: ', del archivo',
     ringsLabel: (n) =>
       `${n} círculos, uno por gran salto desde 2012. Se juntan hacia el centro, que es hoy. Los botones de debajo los recorren.`,
     avgBetween: (a, b) => `días de media entre ${a} y ${b}`,

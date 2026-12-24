@@ -24,12 +24,3 @@ export function featured(events) {
 /** Las tres siguientes, sin repetir la principal. */
 export const secondary = (events, lead, n = 3) =>
   events.filter((e) => e.id !== lead?.id).slice(0, n);
-
-/** Primer día del mes anterior al de la noticia más nueva: el tramo que se lista entero. */
-export function recordFrom(events) {
-  if (!events.length) return '0000-01-01';
-  const [y, m] = events[0].date.split('-').map(Number);
-  const month = m === 1 ? 12 : m - 1;
-  const year = m === 1 ? y - 1 : y;
-  return `${year}-${String(month).padStart(2, '0')}-01`;
-}
