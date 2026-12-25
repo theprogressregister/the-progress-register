@@ -1,0 +1,28 @@
+{
+  "id": "weak-bsd-machine-checked",
+  "date": "2026-12-20",
+  "area": "math",
+  "status": "ok",
+  "kind": "leap",
+  "clock": "pending",
+  "short": "BSD",
+  "figure": {
+    "en": "48 of 48",
+    "es": "48 de 48"
+  },
+  "sources": [
+    {
+      "name": "Andrew Sutherland (MIT): the checks and their logs",
+      "url": "https://math.mit.edu/~drew/openai-bsd"
+    },
+    {
+      "name": "openai/math: the proofs",
+      "url": "https://github.com/openai/math"
+    },
+    {
+      "name": "Clay Mathematics Institute: the problem",
+      "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
+    }
+  ],
+  "corrections": []
+}
