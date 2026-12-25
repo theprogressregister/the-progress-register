@@ -1,0 +1,23 @@
+{
+  "id": "agentic-nmr-elucidation",
+  "date": "2026-12-23",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "19 of 20",
+    "es": "19 de 20"
+  },
+  "sources": [
+    {
+      "name": "Google Research: the announcement",
+      "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/"
+    },
+    {
+      "name": "arXiv: the technical report, with the benchmark tables and the ablation",
+      "url": "https://arxiv.org/abs/2612.28288"
+    }
+  ],
+  "corrections": []
+}
