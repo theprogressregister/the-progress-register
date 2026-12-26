@@ -1,0 +1,27 @@
+{
+  "id": "braintoken-neural-vocabulary",
+  "date": "2026-12-19",
+  "area": "bio",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "42 of 60",
+    "es": "42 de 60"
+  },
+  "sources": [
+    {
+      "name": "GitHub: the code and the models, under an Apache 2.0 licence",
+      "url": "https://github.com/BAAI-Brain-Inspired-Group/braintoken"
+    },
+    {
+      "name": "BAAI: the release page, with the reconstruction and evaluation figures",
+      "url": "https://brainmu.com/braintoken"
+    },
+    {
+      "name": "Hugging Face: the human model and its parameter breakdown",
+      "url": "https://huggingface.co/baai-brain/braintoken-1221-human"
+    }
+  ],
+  "corrections": []
+}

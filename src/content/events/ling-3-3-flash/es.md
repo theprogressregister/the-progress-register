@@ -1,0 +1,19 @@
+---
+title: "Un modelo abierto mantiene su tamaño y gana once puntos"
+deck: "Ling-3.3-flash tiene los mismos 560.000 millones de parámetros que el modelo al que sustituye y saca 41 en un índice medido fuera de la empresa, frente a 30 antes. Los pesos se publican con licencia MIT."
+figureCaption: "en el Artificial Analysis Intelligence Index, medido fuera de InclusionAI, frente a 30 del modelo al que sustituye con el mismo tamaño"
+---
+
+## what
+
+El 25 de diciembre InclusionAI, el grupo de modelos abiertos dentro de Ant Group, publicó Ling-3.3-flash en Hugging Face con licencia MIT, que permite el uso comercial. Es un modelo de mezcla de expertos con 560.000 millones de parámetros en total y 25.000 millones activos para cada token, nativo en texto, imágenes y vídeo, con una ventana de contexto de 1 millón de tokens. La ficha del modelo describe un diseño híbrido-lineal: 72 capas de transformador, de las cuales 63 usan un mecanismo de atención y 9 otro en proporción de siete a uno, 512 expertos enrutados con 8 activos y 1 compartido, un tamaño oculto de 4.096 y un vocabulario de 157.184 entradas. El historial del repositorio enseña los archivos de pesos subidos el 24 de diciembre, y la ficha del modelo, las recetas de servicio y un commit rotulado para el lanzamiento de día cero llegando el 25.
+
+La afirmación que conviene comprobar es la que la empresa no tiene por qué sostener sola. Artificial Analysis, que pasa sus propias evaluaciones, sitúa a Ling-3.3-flash en 41 en su Intelligence Index, segundo de los 19 modelos de pesos abiertos que sigue por encima de 150.000 millones de parámetros, donde la mediana es 30. En ese mismo índice sitúa en 30 a Ling-3.2-flash, que tiene los mismos 560.000 millones de parámetros y los mismos 25.000 millones activos. Las cifras propias de la ficha del modelo apuntan en la misma dirección y van más lejos: del 19,1 % al 39,0 % en Terminal-Bench-Science, de 18,5 a 37,1 en HLE Diamond, de 64,4 a 78,7 en AutomationBench y del 24,8 % al 38,0 % de tareas que cumplen todos los requisitos en una prueba de lectura de documentos. En una prueba de conocimiento la ficha dice que la tasa de alucinación baja del 34,7 % al 20,8 % mientras la precisión sube del 31,8 % al 34,0 %. Artificial Analysis mide además lo que el modelo gasta para llegar ahí: 195.000 tokens de salida por tarea frente a una mediana de 134.000 en ese grupo de diecinueve.
+
+## why
+
+Dos cifras se movieron y una no. El número de parámetros no cambia, así que la mejora no viene de un modelo más grande, y los pesos se publican en vez de servirse, así que la mejora no queda encerrada detrás de una interfaz que controla la empresa. Esa combinación es lo que hace que un lanzamiento abierto merezca registrarse: cualquiera con el equipo necesario puede correr los mismos pesos y obtener las mismas respuestas, que es también como se puede desmentir la afirmación. La diferencia de once puntos importa más por quién la mide que por su tamaño. Las notas de prensa están llenas de mejoras a tamaño constante; un índice de fuera que coloca a este segundo entre sus diecinueve iguales es otra clase de afirmación.
+
+## unknown
+
+Cuánto cuesta y cuánto tarda. Artificial Analysis no anota precio ni velocidad para este modelo porque no hay una API pública que medir, así que el coste por tarea, la latencia y el ritmo de salida están en blanco, donde el modelo al que sustituye tenía los tres. Correr 560.000 millones de parámetros en local no es trabajo de una sola tarjeta. Las notas de la propia empresa sobre sus pruebas dicen además que cambió los exámenes: reescribió los criterios de puntuación o las instrucciones de 32 de 87 tareas de una prueba de agentes y arregló 28 de 108 de otra, así que esas dos cifras no son comparables con las de nadie más. Nada de fuera ha comprobado todavía lo multimodal —las imágenes y el vídeo están en la ficha del modelo pero no en el índice que se midió— y no se ha publicado ningún informe técnico.

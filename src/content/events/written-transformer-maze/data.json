@@ -1,0 +1,27 @@
+{
+  "id": "written-transformer-maze",
+  "date": "2026-12-25",
+  "area": "ai",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "0%",
+    "es": "0 %"
+  },
+  "sources": [
+    {
+      "name": "arXiv: the preprint, announced on 25 December",
+      "url": "https://arxiv.org/abs/2612.41432"
+    },
+    {
+      "name": "GitHub: the weights of all ten transformers, the prompts and a script that runs them",
+      "url": "https://github.com/mbzuai-oryx/LoopedWSP"
+    },
+    {
+      "name": "The authors' write-up, with the maze solved loop by loop",
+      "url": "https://mbzuai-oryx.github.io/LoopedWSP/"
+    }
+  ],
+  "corrections": []
+}

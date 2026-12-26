@@ -1,0 +1,31 @@
+{
+  "id": "ling-3-3-flash",
+  "date": "2026-12-25",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "41",
+    "es": "41"
+  },
+  "sources": [
+    {
+      "name": "Hugging Face: the model card and the weights, under an MIT licence",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    },
+    {
+      "name": "Hugging Face: the repository history, with the dates the files were pushed",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main"
+    },
+    {
+      "name": "Artificial Analysis: the index score, measured outside the company",
+      "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+    },
+    {
+      "name": "Artificial Analysis: the same measurement on the model it replaces",
+      "url": "https://artificialanalysis.ai/models/ling-3-2-flash"
+    }
+  ],
+  "corrections": []
+}
