@@ -20,8 +20,13 @@ export const shortDate = (iso, lang) =>
 
 export const monthYear = (iso, lang) => formatDate(iso, lang, { month: 'long', year: 'numeric' });
 
-export const formatNumber = (value, lang) =>
-  value.toLocaleString(LOCALE[lang], { maximumFractionDigits: 2 });
+/**
+ * Un número con el formato de su idioma. `digits` sube los decimales para las
+ * cifras muy pequeñas: el 0,003 % del tiempo desde el fuego se queda en «0»
+ * con los dos decimales de siempre.
+ */
+export const formatNumber = (value, lang, digits = 2) =>
+  value.toLocaleString(LOCALE[lang], { maximumFractionDigits: digits });
 
 export const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 

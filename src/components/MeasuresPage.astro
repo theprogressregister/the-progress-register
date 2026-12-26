@@ -1,0 +1,55 @@
+---
+// Las cinco medidas, en su propia página.
+//
+// Estaban en la portada, y entre ellas y el método ocupaban la mitad de lo que
+// quedaba por bajar después del reloj. Son lo que alguien consulta, no lo que
+// alguien descubre: quien entra quiere saber qué ha pasado esta semana, y quien
+// quiere las cifras de fondo viene a buscarlas.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Measures from './Measures.astro';
+import { t, base } from '../i18n/ui.mjs';
+import measures from '../data/measures.json';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+import { organizacion } from '../lib/schema.mjs';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+const path = '/measures';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${ui.measuresTitle} — ${SITE_NAME}`,
+  description: ui.measuresLead,
+  url: `${SITE_URL}${base(lang)}${path}`,
+  inLanguage: ui.locale,
+  isPartOf: organizacion(),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: measures.length,
+    itemListElement: measures.map((m: any, i: number) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: m[lang].headline,
+    })),
+  },
+};
+---
+
+<Base
+  lang={lang}
+  title={`${ui.measuresTitle} — ${SITE_NAME}`}
+  description={ui.measuresLead}
+  path={path}
+  image={`/og/${lang}/measures.png`}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} path={path} />
+  <main>
+    <Measures lang={lang} top={true} />
+  </main>
+  <Footer lang={lang} />
+</Base>

@@ -42,7 +42,14 @@ const jsonLd = {
 };
 ---
 
-<Base lang={lang} title={`${ui.deepTitle} — ${SITE_NAME}`} description={ui.deepLead} path={path} jsonLd={jsonLd}>
+<Base
+  lang={lang}
+  title={`${ui.deepTitle} — ${SITE_NAME}`}
+  description={ui.deepLead}
+  path={path}
+  image={`/og/${lang}/long.png`}
+  jsonLd={jsonLd}
+>
   <Header lang={lang} path={path} />
   <main>
     <Deep lang={lang} top={true} />

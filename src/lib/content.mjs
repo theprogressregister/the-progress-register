@@ -22,6 +22,14 @@ export const SECTIONS = /** @type {const} */ (['what', 'why', 'unknown']);
 // no se puede olvidar el rótulo.
 export const REGISTRO_DESDE = '2026-12-01';
 
+/**
+ * Las páginas que no son fichas y tienen tarjeta social propia en cada idioma,
+ * en /og/<idioma>/<nombre>.png. Está aquí, al lado de los ids, porque el id de
+ * una ficha no puede chocar con uno de estos nombres: el choque no daría error,
+ * daría la tarjeta equivocada el día que alguien comparta la ficha.
+ */
+export const PAGE_CARDS = ['home', 'record', 'long', 'measures', 'method'];
+
 /** ¿Esta ficha mira atrás? @param {{date: string}} e */
 export const esArchivo = (e) => e.date < REGISTRO_DESDE;
 

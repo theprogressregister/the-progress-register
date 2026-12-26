@@ -1,26 +1,33 @@
 ---
-// La portada, en seis tramos y por este orden:
+// La portada, en cinco tramos y por este orden:
 //
 //   1  el reloj: cuánto llevamos esperando, y cuánto se suele esperar
-//   2  el hito de la semana, con las tres fichas siguientes y la puerta al diario
-//   3  los grandes saltos y lo que tarda cada uno, con la puerta al registro largo
-//   4  tu vida en saltos
-//   5  las cinco medidas
-//   6  el método
+//   2  el día de la humanidad: ese mismo reloj con la vara del millón de años
+//   3  el hito de la semana, con las tres fichas siguientes y la puerta al diario
+//   4  los grandes saltos y lo que tarda cada uno, con la puerta al registro largo
+//   5  tu vida en saltos
 //
-// El diario entero se ha ido a /record. Estaba aquí, y en un móvil ocupaba casi
-// la mitad de lo que había que bajar: cuarenta y seis fichas seguidas delante de
-// alguien que todavía no sabe qué es esto. Una portada tiene que decir qué es
-// esto y qué ha pasado esta semana; el archivo entero es otra visita.
+// El diario entero se fue a /record, y ahora las medidas y el método se van a
+// /measures y /method. Las tres ocupaban aquí sitio de sobra: el diario, casi la
+// mitad de lo que había que bajar en un móvil; las otras dos, la mitad de lo que
+// quedaba. Una portada tiene que decir qué es esto y qué ha pasado esta semana.
+// Quien quiere saber cómo se hace va al método, y va a propósito.
+//
+// El día de la humanidad sube aquí porque es la respuesta a la pregunta que deja
+// el reloj —«seis días, ¿comparado con qué?»— y estaba al final de una página de
+// doce pantallas. En la portada va en corto: las dos barras y la nota, sin la
+// lista de las doce horas, que sigue en /long.
+//
+// El menú no crece: medidas y método ya estaban en él, antes como anclas de esta
+// página y ahora como páginas.
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Hero from './Hero.astro';
+import Day from './Day.astro';
 import Latest from './Latest.astro';
 import Timeline from './Timeline.astro';
 import Life from './Life.astro';
-import Measures from './Measures.astro';
-import Method from './Method.astro';
 import { t, base } from '../i18n/ui.mjs';
 import { loadEvents } from '../lib/content.mjs';
 import { daysSinceLastLeap } from '../lib/clock.mjs';
@@ -57,11 +64,10 @@ const jsonLd = {
   <Header lang={lang} path="/" />
   <main id="home">
     <Hero lang={lang} events={events} />
+    <Day lang={lang} events={events} compact={true} />
     <Latest lang={lang} events={events} />
     <Timeline lang={lang} events={events} />
     <Life lang={lang} events={events} />
-    <Measures lang={lang} />
-    <Method lang={lang} events={events} />
   </main>
   <Footer lang={lang} />
 </Base>
