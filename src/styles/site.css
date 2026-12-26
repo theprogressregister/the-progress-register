@@ -179,7 +179,11 @@ body.embed small{display:block;margin-top:14px;font-size:13px;text-decoration:un
 .lifeo .big b{font-size:clamp(56px,10vw,104px);line-height:.88;letter-spacing:-.05em;color:var(--hot);font-variant-numeric:tabular-nums}
 .lifeo .big span{max-width:26ch;font-size:19px}
 .lifel{margin-top:22px}
-.lifel li{display:grid;grid-template-columns:6ch minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding-block:11px}
+.lifel li{display:grid;grid-template-columns:6ch minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;border-top:1px solid var(--line);padding-block:11px}
+.lifel div span{display:block;font-size:14px;color:var(--soft)}
+.lifel b{text-align:right;color:var(--link);font-weight:500;font-variant-numeric:tabular-nums}
+.lifeo .pct{margin-top:12px;font-size:17px;color:var(--soft)}
+@media(max-width:560px){.lifel li{grid-template-columns:6ch minmax(0,1fr)}.lifel b{grid-column:2;text-align:left;margin-top:3px}}
 .lifel time{color:var(--soft);font-variant-numeric:tabular-nums}
 .lifel a{color:var(--link)}
 .lifeo .bad{color:var(--link)}

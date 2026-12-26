@@ -6,12 +6,18 @@
 // todo lo que llevamos desde el fuego fuera un día, la agricultura empieza a las
 // 23:43 y la web llega tres segundos antes de medianoche. No hace falta decir
 // que es asombroso; basta con poner las horas.
-import { t } from '../i18n/ui.mjs';
+import { t, base } from '../i18n/ui.mjs';
 import { dayRows, zoom, registerSpan, yearLabel, DAY_SECONDS } from '../lib/deep.mjs';
 import { leaps as leapsOf } from '../lib/clock.mjs';
 
-interface Props { lang: 'en' | 'es'; events: any[] }
-const { lang, events } = Astro.props;
+// `compact` es la version que va en la portada, justo debajo del reloj de los
+// dias: el titular, las dos barras y la nota, sin la lista de las doce horas.
+// Esta aqui porque el reloj de la portada cuenta desde 2012 y la pregunta que
+// deja es «¿comparado con que?»; la respuesta estaba al final de una pagina de
+// doce pantallas, que es como no estar. La lista entera sigue en /long, que es
+// donde alguien va cuando ya quiere las doce horas.
+interface Props { lang: 'en' | 'es'; events: any[]; compact?: boolean }
+const { lang, events, compact = false } = Astro.props;
 const ui = t(lang);
 
 const rows = dayRows(lang);
@@ -44,21 +50,30 @@ const civilisationAt = (z.start.seconds / DAY_SECONDS) * 100;
       <div class="ends"><span>{z.start.time}</span><span>24:00</span></div>
     </div>
 
-    <ol class="hours">
-      {
-        rows.map((r: any) => (
-          <li>
-            <time>{r.time}</time>
-            <div>
-              <strong>{r[lang].title}</strong>
-              <span>{yearLabel(r, lang)}</span>
-            </div>
-            <b>{r.left}</b>
-          </li>
-        ))
-      }
-    </ol>
+    {
+      !compact && (
+        <ol class="hours">
+          {rows.map((r: any) => (
+            <li>
+              <time>{r.time}</time>
+              <div>
+                <strong>{r[lang].title}</strong>
+                <span>{yearLabel(r, lang)}</span>
+              </div>
+              <b>{r.left}</b>
+            </li>
+          ))}
+        </ol>
+      )
+    }
 
     {register && <p class="note">{ui.dayRegister(leaps.length, register.label, register.firstYear)}</p>}
+    {
+      compact && (
+        <p class="after">
+          <a href={`${base(lang)}/long#day`}>{ui.dayMore}</a>
+        </p>
+      )
+    }
   </div>
 </section>

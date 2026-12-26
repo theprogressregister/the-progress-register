@@ -62,8 +62,6 @@ export const UI = {
     avgBetween: (a, b) => `days on average between ${a} and ${b}`,
     avgSince: (a) => `days on average since ${a}`,
     sinceHeadline: 'days since the last confirmed milestone',
-    sinceLead: (recent, recentAvg, oldAvg) =>
-      `The last ${recent} came every ${recentAvg} days on average. At the start of the count the wait was ${oldAvg}.`,
     homeLead:
       'What changed, when and why it matters: a record of AI, science and technology, with the evidence.',
     latestTitle: 'What matters this week',
@@ -72,7 +70,11 @@ export const UI = {
     timelineIntro: (firstId, firstTitle, firstDate) =>
       `Days that passed before each milestone, counted from the one before. The count starts with [${firstTitle}](/events/${firstId}), in ${firstDate}.`,
     measuresTitle: 'Five fronts, no overall score',
+    measuresLead:
+      'Five things that can be measured, each with its own number and its own source. There is no overall score, because adding them together would invent a precision that none of them has.',
     methodTitle: 'What gets in and what moves the clock',
+    methodLead:
+      'What gets into this record, what the three states mean, who checks a milestone, and every correction since it started.',
     correctionsTitle: 'Corrections',
     noCorrections: 'No corrections yet.',
     backHome: 'The Progress Register',
@@ -86,7 +88,8 @@ export const UI = {
     weekly: 'This week’s entry',
     latestLead:
       'The strongest entry of the last seven days, and the three after it. It is worked out from the entries themselves, not chosen by hand.',
-    waitLabel: (since, avg) => `${since} days of the ${avg} this record usually waits`,
+    waitLabel: (since, avg, recent) =>
+      `${since} days of the ${avg} the last ${recent} milestones took`,
     shareHome: 'Share the clock',
     shareText: (n) =>
       `${n} days since the last confirmed milestone in AI, science and technology.`,
@@ -103,19 +106,23 @@ export const UI = {
       `A bar for the whole day. Everything after farming is the last ${left}, at the right-hand end.`,
     dayZoom: (left) => `The last ${left}, from farming onwards`,
     dayZoomLabel: 'The same day, zoomed into its end: eleven marks, from writing to the web.',
+    dayMore: 'The whole day, hour by hour',
     dayRegister: (n, label, year) =>
       `The ${n} confirmed milestones in this record, from ${year} until today, all happen inside the last ${label} of that day.`,
     lifeTitle: 'Your life in milestones',
     lifeLead: (n) =>
-      `This record counts ${n} confirmed milestones. Put in the year you were born and see how many of them you have lived through.`,
+      `This record counts ${n} milestones, from the first fire somebody kept alive to this week. Put in the year you were born and see how many of them you have lived through.`,
     lifeLabel: 'Year of birth',
     lifeGo: 'Count them',
-    lifeSince: 'confirmed milestones since you were born, in {year}',
-    lifeNone: 'No confirmed milestone has happened since {year}. The clock on the front page is still counting.',
+    lifeSince: 'of the {total} milestones in this record have happened since you were born, in {year}',
+    lifePct: '{pct} of the milestones · {time} of the time since the first fire',
+    lifeAt: 'at {n}',
+    lifeBorn: 'the year you were born',
+    lifeNone: 'No milestone in this record has happened since {year}. The clock on the front page is still counting.',
     lifeAlready: 'When you were born, {n} of the long milestones were already in place, the last of them {last}.',
     lifeMore: 'See the long record',
     lifeShare:
-      'I was born in {year}. Since then: {n} confirmed milestones in AI, science and technology, from {first} ({firstYear}) to {last} ({lastYear}). {url}',
+      'I was born in {year}. I have lived through {time} of the time since the first fire and {pct} of the milestones in this record: {n} out of {total}. {url}',
     lifeCopy: 'Share this',
     lifeBad: 'Put in a year between 1900 and {max}.',
     lifeNoScript:
@@ -130,7 +137,11 @@ export const UI = {
       'One item per confirmed milestone. At the current rate that is a handful a year, which is the point of it.',
     verifiedTitle: 'Checked by',
     verifiedNone:
-      'No outside reviewer has put their name to this one yet. The clock still counts it.',
+      'The sources above confirm what happened. What is missing is somebody outside, with a name, who has gone through this entry and agreed that it is a milestone.',
+    verifiedMissing: (n, total) =>
+      `Today ${n} of the ${total} milestones carry no outside reviewer’s name.`,
+    clockMostly: (n, total, area) =>
+      `Of the ${total}, ${n} are filed under ${area}, and a model did most of the rest as well: what this clock measures is mostly what machines can do, not progress in general.`,
   },
   es: {
     locale: 'es-ES',
@@ -192,8 +203,6 @@ export const UI = {
     avgBetween: (a, b) => `días de media entre ${a} y ${b}`,
     avgSince: (a) => `días de media desde ${a}`,
     sinceHeadline: 'días desde el último gran salto confirmado',
-    sinceLead: (recent, recentAvg, oldAvg) =>
-      `Los ${recent} últimos llegaron cada ${recentAvg} días de media. Al empezar la cuenta la espera era de ${oldAvg}.`,
     homeLead:
       'Qué ha cambiado, cuándo y por qué importa: un registro de la IA, la ciencia y la tecnología, con sus pruebas.',
     latestTitle: 'Lo que importa esta semana',
@@ -202,7 +211,11 @@ export const UI = {
     timelineIntro: (firstId, firstTitle, firstDate) =>
       `Días que pasaron antes de cada gran salto, contados desde el anterior. La cuenta empieza con [${firstTitle}](/es/events/${firstId}), en ${firstDate}.`,
     measuresTitle: 'Cinco frentes, sin nota global',
+    measuresLead:
+      'Cinco cosas que se pueden medir, cada una con su cifra y su fuente. No hay nota global, porque sumarlas inventaría una precisión que ninguna tiene.',
     methodTitle: 'Qué entra y qué mueve el reloj',
+    methodLead:
+      'Qué entra en este registro, qué significan los tres estados, quién comprueba un gran salto y todas las correcciones desde que empezó.',
     correctionsTitle: 'Correcciones',
     noCorrections: 'Todavía no hay correcciones.',
     backHome: 'The Progress Register',
@@ -216,7 +229,8 @@ export const UI = {
     weekly: 'La ficha de la semana',
     latestLead:
       'La ficha más fuerte de los últimos siete días, y las tres siguientes. Sale de las propias fichas, no se elige a mano.',
-    waitLabel: (since, avg) => `${since} días de los ${avg} que este registro suele esperar`,
+    waitLabel: (since, avg, recent) =>
+      `${since} días de los ${avg} que tardaron los ${recent} últimos saltos`,
     shareHome: 'Compartir el reloj',
     shareText: (n) =>
       `${n} días desde el último gran salto confirmado en IA, ciencia y tecnología.`,
@@ -233,19 +247,23 @@ export const UI = {
       `Una barra con el día entero. Todo lo posterior a la agricultura son los últimos ${left}, en el extremo derecho.`,
     dayZoom: (left) => `Los últimos ${left}, desde la agricultura`,
     dayZoomLabel: 'El mismo día, ampliado por el final: once marcas, de la escritura a la web.',
+    dayMore: 'El día entero, hora a hora',
     dayRegister: (n, label, year) =>
       `Los ${n} grandes saltos confirmados de este registro, de ${year} hasta hoy, caben todos en los últimos ${label} de ese día.`,
     lifeTitle: 'Tu vida en saltos',
     lifeLead: (n) =>
-      `Este registro cuenta ${n} grandes saltos confirmados. Pon el año en que naciste y mira cuántos has vivido.`,
+      `Este registro cuenta ${n} hitos, desde el primer fuego que alguien mantuvo encendido hasta esta semana. Pon el año en que naciste y mira cuántos has vivido.`,
     lifeLabel: 'Año de nacimiento',
     lifeGo: 'Contar',
-    lifeSince: 'grandes saltos desde que naciste, en {year}',
-    lifeNone: 'No ha habido ningún gran salto confirmado desde {year}. El reloj de la portada sigue contando.',
+    lifeSince: 'de los {total} hitos de este registro han pasado desde que naciste, en {year}',
+    lifePct: '{pct} de los hitos · {time} del tiempo desde el primer fuego',
+    lifeAt: 'a los {n}',
+    lifeBorn: 'el año en que naciste',
+    lifeNone: 'No ha pasado ningún hito de este registro desde {year}. El reloj de la portada sigue contando.',
     lifeAlready: 'Cuando naciste ya estaban ahí {n} de los hitos largos, el último {last}.',
     lifeMore: 'Ver el registro largo',
     lifeShare:
-      'Nací en {year}. Desde entonces: {n} grandes saltos confirmados en IA, ciencia y tecnología, de {first} ({firstYear}) a {last} ({lastYear}). {url}',
+      'Nací en {year}. He vivido el {time} del tiempo desde el primer fuego y el {pct} de los hitos de este registro: {n} de {total}. {url}',
     lifeCopy: 'Compartir esto',
     lifeBad: 'Pon un año entre 1900 y {max}.',
     lifeNoScript:
@@ -260,7 +278,11 @@ export const UI = {
       'Una entrada por cada gran salto confirmado. Al ritmo de ahora son unos pocos al año, que es justo la gracia.',
     verifiedTitle: 'Lo ha comprobado',
     verifiedNone:
-      'Todavía no hay ningún revisor de fuera que ponga su nombre en esta ficha. El reloj la cuenta igual.',
+      'Las fuentes de arriba confirman lo que pasó. Lo que falta es alguien de fuera, con nombre, que haya repasado esta ficha y esté de acuerdo en que es un gran salto.',
+    verifiedMissing: (n, total) =>
+      `Hoy, ${n} de los ${total} grandes saltos no llevan el nombre de ningún revisor de fuera.`,
+    clockMostly: (n, total, area) =>
+      `De los ${total}, ${n} van en ${area}, y casi todos los demás también los hizo un modelo: lo que mide este reloj es sobre todo lo que pueden hacer las máquinas, no el progreso en general.`,
   },
 };
 
