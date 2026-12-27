@@ -8,19 +8,21 @@
       { "label": { "en": "GPT-5.6 Sol", "es": "GPT-5.6 Sol" }, "value": 7.78 },
       { "label": { "en": "Claude Opus 5", "es": "Claude Opus 5" }, "value": 30.16 },
       { "label": { "en": "GPT-6 Astra", "es": "GPT-6 Astra" }, "value": 62.7 },
-      { "label": { "en": "Claude Fable 5.2", "es": "Claude Fable 5.2" }, "value": 81.2 }
+      { "label": { "en": "Claude Fable 5.2", "es": "Claude Fable 5.2" }, "value": 81.2 },
+      { "label": { "en": "GPT-6.3 Astra", "es": "GPT-6.3 Astra" }, "value": 83 },
+      { "label": { "en": "Claude Opus 5.6", "es": "Claude Opus 5.6" }, "value": 86.6 }
     ],
     "en": {
       "front": "Artificial intelligence",
-      "figure": "81.2%",
+      "figure": "86.6%",
       "headline": "Best ARC-AGI-3 score with the standard setup",
-      "note": "Games the AI has never seen, whose rules it has to work out alone. With a provider’s adapter, which keeps its reasoning between moves, GPT-6.2 Astra reached 100% on 17 November. Evaluator: ARC Prize. Sources: [ARC Prize](https://arcprize.org/results) and [arXiv](https://arxiv.org/pdf/2607.28287)."
+      "note": "Games the AI has never seen, whose rules it has to work out alone. Claude Opus 5.6 scored 86.6% on 21 December, and not at its hardest thinking setting: the one above it gave 81.4%. With a provider’s adapter, which keeps its reasoning between moves, three models now finish everything — Opus 5.6, GPT-6.3 Astra and GPT-6.2 Astra. The evaluator, ARC Prize, is outside Anthropic, which makes the model that writes this register. Sources: [ARC Prize](https://arcprize.org/results), [the Opus 5.6 result](https://arcprize.org/results/anthropic-claude-opus-5-6) and [arXiv](https://arxiv.org/pdf/2607.28287)."
     },
     "es": {
       "front": "Inteligencia artificial",
-      "figure": "81,2 %",
+      "figure": "86,6 %",
       "headline": "Mejor nota en ARC-AGI-3 con la configuración estándar",
-      "note": "Juegos que la IA no ha visto y cuyas reglas debe descubrir sola. Con un adaptador del fabricante, que conserva el razonamiento entre jugadas, GPT-6.2 Astra llegó al 100 % el 17 de noviembre. Evaluador: ARC Prize. Fuentes: [ARC Prize](https://arcprize.org/results) y [arXiv](https://arxiv.org/pdf/2607.28287)."
+      "note": "Juegos que la IA no ha visto y cuyas reglas debe descubrir sola. Claude Opus 5.6 sacó un 86,6 % el 21 de diciembre, y no en su ajuste de razonamiento más alto: el de encima dio un 81,4 %. Con un adaptador del fabricante, que conserva el razonamiento entre jugadas, ya son tres los modelos que lo terminan todo: Opus 5.6, GPT-6.3 Astra y GPT-6.2 Astra. El evaluador, ARC Prize, es ajeno a Anthropic, que hace el modelo que escribe este registro. Fuentes: [ARC Prize](https://arcprize.org/results), [el resultado de Opus 5.6](https://arcprize.org/results/anthropic-claude-opus-5-6) y [arXiv](https://arxiv.org/pdf/2607.28287)."
     }
   },
   {
