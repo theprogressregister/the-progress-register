@@ -19,16 +19,17 @@ const gaps = gapsBetween(leaps);
 const since = daysSinceLastLeap(events);
 const selected = leaps.length - 1;
 
+// La barra: cuánto llevamos esperando comparado con lo que se suele esperar.
+// Un número suelto no dice si 33 días son muchos o pocos; al lado de la media,
+// sí. Pero la media tiene que ser una sola: antes la barra se medía contra los
+// 430 días de toda la cuenta y el párrafo de debajo decía que los últimos
+// llegan cada 167, de modo que la portada daba dos varas distintas en el mismo
+// palmo de pantalla. Manda el ritmo reciente, que es el que contesta a «¿es
+// mucho esperar esto hoy?». Lo de que la espera se acorta lo cuenta entero «La
+// espera se acorta», con sus tres tramos, un poco más abajo.
 const recent = Math.min(4, gaps.length);
 const recentAvg = mean(gaps.slice(-recent));
-const oldAvg = mean(gaps.slice(0, recent));
-
-// La barra: cuánto llevamos esperando comparado con lo que se suele esperar.
-// Un número suelto no dice si 33 días son muchos o pocos; al lado de la media
-// de toda la cuenta, sí. Se queda a tope cuando la espera ya pasó de la media,
-// que es justo cuando la barra tiene algo que decir.
-const avgAll = mean(gaps);
-const waitPct = avgAll ? Math.min(100, (since / avgAll) * 100) : 0;
+const waitPct = recentAvg ? Math.min(100, (since / recentAvg) * 100) : 0;
 
 const svgInner = ringsMarkup(leaps, {
   width: DEFAULT_WIDTH,
@@ -63,16 +64,15 @@ const last = clockData.leaps[selected];
       <span class="count" id="since" data-last-leap={clockData.lastLeapDate}>{since}</span>
       <h1>{ui.sinceHeadline}</h1>
       {
-        avgAll > 0 && (
+        recentAvg > 0 && (
           <div class="gauge">
-            <div class="bar" role="img" aria-label={ui.waitLabel(since, avgAll)}>
+            <div class="bar" role="img" aria-label={ui.waitLabel(since, recentAvg, recent)}>
               <i style={`--w:${waitPct.toFixed(1)}%`}></i>
             </div>
-            <span>{ui.waitLabel(since, avgAll)}</span>
+            <span>{ui.waitLabel(since, recentAvg, recent)}</span>
           </div>
         )
       }
-      <p>{ui.sinceLead(recent, recentAvg, oldAvg)}</p>
       <p>{ui.homeLead}</p>
       {
         espera && (

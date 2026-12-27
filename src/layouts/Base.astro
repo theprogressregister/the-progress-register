@@ -9,6 +9,7 @@ interface Props {
   description: string;
   /** Ruta sin prefijo de idioma, empezando por '/': '/', '/events/alexnet' */
   path: string;
+  /** Tarjeta para redes. Por defecto, la de la portada en el idioma de la página. */
   image?: string;
   type?: 'website' | 'article';
   variant?: 'leap' | 'cand' | 'plain' | null;
@@ -22,7 +23,7 @@ const {
   title,
   description,
   path,
-  image = '/og/home.png',
+  image = `/og/${Astro.props.lang}/home.png`,
   type = 'website',
   variant = null,
   jsonLd,

@@ -1,13 +1,15 @@
 ---
 import { t, base } from '../i18n/ui.mjs';
+import { leaps as leapsOf } from '../lib/clock.mjs';
 import { SITE_URL } from '../../site.config.mjs';
 import { inlineToHtml } from '../lib/inline.mjs';
 import { shortDate } from '../lib/format.mjs';
 import method from '../data/method.json';
 import siteCorrections from '../data/corrections.json';
 
-interface Props { lang: 'en' | 'es'; events: any[] }
-const { lang, events } = Astro.props;
+// `top` es cuando esta seccion es la pagina entera y no un tramo de la portada.
+interface Props { lang: 'en' | 'es'; events: any[]; top?: boolean }
+const { lang, events, top = false } = Astro.props;
 const ui = t(lang);
 
 // Las correcciones generales y las de cada ficha, juntas y por fecha.
@@ -15,6 +17,19 @@ const fromEvents = events.flatMap((e: any) =>
   (e.corrections ?? []).map((c: any) => ({ date: c.date, en: c.en, es: c.es })),
 );
 const corrections = [...siteCorrections, ...fromEvents].sort((a, b) => (a.date < b.date ? 1 : -1));
+
+// Las dos cosas que esta pagina decia a mano y que ahora se cuentan solas.
+//
+// Decia «que hoy es en todas» de los saltos sin revisor externo. El dia que uno
+// lo tenga, esa frase pasa a ser mentira y nadie se acuerda de venir a tocarla;
+// una cuenta no se puede olvidar. Y decia que la lista de saltos es una eleccion
+// sin decir la eleccion concreta que se ve a simple vista: que casi todos son de
+// inteligencia artificial. Lo segundo tambien se cuenta.
+const leaps = leapsOf(events);
+const sinNombre = leaps.filter((e: any) => !(e.verified ?? []).length).length;
+const areaCount = new Map<string, number>();
+for (const e of leaps) areaCount.set(e.area, (areaCount.get(e.area) ?? 0) + 1);
+const [topArea, topAreaN] = [...areaCount.entries()].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
 
 // El reloj se podia poner en otra web desde hace semanas, pero habia que saber
 // escribir el <iframe> a mano. Un reloj que hay que teclear no lo pone nadie.
@@ -26,7 +41,8 @@ const embedCode =
 
 <section class="band" id="method">
   <div class="in">
-    <h2>{ui.methodTitle}</h2>
+    {top ? <h1 tabindex="-1">{ui.methodTitle}</h1> : <h2>{ui.methodTitle}</h2>}
+    {top && <p class="intro">{ui.methodLead}</p>}
     <div class="st">
       {
         method.statuses.map((s: any) => (
@@ -47,6 +63,10 @@ const embedCode =
         ))
       }
     </div>
+    <p class="note">
+      {sinNombre > 0 && <>{ui.verifiedMissing(sinNombre, leaps.length)} </>}
+      {topArea && topAreaN > leaps.length / 2 && ui.clockMostly(topAreaN, leaps.length, ui.area[topArea])}
+    </p>
     <div class="fix">
       <h3>{ui.correctionsTitle}</h3>
       {corrections.length === 0 && <p>{ui.noCorrections}</p>}

@@ -1,3 +1,7 @@
+// La tarjeta vieja. Ya no la usa ninguna página: cada una tiene la suya en su
+// idioma, en /og/<idioma>/<pagina>.png. Se queda porque hay mensajes ya
+// publicados que apuntan aquí, y un enlace compartido que de pronto no tiene
+// imagen se ve peor que un archivo de sobra.
 import type { APIRoute } from 'astro';
 import { loadEvents } from '../../lib/content.mjs';
 import { renderCard } from '../../lib/og.mjs';

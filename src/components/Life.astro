@@ -5,12 +5,20 @@
 // discutir, porque el lector es la unidad de medida. Y es lo único de esta web
 // que alguien quiere enseñarle a otro sin que se lo pidan.
 //
+// Contaba solo los grandes saltos del registro, que empiezan en 2012, así que
+// todo el que hubiera nacido antes de ese año sacaba el mismo número: todos. La
+// tarjeta que más se comparte era la que menos distinguía a quien la comparte.
+// Ahora cuenta también los doce hitos largos, que es lo que convierte «13» en
+// «13 de 26», y añade la edad que tenías en cada uno y las dos proporciones:
+// qué parte de los hitos has visto y qué parte del tiempo desde el fuego llevas
+// vivido. La segunda es siempre ridícula, y ese es justo el dato.
+//
 // Los textos viajan al navegador como plantillas con huecos ({n}, {year}) en vez
 // de como frases hechas: así el español y el inglés siguen viviendo los dos en
 // src/i18n/ui.mjs y no hay una tercera copia escondida dentro de este script.
 import { t, eventPath, base } from '../i18n/ui.mjs';
 import { leaps as leapsOf, isoToday } from '../lib/clock.mjs';
-import { milestones } from '../lib/deep.mjs';
+import { milestones, yearLabel, FROM } from '../lib/deep.mjs';
 import { SITE_URL } from '../../site.config.mjs';
 
 interface Props { lang: 'en' | 'es'; events: any[] }
@@ -18,20 +26,42 @@ const { lang, events } = Astro.props;
 const ui = t(lang);
 
 const leaps = leapsOf(events);
+const deep = milestones();
 const thisYear = Number(isoToday().slice(0, 4));
 
-const data = {
-  leaps: leaps.map((e: any) => ({
+// Los hitos largos y los grandes saltos en una sola lista, del más antiguo al
+// más reciente. Para esta cuenta son lo mismo: cosas que pasaron antes o después
+// de que naciera quien mira.
+const items = [
+  ...deep.map((m: any) => ({
+    year: m.year,
+    label: yearLabel(m, lang),
+    title: m[lang].title,
+    href: `${base(lang)}/long`,
+    long: true,
+  })),
+  ...leaps.map((e: any) => ({
     year: Number(e.date.slice(0, 4)),
+    label: e.date.slice(0, 4),
     title: e.text[lang].title,
     href: eventPath(lang, e.id),
+    long: false,
   })),
-  deep: milestones().map((m: any) => ({ year: m.year, title: m[lang].title })),
-  longHref: `${base(lang)}/long`,
-  url: `${SITE_URL}${base(lang)}/`,
+].sort((a, b) => a.year - b.year);
+
+const data = {
+  items,
+  total: items.length,
+  from: FROM,
   thisYear,
+  lang,
+  longTag: ui.deepTitle,
+  url: `${SITE_URL}${base(lang)}/`,
   t: {
     since: ui.lifeSince,
+    pct: ui.lifePct,
+    at: ui.lifeAt,
+    born: ui.lifeBorn,
     none: ui.lifeNone,
     already: ui.lifeAlready,
     more: ui.lifeMore,
@@ -40,13 +70,14 @@ const data = {
     done: ui.copied,
     bad: ui.lifeBad,
   },
+  longHref: `${base(lang)}/long`,
 };
 ---
 
 <section class="band" id="life">
   <div class="in">
     <h2>{ui.lifeTitle}</h2>
-    <p class="intro">{ui.lifeLead(leaps.length)}</p>
+    <p class="intro">{ui.lifeLead(items.length)}</p>
     <form class="lifef" id="lifef">
       <label for="born">{ui.lifeLabel}</label>
       <input
@@ -71,6 +102,8 @@ const data = {
 <script type="application/json" id="life-data" set:html={JSON.stringify(data)} />
 
 <script>
+  import { formatNumber } from '../lib/format.mjs';
+
   const node = document.getElementById('life-data');
   if (node) {
     const data = JSON.parse(node.textContent || '{}');
@@ -86,34 +119,51 @@ const data = {
     /** Rellena los huecos {clave} de una plantilla. */
     const fill = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 
+    // Dos cifras significativas y el formato del idioma. El 0,003 % no es un
+    // redondeo desafortunado: es la cifra.
+    const pc = (value) =>
+      formatNumber(Number(value.toPrecision(2)), data.lang, 4) + (data.lang === 'es' ? ' %' : '%');
+
     const render = (year) => {
       if (!Number.isInteger(year) || year < 1900 || year > data.thisYear) {
         out.innerHTML = `<p class="bad">${esc(fill(data.t.bad, { max: data.thisYear }))}</p>`;
         return;
       }
-      const lived = data.leaps.filter((l) => l.year >= year);
-      const already = data.deep.filter((m) => m.year < year);
-      const first = lived[0];
-      const last = lived[lived.length - 1];
+      const lived = data.items.filter((i) => i.year >= year);
+      const already = data.items.filter((i) => i.long && i.year < year);
 
       const list = lived
-        .map((l) => `<li><time>${l.year}</time><a href="${l.href}">${esc(l.title)}</a></li>`)
+        .map((i) => {
+          const age = i.year - year;
+          const when = age === 0 ? data.t.born : fill(data.t.at, { n: age });
+          const tag = i.long ? `<span>${esc(data.longTag)}</span>` : '';
+          return `<li><time>${esc(i.label)}</time><div><a href="${i.href}">${esc(i.title)}</a>${tag}</div><b>${esc(when)}</b></li>`;
+        })
         .join('');
 
       const share = lived.length
         ? fill(data.t.share, {
             year,
             n: lived.length,
-            first: first.title,
-            firstYear: first.year,
-            last: last.title,
-            lastYear: last.year,
+            total: data.total,
+            pct: pc((lived.length / data.total) * 100),
+            time: pc(((data.thisYear - year) / (data.thisYear - data.from)) * 100),
             url: data.url,
           })
         : fill(data.t.none, { year });
 
       out.innerHTML =
-        `<p class="big"><b>${lived.length}</b><span>${esc(fill(data.t.since, { year, n: lived.length }))}</span></p>` +
+        `<p class="big"><b>${lived.length}</b><span>${esc(
+          fill(data.t.since, { year, n: lived.length, total: data.total }),
+        )}</span></p>` +
+        (lived.length
+          ? `<p class="pct">${esc(
+              fill(data.t.pct, {
+                pct: pc((lived.length / data.total) * 100),
+                time: pc(((data.thisYear - year) / (data.thisYear - data.from)) * 100),
+              }),
+            )}</p>`
+          : '') +
         (list ? `<ol class="lifel">${list}</ol>` : `<p>${esc(fill(data.t.none, { year }))}</p>`) +
         (already.length
           ? `<p class="note">${esc(

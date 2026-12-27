@@ -12,7 +12,7 @@
 //   · que no haya noticias repetidas
 //   · las reglas editoriales que se pueden medir, incluida la fuente original
 
-import { loadEvents, LANGS } from '../src/lib/content.mjs';
+import { loadEvents, LANGS, PAGE_CARDS } from '../src/lib/content.mjs';
 import { numbersIn, missing } from '../src/lib/numbers.mjs';
 import { isoToday, utc } from '../src/lib/clock.mjs';
 import { milestones, problemsIn, sources as deepSources } from '../src/lib/deep.mjs';
@@ -157,6 +157,27 @@ for (const e of events) {
   const ageDays = (utc(today) - utc(e.date)) / 86400000;
   if (e.sources.length < 2 && e.status === 'ok' && e.kind === 'leap' && ageDays < 365) {
     warn(e.id, 'un gran salto confirmado con una sola fuente');
+  }
+
+  // Un dibujo con una figura que nadie sabe dibujar no rompe la web: deja el
+  // hueco y no lo ve nadie. Los doce hitos largos ya se comprobaban desde el
+  // principio; las fichas del diario no, porque ninguna llevaba dibujo. Ya las
+  // hay.
+  if (e.diagram) {
+    for (const side of ['before', 'after']) {
+      for (const shape of e.diagram[side].shapes) {
+        if (!shapeToSvg(shape)) {
+          error(e.id, `figura que no se sabe dibujar en "${side}": ${JSON.stringify(shape)}`);
+        }
+      }
+    }
+  }
+
+  // Cada página que no es ficha tiene su tarjeta en /og/<idioma>/<nombre>.png.
+  // Una ficha que estrenase uno de esos nombres no daría error: daría la
+  // tarjeta de la página en vez de la suya, y nadie lo vería hasta compartirla.
+  if (PAGE_CARDS.includes(e.id)) {
+    error(e.id, `el id choca con la tarjeta de página /og/<idioma>/${e.id}.png`);
   }
 
   // Regla 1: hace falta una fuente original. Estos dominios nunca lo son —

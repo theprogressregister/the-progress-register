@@ -1,0 +1,48 @@
+---
+// El método, en su propia página: los tres estados, las reglas, las cuentas que
+// no se pueden olvidar, las correcciones y el reloj para otras webs.
+//
+// Estaba al final de la portada, que es el peor sitio para lo único que explica
+// por qué habría que creerse el resto. Aquí tiene dirección propia, y es la que
+// enlaza el pie de todas las páginas.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Method from './Method.astro';
+import { t, base } from '../i18n/ui.mjs';
+import { loadEvents } from '../lib/content.mjs';
+import { SITE_URL, SITE_NAME } from '../../site.config.mjs';
+import { organizacion } from '../lib/schema.mjs';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const ui = t(lang);
+const events = loadEvents();
+const path = '/method';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `${ui.methodTitle} — ${SITE_NAME}`,
+  description: ui.methodLead,
+  url: `${SITE_URL}${base(lang)}${path}`,
+  inLanguage: ui.locale,
+  isPartOf: organizacion(),
+  publisher: organizacion(),
+};
+---
+
+<Base
+  lang={lang}
+  title={`${ui.methodTitle} — ${SITE_NAME}`}
+  description={ui.methodLead}
+  path={path}
+  image={`/og/${lang}/method.png`}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} path={path} />
+  <main>
+    <Method lang={lang} events={events} top={true} />
+  </main>
+  <Footer lang={lang} />
+</Base>

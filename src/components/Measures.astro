@@ -4,14 +4,17 @@ import { inlineToHtml } from '../lib/inline.mjs';
 import { formatNumber } from '../lib/format.mjs';
 import measures from '../data/measures.json';
 
-interface Props { lang: 'en' | 'es' }
-const { lang } = Astro.props;
+// `top` es cuando esta seccion es la pagina entera y no un tramo de la portada:
+// entonces su titulo es el h1.
+interface Props { lang: 'en' | 'es'; top?: boolean }
+const { lang, top = false } = Astro.props;
 const ui = t(lang);
 ---
 
 <section class="band" id="measures">
   <div class="in">
-    <h2>{ui.measuresTitle}</h2>
+    {top ? <h1 tabindex="-1">{ui.measuresTitle}</h1> : <h2>{ui.measuresTitle}</h2>}
+    {top && <p class="intro">{ui.measuresLead}</p>}
     <div class="ms">
       {
         measures.map((m: any) => (
