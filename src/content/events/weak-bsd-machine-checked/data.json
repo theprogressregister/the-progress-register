@@ -4,11 +4,36 @@
   "area": "math",
   "status": "ok",
   "kind": "leap",
-  "clock": "pending",
   "short": "BSD",
   "figure": {
     "en": "48 of 48",
     "es": "48 de 48"
+  },
+  "verified": [
+    {
+      "name": "Andrew Sutherland",
+      "where": "Massachusetts Institute of Technology",
+      "url": "https://math.mit.edu/~drew/openai-bsd"
+    }
+  ],
+  "diagram": {
+    "before": {
+      "shapes": [["c", 50, 50, 10, 1]],
+      "caption": {
+        "en": "The proof, as it was published.",
+        "es": "La demostración, tal como se publicó."
+      }
+    },
+    "after": {
+      "shapes": [
+        ["ring", 50, 50, 38, 48, 1.8, 2],
+        ["c", 50, 50, 10, 1]
+      ],
+      "caption": {
+        "en": "48 checks around it, each one rebuilt from scratch.",
+        "es": "48 comprobaciones alrededor, cada una rehecha desde cero."
+      }
+    }
   },
   "sources": [
     {
