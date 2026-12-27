@@ -1,0 +1,23 @@
+{
+  "id": "skhynix-hbm4e",
+  "date": "2026-12-27",
+  "area": "tech",
+  "status": "by",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "20%",
+    "es": "20 %"
+  },
+  "sources": [
+    {
+      "name": "SK hynix newsroom: the company's own release, with every figure in this card",
+      "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+    },
+    {
+      "name": "The Korea Herald: coverage outside the company, which adds no measurement of its own",
+      "url": "https://www.koreaherald.com/article/10980844"
+    }
+  ],
+  "corrections": []
+}
