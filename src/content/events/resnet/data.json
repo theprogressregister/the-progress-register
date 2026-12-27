@@ -1,0 +1,19 @@
+{
+  "id": "resnet",
+  "date": "2015-12-10",
+  "area": "ai",
+  "status": "ok",
+  "kind": null,
+  "short": null,
+  "figure": {
+    "en": "3.57%",
+    "es": "3,57 %"
+  },
+  "sources": [
+    {
+      "name": "arXiv: the original technical report, where every figure in this card was read",
+      "url": "https://arxiv.org/abs/1512.03385"
+    }
+  ],
+  "corrections": []
+}
